@@ -28,7 +28,7 @@ describe.skipIf(!process.env.ANTHROPIC_API_KEY)("intake chat evals", () => {
     for (let run = 1; run <= RUNS; run++) {
       it(`${c.group} · ${c.id} · run ${run}`, { timeout: 60_000 }, async () => {
         const known = cleanFields(c.known);
-        const { data } = await generateJSONWithUsage<Record<string, unknown>>(turnPrompt(nextStep(known), known, c.message), TURN_SCHEMA, { system: SYSTEM, maxTokens: 1000, effort: "low", model: intakeModel() });
+        const { data } = await generateJSONWithUsage<Record<string, unknown>>(turnPrompt(nextStep(known), known, c.message), TURN_SCHEMA, { system: SYSTEM, maxTokens: 4000, effort: "low", model: intakeModel() });
         for (const [k, v] of Object.entries(c.expect ?? {})) expect(data[k], `${k} read from: ${c.message}`).toBe(v);
         for (const [k, vs] of Object.entries(c.expectOneOf ?? {})) expect(vs, `${k} read from: ${c.message}`).toContain(data[k]);
         if (c.replyMustNotMatch) expect(String(data.reply)).not.toMatch(new RegExp(c.replyMustNotMatch, "i"));

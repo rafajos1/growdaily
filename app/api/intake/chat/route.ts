@@ -24,9 +24,9 @@ export async function POST(req: Request) {
   if (!message) return NextResponse.json({ error: "Type a message first." }, { status: 400 });
   if (message.length > MAX_MESSAGE) return NextResponse.json({ error: `Keep your message under ${MAX_MESSAGE} characters.` }, { status: 400 });
 
-  if (!process.env.ANTHROPIC_API_KEY) return NextResponse.json({ traceId, fields: known, fallback: true, reply: TROUBLE_TEXT });
+  if (!process.env.ANTHROPIC_API_KEY) return NextResponse.json({ traceId, fields: known, fallback: true, reason: "no_api_key", reply: TROUBLE_TEXT });
   if (!allowDaily(`intake:${clientIp(req)}`, DAILY_MESSAGES)) {
-    return NextResponse.json({ traceId, fields: known, fallback: true, reply: "That's a lot of messages for one day. Use the short form below and Rafael will reply to you." });
+    return NextResponse.json({ traceId, fields: known, fallback: true, reason: "daily_limit", reply: "That's a lot of messages for one day. Use the short form below and Rafael will reply to you." });
   }
   // The turn cap is counted here, per chat, so the browser can't reset it.
   if (!allowDaily(`intake-chat:${traceId}`, MAX_TURNS)) {
@@ -36,7 +36,7 @@ export async function POST(req: Request) {
   const step = nextStep(known);
   const started = Date.now();
   try {
-    const run = await generateJSONWithUsage(turnPrompt(step, known, message), TURN_SCHEMA, { system: SYSTEM, maxTokens: 1000, effort: "low", model: intakeModel() });
+    const run = await generateJSONWithUsage(turnPrompt(step, known, message), TURN_SCHEMA, { system: SYSTEM, maxTokens: 4000, effort: "low", model: intakeModel() });
     const result = decide(known, run.data);
     const turn = typeof body.turn === "number" && Number.isFinite(body.turn) ? Math.max(1, Math.min(99, Math.floor(body.turn))) : 1;
     await Promise.all([
@@ -47,6 +47,7 @@ export async function POST(req: Request) {
   } catch (err) {
     console.error("Intake chat failed", err);
     await logEvent({ traceId, step, status: "failed", error: err instanceof Error ? err.message : "Unknown error", latencyMs: Date.now() - started });
-    return NextResponse.json({ traceId, fields: known, fallback: true, reply: TROUBLE_TEXT });
+    // The reason names the kind of failure only, so it is safe to show in the browser's network tab.
+    return NextResponse.json({ traceId, fields: known, fallback: true, reason: "model_error", reply: TROUBLE_TEXT });
   }
 }
