@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { AUTHOR } from "../../lib/author";
@@ -40,7 +41,15 @@ export default function AboutPage() {
       <BuildHeader />
       <main className="mx-auto max-w-3xl pb-20">
         <p className={`${eyebrow} pt-8`}>About</p>
-        <h1 className="mt-3 text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] [text-wrap:balance] sm:text-5xl">
+        <Image
+          src="/rafael-abreu.jpg"
+          alt="Rafael Abreu, founder of GrowDaily"
+          width={220}
+          height={220}
+          priority
+          className="mt-5 h-40 w-40 rounded-2xl object-cover object-[center_35%]"
+        />
+        <h1 className="mt-6 text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] [text-wrap:balance] sm:text-5xl">
           Hi, I&apos;m <span className="text-amber">Rafael</span>.
         </h1>
         <div className="mt-6 space-y-4 text-lg leading-relaxed text-soft">
