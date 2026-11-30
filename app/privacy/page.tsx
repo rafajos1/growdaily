@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { pageMetadata } from "../../lib/seo";
 import { BuildFooter, BuildHeader, eyebrow } from "../build/parts";
 
-const UPDATED = "2026-10-19";
+const UPDATED = "2026-11-30";
 const CONTACT = "hello@growdaily.ai";
 
 export const metadata: Metadata = pageMetadata({
@@ -43,7 +43,7 @@ export default function PrivacyPage() {
         <p className={`${eyebrow} pt-8`}>Privacy</p>
         <h1 className="mt-3 text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-5xl">Privacy policy</h1>
         <p className="mt-4 text-sm text-muted">
-          Last updated <time dateTime={UPDATED}>October 19, 2026</time>
+          Last updated <time dateTime={UPDATED}>November 30, 2026</time>
         </p>
 
         <div className="mt-8 rounded-2xl border border-amber/30 bg-amber/[0.06] p-5 sm:p-6">
@@ -51,7 +51,7 @@ export default function PrivacyPage() {
           <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-fg marker:text-amber">
             <li>You don&apos;t need an account. What you enter in our apps is saved in your own browser, on your device.</li>
             <li>When you use an AI feature, only what that feature needs is sent to be answered, and we don&apos;t keep it.</li>
-            <li>We store your details only if you ask for a quote or choose &quot;Save my progress&quot;.</li>
+            <li>We store your details only if you ask for a quote, use the workshop intake chat or choose &quot;Save my progress&quot;.</li>
             <li>We use Google Analytics to see how the site is used. We don&apos;t sell your information or show ads.</li>
           </ul>
         </div>
@@ -84,7 +84,7 @@ export default function PrivacyPage() {
             <li>Quote form: the idea you describe, if you ask for an AI sketch.</li>
           </ul>
           <p>
-            We don&apos;t save these requests or answers on our servers, apart from quote requests (below). Anthropic processes them under its commercial terms, which say it does not train its models on this data. See {ext("https://www.anthropic.com/legal/privacy", "Anthropic's privacy policy")}.
+            We don&apos;t save these requests or answers on our servers, apart from quote requests and the workshop intake chat (both below). Anthropic processes them under its commercial terms, which say it does not train its models on this data. See {ext("https://www.anthropic.com/legal/privacy", "Anthropic's privacy policy")}.
           </p>
           <p>Please don&apos;t include sensitive personal details, like health information or other people&apos;s names, in what you send to AI features.</p>
         </Section>
@@ -98,6 +98,15 @@ export default function PrivacyPage() {
         <Section title="Quote requests">
           <p>
             When you ask for a quote, we collect your name, email, type of organization, what you&apos;re interested in, your idea, and the page you sent it from. We save it in our database (Supabase) and email it to ourselves (through Resend) so we can reply. We use it only to respond and to discuss working together, and we don&apos;t add you to a mailing list.
+          </p>
+        </Section>
+
+        <Section title="Workshop intake chat">
+          <p>
+            The chat on our &quot;Is the workshop right for your team?&quot; page is an AI assistant, not a person. It asks about your organization, how your team uses AI, what worries you, your team size and your timing. Anthropic processes each message so the assistant can read your answers. Please don&apos;t type passwords, customer records or other confidential information into it.
+          </p>
+          <p>
+            We save each message and the assistant&apos;s reply in our database (Supabase) for up to 90 days, so we can check the assistant is behaving and fix it when it isn&apos;t. If you leave your name and email at the end, we save them with your answers and email them to ourselves (through Resend) so Rafael can reply. We use them only to respond and to discuss working together, and we don&apos;t add you to a mailing list.
           </p>
         </Section>
 
@@ -137,7 +146,7 @@ export default function PrivacyPage() {
 
         <Section title="How long we keep it">
           <p>
-            We keep quote requests as long as we need them to talk with you about your project and keep basic business records. Saved progress stays until you delete it or ask us to delete your account. Information on your device stays until you clear it.
+            We keep intake chat messages for up to 90 days. We keep quote requests and the details you leave at the end of the intake chat as long as we need them to talk with you about your project and keep basic business records. Saved progress stays until you delete it or ask us to delete your account. Information on your device stays until you clear it.
           </p>
         </Section>
 
