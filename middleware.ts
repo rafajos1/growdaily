@@ -1,13 +1,17 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 /**
- * Locks the private audit workspace to one person. The username and password
- * live only in the AUDIT_USERNAME and AUDIT_PASSWORD environment variables
- * (set in Vercel). If either is missing, the workspace doesn't exist at all.
+ * Locks the private pages to one person, each with its own sign-in:
+ * - /audit (the audit workspace): AUDIT_USERNAME and AUDIT_PASSWORD
+ * - /admin (the agent monitor): ADMIN_USERNAME and ADMIN_PASSWORD
+ * The values live only in environment variables (set in Vercel). If either one
+ * for a page is missing, that page doesn't exist at all.
  */
 export function middleware(req: NextRequest) {
-  const user = process.env.AUDIT_USERNAME;
-  const pass = process.env.AUDIT_PASSWORD;
+  const admin = req.nextUrl.pathname === "/admin" || req.nextUrl.pathname.startsWith("/admin/");
+  const user = admin ? process.env.ADMIN_USERNAME : process.env.AUDIT_USERNAME;
+  const pass = admin ? process.env.ADMIN_PASSWORD : process.env.AUDIT_PASSWORD;
+  const realm = admin ? "GrowDaily Admin" : "Governwise Audit";
   if (!user || !pass) return new NextResponse("Not found", { status: 404 });
 
   const header = req.headers.get("authorization") ?? "";
@@ -24,7 +28,7 @@ export function middleware(req: NextRequest) {
       return res;
     }
   }
-  return new NextResponse("Sign in required", { status: 401, headers: { "WWW-Authenticate": 'Basic realm="Governwise Audit", charset="UTF-8"', "Cache-Control": "no-store" } });
+  return new NextResponse("Sign in required", { status: 401, headers: { "WWW-Authenticate": `Basic realm="${realm}", charset="UTF-8"`, "Cache-Control": "no-store" } });
 }
 
 /** Compares in constant time, so response timing doesn't leak how much of a guess was right. */
@@ -36,4 +40,4 @@ function same(a: string, b: string): boolean {
   return diff === 0;
 }
 
-export const config = { matcher: ["/audit", "/audit/:path*"] };
+export const config = { matcher: ["/audit", "/audit/:path*", "/admin", "/admin/:path*"] };
