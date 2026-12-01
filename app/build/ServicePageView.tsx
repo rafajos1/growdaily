@@ -7,13 +7,19 @@ import { GovScorecard } from "./GovScorecard";
 import { CASES, SERVICE_PAGES, type ServicePage } from "./content";
 import { BuildFooter, BuildHeader, btnPrimary, btnSecondary, CaseCard, eyebrow, Faqs, HowItWorks, IdeaSection, ServicesSection } from "./parts";
 
+/** Concrete results, shown with the founder on the governance and readiness pages. */
+const PROOF = [
+  "At a national clean energy company, I took enterprise AI agents from idea to production and grew delivery from one agile team to six.",
+  "I led Databricks and AI modernization for large companies, including a healthcare client whose program grew from 1 to 14 agile teams.",
+];
+
 export const servicePage = (slug: ServicePage["slug"]) => SERVICE_PAGES.find((p) => p.slug === slug)!;
 
 export function serviceMetadata(p: ServicePage): Metadata {
   return pageMetadata({ title: p.title, description: p.description, path: `/build/${p.slug}`, image: ogImage(p.h1, "Businesses & nonprofits · Ask for a quote") });
 }
 
-/** /build/ai-training and /build/ai-consulting. */
+/** /build/ai-governance, /build/ai-readiness-check, /build/ai-training and /build/ai-consulting. */
 export function ServicePageView({ page: p }: { page: ServicePage }) {
   const path = `/build/${p.slug}`;
   const service = {
@@ -85,14 +91,16 @@ export function ServicePageView({ page: p }: { page: ServicePage }) {
                 <p className="text-sm font-semibold text-amber">{p.price.pilotLabel}</p>
                 <p className="mt-2 flex items-baseline gap-3">
                   <span className="text-5xl font-extrabold tracking-tight">${p.price.pilot.toLocaleString("en-US")}</span>
-                  <span className="text-lg text-muted">
-                    <span className="sr-only">Regular price </span>
-                    <s>${p.price.regular.toLocaleString("en-US")}</s>
-                  </span>
+                  {p.price.regular && (
+                    <span className="text-lg text-muted">
+                      <span className="sr-only">Regular price </span>
+                      <s>${p.price.regular.toLocaleString("en-US")}</s>
+                    </span>
+                  )}
                 </p>
-                <p className="mt-1 text-sm text-muted">Per workshop, not per person.</p>
+                <p className="mt-1 text-sm text-muted">{p.price.note ?? "Per workshop, not per person."}</p>
                 <a href="#idea" className={`${btnPrimary} mt-6`}>
-                  Claim a pilot spot <ArrowRight className="h-4 w-4" aria-hidden />
+                  {p.price.cta ?? "Claim a pilot spot"} <ArrowRight className="h-4 w-4" aria-hidden />
                 </a>
               </div>
               <ul className="space-y-3 text-sm text-soft">
@@ -148,7 +156,7 @@ export function ServicePageView({ page: p }: { page: ServicePage }) {
           </section>
         )}
 
-        {p.slug === "ai-governance" && (
+        {(p.slug === "ai-governance" || p.slug === "ai-readiness-check") && (
           <section aria-labelledby="founder-heading" className="pb-20">
             <div className="grid items-center gap-8 rounded-2xl border border-line bg-panel p-6 sm:p-10 md:grid-cols-[220px_minmax(0,1fr)] md:gap-12">
               <Image
@@ -166,6 +174,14 @@ export function ServicePageView({ page: p }: { page: ServicePage }) {
                 <p className="mt-4 max-w-[62ch] text-soft">
                   I&apos;ve spent years taking data and AI products from idea to production for large organizations in healthcare, energy and entertainment, most recently launching enterprise AI agents and leading the change work that got people to actually use them.
                 </p>
+                <ul className="mt-4 max-w-[62ch] space-y-2 text-soft">
+                  {PROOF.map((x) => (
+                    <li key={x} className="flex gap-2.5">
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-amber" aria-hidden />
+                      {x}
+                    </li>
+                  ))}
+                </ul>
                 <p className="mt-3 max-w-[62ch] text-soft">
                   Before technology, I spent 14 years leading people through change in churches and nonprofits. So whether you run a business or a mission, I&apos;ll meet you where you are: practical guardrails, plain language, and a plan your team will follow.
                 </p>
@@ -175,7 +191,7 @@ export function ServicePageView({ page: p }: { page: ServicePage }) {
                 <p className="mt-6 font-bold">Rafael Abreu</p>
                 <p className="text-sm text-muted">Founder, GrowDaily</p>
                 <a href="#idea" className={`${btnPrimary} mt-6`}>
-                  Book a governance conversation <ArrowRight className="h-4 w-4" aria-hidden />
+                  {p.slug === "ai-readiness-check" ? "Ask for a readiness check" : "Book a governance conversation"} <ArrowRight className="h-4 w-4" aria-hidden />
                 </a>
               </div>
             </div>

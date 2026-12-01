@@ -24,6 +24,13 @@ export const SERVICES: Service[] = [
     featured: true,
   },
   {
+    name: "AI readiness check",
+    interest: "AI readiness check",
+    tagline: "Find out where you stand with AI in about two weeks, before you commit to anything bigger.",
+    includes: ["A leader interview and a 10-minute staff survey", "Your main AI tools rated, a readiness score and your top 3 risks", "$950 flat, credited toward full AI governance"],
+    href: "/build/ai-readiness-check",
+  },
+  {
     name: "Guided build",
     interest: "Guided build",
     tagline: "Build your own AI tool with Rafael guiding you from idea to something that works, the safe way. No coding experience needed.",
@@ -302,7 +309,7 @@ export const audienceBySlug = (slug: string) => AUDIENCES.find((a) => a.slug ===
 export const caseByName = (name: string) => CASES.find((c) => c.name === name)!;
 
 export interface ServicePage {
-  slug: "ai-governance" | "ai-training" | "ai-consulting";
+  slug: "ai-governance" | "ai-readiness-check" | "ai-training" | "ai-consulting";
   interest: Interest;
   label: string;
   title: string;
@@ -313,10 +320,13 @@ export interface ServicePage {
   forWho: string[];
   /** What makes this service different, shown after what's included. */
   different?: { title: string; text: string }[];
-  /** Published pricing, when the service has a fixed price. */
-  price?: { regular: number; pilot: number; pilotLabel: string; terms: string[] };
+  /** Published pricing, when the service has a fixed price. Without a regular price, the price shown is the flat price. */
+  price?: { regular?: number; pilot: number; pilotLabel: string; terms: string[]; note?: string; cta?: string };
   faqs: { q: string; a: string }[];
 }
+
+/** The AI readiness check's flat price, and the full AI governance service it counts toward. */
+export const READINESS_PRICE = { flat: 950, governance: 5000, creditDays: 60 };
 
 /** The build workshop's price; shown on the workshop page, the services list and in search results. */
 export const WORKSHOP_PRICE = { regular: 2000, pilot: 750 };
@@ -354,7 +364,45 @@ export const SERVICE_PAGES: ServicePage[] = [
       { q: "Will this stop our team from using AI?", a: "No. The goal is the opposite: clear rules let people use AI confidently. Most tools end up approved, some with simple limits." },
       { q: "Is this legal compliance?", a: "It's practical governance, not legal advice. We'll flag areas like health, financial or children's information where you should check with a qualified advisor, and keep your policy easy to update as laws change." },
       { q: "What do we get at the end?", a: "Your AI register, a tailored AI policy, a team training session and a one-page leadership briefing, all yours to keep and update." },
-      { q: "How much does AI governance cost?", a: "The first 20-minute call is free. After that it's priced up front, based on the size of your team and how many tools are in use." },
+      { q: "How much does AI governance cost?", a: "The first 20-minute call is free. After that it's priced up front, based on the size of your team and how many tools are in use. Want to start smaller? Our $950 AI readiness check shows where you stand in about two weeks, and its full price counts toward this service." },
+    ],
+  },
+  {
+    slug: "ai-readiness-check",
+    interest: "AI readiness check",
+    label: "AI readiness check",
+    title: "AI Readiness Check for Businesses & Nonprofits · $950 · GrowDaily",
+    description: "A $950 AI readiness check for businesses, nonprofits and churches: a leader interview, a staff survey that finds hidden AI use, your main AI tools rated, a readiness score, your top 3 risks and a 30-day plan, in about two weeks.",
+    h1: "Find out where you stand with AI, in about two weeks",
+    intro: "Your people are already using AI, and you're not sure which tools, with what information, or how much risk that adds up to. The AI readiness check answers that quickly: a clear picture of what's in use, a readiness score, your top three risks and a 30-day plan, on one page your leaders can act on.",
+    sections: [
+      { title: "A leader interview", text: "A 60-minute conversation with you and anyone who sets the rules: how AI is used today, what worries you and what you hope it could do." },
+      { title: "A 10-minute staff survey", text: "A short, no-blame survey that finds the AI tools people actually use, including free accounts on personal phones, and what information goes into them." },
+      { title: "Your main tools rated", text: "Each of your main AI tools marked approved, approved with limits, or not allowed, with the reason in plain English." },
+      { title: "A readiness score and your top 3 risks", text: "Where you stand on policy, ownership, accounts, data, training and review, and the three risks to deal with first." },
+      { title: "A 30-day plan on one page", text: "The few steps that matter most this month, who owns each one, and what can wait. Yours to keep." },
+      { title: "A 45-minute readout", text: "We walk your leaders through the findings, answer questions and agree on next steps together." },
+    ],
+    forWho: ["Owners and executive directors", "Nonprofits and churches with staff and volunteers", "Leaders whose teams already use AI", "Boards asking \"where do we stand?\""],
+    price: {
+      pilot: READINESS_PRICE.flat,
+      pilotLabel: "One flat price",
+      note: "Per organization, not per person.",
+      cta: "Ask for a readiness check",
+      terms: [
+        "About two weeks from the first conversation to your readout",
+        "A leader interview, a 10-minute staff survey, your main tools rated, a readiness score, your top 3 risks and a 30-day plan",
+        `Book our full AI governance service within ${READINESS_PRICE.creditDays} days and the whole $${READINESS_PRICE.flat.toLocaleString("en-US")} comes off its $${READINESS_PRICE.governance.toLocaleString("en-US")} price`,
+        "Low enough that an owner or executive director can say yes without waiting for a board",
+      ],
+    },
+    faqs: [
+      { q: "Who is the AI readiness check for?", a: "Businesses, nonprofits and churches whose people already use AI, where a leader wants to know where things stand before setting rules or spending more." },
+      { q: "What do we get at the end?", a: "A readiness score, your main AI tools rated with reasons, your top three risks and a 30-day plan, all on one page, plus a 45-minute readout with your leaders." },
+      { q: "How long does it take?", a: "About two weeks. Most of that is giving your team time to answer the 10-minute survey." },
+      { q: "How much does it cost?", a: "$950 flat, per organization. If you book our full AI governance service within 60 days, the whole $950 comes off its $5,000 price." },
+      { q: "How is this different from full AI governance?", a: "The readiness check tells you where you stand and what to do first. Full AI governance does the work: a complete AI register, a tailored policy, team training, hardening the riskiest tools and a leadership briefing." },
+      { q: "Who will we work with?", a: "Rafael, who took enterprise AI agents from idea to production at a national clean energy company and led Databricks and AI modernization for large companies. He's trained in Microsoft Enterprise AI Governance." },
     ],
   },
   {

@@ -60,6 +60,9 @@ export default function AboutPage() {
             My background is in governance. I have extensive experience leading complex data platform projects, including enterprise AI: modernizing data platforms, moving AI from pilots into everyday use, and putting in place the governance that makes it safe to grow. I&apos;ve partnered with CEOs, CIOs and CTOs to take AI and data programs from strategy to production. I&apos;m also trained in Microsoft Enterprise AI Governance.
           </p>
           <p>
+            Most recently, at a national clean energy company, I took enterprise AI agents from idea to production and grew delivery from one agile team to six. Before that, I led Databricks and AI modernization for large companies, including a healthcare client whose program grew from 1 to 14 agile teams.
+          </p>
+          <p>
             I started GrowDaily because the pressure to launch AI fast is real, and so are the consequences of launching without proper governance: private information exposed, confident wrong answers, and trust that&apos;s hard to win back. AI-powered scams, attacks and data breaches are rising too, and most organizations don&apos;t yet know which AI tools their people use or what information goes into them.
           </p>
           <p>
@@ -117,6 +120,12 @@ export default function AboutPage() {
             Explore GrowDaily
           </h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-soft marker:text-amber">
+            <li>
+              <Link href="/build/ai-readiness-check" className={link}>
+                AI readiness check
+              </Link>
+              : find out where you stand with AI in about two weeks, for $950 flat.
+            </li>
             <li>
               <Link href="/build/ai-governance" className={link}>
                 AI governance
