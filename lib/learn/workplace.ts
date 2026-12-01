@@ -125,6 +125,7 @@ export const WORKPLACE_GUIDES: Guide[] = [
         blocks: [
           "Across 2026 surveys, the same pattern shows up in businesses, nonprofits and churches: most people already use AI, but few organizations have written guidelines. That gap means private information ends up in personal AI accounts, sometimes called \"shadow AI,\" and everyone guesses at the rules.",
           "A short policy isn't a ban. It's permission with guardrails, so your team can use AI confidently.",
+          { callout: "Want the whole process step by step? Get the [free AI policy starter guide](/free-ai-policy-guide): an AI register, data rules, this kind of template and a rollout plan in one place." },
         ],
       },
       {

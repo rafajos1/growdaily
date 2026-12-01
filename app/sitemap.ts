@@ -25,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/apps/quotewise", 0.8),
     page("/apps/roomwise", 0.8),
     page("/learn", 0.9, "weekly"),
+    page("/free-ai-policy-guide", 0.9),
     ...GUIDES.map((g) => ({ url: `${SITE_URL}/learn/${g.slug}`, lastModified: g.updated, changeFrequency: "monthly" as const, priority: 0.8 })),
     page("/build", 0.8),
     ...SERVICE_PAGES.map((p) => page(`/build/${p.slug}`, 0.7)),

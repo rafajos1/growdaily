@@ -30,6 +30,7 @@ export function GET() {
     "",
     "## Free tools for businesses",
     "",
+    link("Free AI policy starter guide", "/free-ai-policy-guide", "A step-by-step guide to writing a first AI use policy: an AI register, green/yellow/red tool and data rules, a one-page policy template and a rollout plan. Free with sign-up."),
     link("Governwise: free AI governance kit", "/apps/governwise", "List the AI tools your team uses; each is rated approved, approved with limits or not allowed with reasons, and you get an AI register, a ready-to-adopt AI policy and a leadership summary."),
     link("Dashwise: free AI dashboard demo (beta)", "/apps/dashwise", "A sample café's sales and waste as interactive charts, plain-English insights on what changed, and answers to questions about the data."),
     link("Pilotwise: free AI pilot planner", "/apps/pilotwise", "Turn an AI use case into a pilot-to-production plan: readiness score, go/no-go exit criteria, agile phases, ROAM risks and an executive brief."),

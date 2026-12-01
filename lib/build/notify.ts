@@ -11,8 +11,12 @@ const oneLine = (t: string, max: number) => t.replace(/[\r\n]+/g, " ").slice(0, 
 
 export function buildAlertEmail(input: IdeaInput, sketch: IdeaSketch | null, page: string) {
   const kit = page === "/apps/governwise";
-  const did = kit ? "signed up for the free AI governance kit" : "asked for a quote";
-  const subject = oneLine(kit ? `New AI governance kit sign-up: ${input.orgType} (${input.name})` : `New quote request: ${input.interest}, ${input.orgType} (${input.name})`, 150);
+  const guide = page === "/free-ai-policy-guide";
+  const did = kit ? "signed up for the free AI governance kit" : guide ? "signed up for the free AI policy starter guide" : "asked for a quote";
+  const subject = oneLine(
+    kit ? `New AI governance kit sign-up: ${input.orgType} (${input.name})` : guide ? `New AI policy guide sign-up: ${input.name}` : `New quote request: ${input.interest}, ${input.orgType} (${input.name})`,
+    150,
+  );
   const lines = [
     `${input.name} <${input.email}> ${did}.`,
     "",
