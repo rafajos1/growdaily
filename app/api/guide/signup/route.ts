@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { ORG_TYPES, type IdeaInput } from "../../../../lib/build/idea";
 import { sendInquiryAlert } from "../../../../lib/build/notify";
+import { scheduleGuideFollowUps } from "../../../../lib/guide/followups";
 import { GUIDE_PAGE, sendGuideCopy, validateGuideSignup } from "../../../../lib/guide/signup";
 import { allowDaily, clientIp } from "../../../../lib/rateLimit";
 import { getSupabase } from "../../../../lib/supabase";
@@ -8,7 +9,8 @@ import { getSupabase } from "../../../../lib/supabase";
 /**
  * Sign-up for the free AI policy starter guide. Saved with the other
  * inquiries and emailed to Rafael, like a kit sign-up, so the lead is never
- * lost; the reader also gets an email with a link to their guide.
+ * lost; the reader also gets an email with a link to their guide, and three
+ * short follow-ups are scheduled for days 3, 7 and 14.
  */
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
@@ -39,6 +41,7 @@ export async function POST(req: Request) {
     })(),
     sendInquiryAlert(input, null, GUIDE_PAGE),
     sendGuideCopy(signup),
+    scheduleGuideFollowUps(signup),
   ]);
   if (!saved && !emailed) return NextResponse.json({ error: "We couldn't sign you up just now. Please try again in a few minutes." }, { status: 503 });
   return NextResponse.json({ ok: true });
