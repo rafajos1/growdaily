@@ -1,5 +1,6 @@
 import "./globals.css";
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
 import { DM_Mono, Manrope } from "next/font/google";
 import { SyncAgent } from "./components/SyncAgent";
 
@@ -26,6 +27,8 @@ export default function RootLayout({ children }) {
       <body className="min-h-screen font-sans antialiased">
         {children}
         <SyncAgent />
+        {/* Vercel Web Analytics: cookieless visitor and page counts */}
+        <Analytics />
         {/* Google Analytics (GA4) */}
         <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
         <Script id="ga4" strategy="afterInteractive">

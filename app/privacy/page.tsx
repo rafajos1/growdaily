@@ -52,7 +52,7 @@ export default function PrivacyPage() {
             <li>You don&apos;t need an account. What you enter in our apps is saved in your own browser, on your device.</li>
             <li>When you use an AI feature, only what that feature needs is sent to be answered, and we don&apos;t keep it.</li>
             <li>We store your details only if you ask for a quote, use the workshop intake chat or choose &quot;Save my progress&quot;.</li>
-            <li>We use Google Analytics to see how the site is used. We don&apos;t sell your information or show ads.</li>
+            <li>We use Google Analytics and Vercel Web Analytics to see how the site is used. We don&apos;t sell your information or show ads.</li>
           </ul>
         </div>
 
@@ -129,6 +129,9 @@ export default function PrivacyPage() {
           <p>
             We use Google Analytics to understand which pages people visit and how they find us. It uses cookies and collects information like pages viewed, device and browser type, and approximate location. We don&apos;t use advertising cookies. You can opt out with the {ext("https://tools.google.com/dlpage/gaoptout", "Google Analytics opt-out add-on")} or by blocking cookies in your browser. See {ext("https://policies.google.com/technologies/partner-sites", "how Google uses data from sites that use its services")}.
           </p>
+          <p>
+            We also use Vercel Web Analytics to count visits and pages viewed. It doesn&apos;t use cookies, and it doesn&apos;t store information that identifies you.
+          </p>
         </Section>
 
         <Section title="YouTube Shorts">
@@ -139,7 +142,7 @@ export default function PrivacyPage() {
 
         <Section title="Service providers and server logs">
           <p>
-            These companies help us run GrowDaily and process information on our behalf: Vercel (hosting), Supabase (database and sign-in), Resend (email), Anthropic (AI features), Google (analytics) and Cloudflare (domain and DNS). Like most websites, our host keeps short-term technical logs, such as IP addresses and errors, to run and secure the site. To keep free AI features fair, we count requests per IP address for the day in temporary memory.
+            These companies help us run GrowDaily and process information on our behalf: Vercel (hosting and analytics), Supabase (database and sign-in), Resend (email), Anthropic (AI features), Google (analytics) and Cloudflare (domain and DNS). Like most websites, our host keeps short-term technical logs, such as IP addresses and errors, to run and secure the site. To keep free AI features fair, we count requests per IP address for the day in temporary memory.
           </p>
           <p>We don&apos;t sell or rent your personal information, and we don&apos;t share it for advertising.</p>
         </Section>
