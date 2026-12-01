@@ -30,5 +30,8 @@ export function sampleEvents(now: Date): AgentEvent[] {
   [50, 74, 98, 122, 146].forEach((h, i) => events.push(row("Gmail lead checker", `tr_sample_gm_${i}`, h, "run", "ok")));
   // Calendar agent: daily, latest run failed.
   [2, 26, 50, 74, 98, 122, 146].forEach((h, i) => events.push(row("Calendar agent", `tr_sample_cal_${i}`, h, "run", i === 0 ? "failed" : "ok", i === 0 ? "Google Calendar connector returned 401 (sign-in expired)" : null)));
+  // Governance and ADKAR agents: on demand, a few steps of one client engagement each.
+  ["intake", "register", "controls"].forEach((step, i) => events.push(row("AI governance agent", "tr_sample_gov_0", 30 - i, step, "ok")));
+  ["survey", "heatmap"].forEach((step, i) => events.push(row("ADKAR change agent", "tr_sample_adk_0", 28 - i, step, "ok")));
   return events;
 }

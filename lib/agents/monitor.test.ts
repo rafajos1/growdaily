@@ -81,6 +81,8 @@ describe("agent monitor", () => {
       ["Calendar agent", "failing"],
       ["Gmail lead checker", "overdue"],
       ["Intake chatbot", "warning"],
+      ["AI governance agent", "healthy"],
+      ["ADKAR change agent", "healthy"],
       ["Marketing agent", "never"],
     ]);
   });

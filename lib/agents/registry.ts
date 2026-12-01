@@ -20,4 +20,7 @@ export const AGENTS: AgentSpec[] = [
   { name: "Calendar agent", purpose: "Daily calendar check", everyHours: 24, graceHours: 6 },
   // Cadence not decided yet; add everyHours once it runs on a schedule.
   { name: "Marketing agent", purpose: "Drafts marketing posts for review (never publishes)" },
+  // Delivery agents: run when a lead becomes a client engagement, not on a schedule.
+  { name: "AI governance agent", purpose: "Runs the AI governance audit for a client (register, controls, policy, report)" },
+  { name: "ADKAR change agent", purpose: "Plans and measures adoption for a client's AI change (heatmap, change plan, scorecard)" },
 ];
