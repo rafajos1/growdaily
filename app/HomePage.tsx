@@ -62,7 +62,7 @@ export function HomePage() {
               Or try the live demo
             </Link>
           </div>
-          <p className="mt-3 text-sm text-muted">Free, 20 minutes. Bring a sample or anonymized spreadsheet, not real customer or donor records.</p>
+          <p className="mt-3 text-sm text-muted">Free, 20 minutes, and no sales pitch. We look at one of your exports together, using a sample or anonymized file, not real customer or donor records.</p>
         </section>
 
         <DashPreview />
@@ -118,7 +118,7 @@ export function HomePage() {
         <section className="pb-16 sm:pb-24">
           <div className="rounded-2xl border border-amber/30 bg-amber/[0.05] p-5 sm:p-10">
             <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">See your numbers in a dashboard, free</h2>
-            <p className="mt-2 max-w-[56ch] text-muted">A free 20-minute CSV teardown. Bring a sample or anonymized spreadsheet and we&apos;ll show you what it could answer, and tell you honestly whether the sprint fits.</p>
+            <p className="mt-2 max-w-[56ch] text-muted">A free 20-minute look at one of your exports, with no sales pitch. Bring a sample or anonymized spreadsheet and we&apos;ll show you what it could answer, and tell you honestly whether the sprint fits.</p>
             <Link href={TEARDOWN} className={`${btnPrimary} mt-6`}>
               Book a free CSV teardown <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>

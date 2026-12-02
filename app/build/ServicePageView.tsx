@@ -82,6 +82,7 @@ export function ServicePageView({ page: p }: { page: ServicePage }) {
               {p.hero?.secondary.label ?? "See what we've built"}
             </a>
           </div>
+          {p.hero?.note && <p className="mt-3 max-w-[56ch] text-sm text-muted">{p.hero.note}</p>}
         </section>
 
         {p.problem && (

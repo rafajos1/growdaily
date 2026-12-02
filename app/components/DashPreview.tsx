@@ -20,7 +20,7 @@ export function DashPreview() {
   const points = [
     { Icon: Sparkles, title: "See what changed", text: "A plain-English summary of the week, written from your numbers." },
     { Icon: MessageSquare, title: "Ask in plain English", text: "“Which day should we bake less?” and get an answer from your data." },
-    { Icon: Table, title: "No BI team needed", text: "Start from the spreadsheet you already have. We set it up for you in a 5-day sprint." },
+    { Icon: Table, title: "No data analyst needed", text: "Start from the spreadsheet you already have. We set it up for you in a 5-day sprint." },
   ];
   return (
     <section id="dashboards" aria-labelledby="dash-heading" className="scroll-mt-8 pb-10 sm:pb-20">
