@@ -13,7 +13,7 @@ const CALL = "/build#idea";
 /** The two first steps shown side by side at the top: the free kit and the paid readiness check. */
 const FIRST_STEPS = [
   { price: "Free", name: "AI governance kit", Icon: ClipboardCheck, href: "/apps/governwise", cta: "Build your free kit", accent: false, text: "List the AI tools your team uses and get an AI register, a ready-to-adopt policy and a one-page summary for your leaders, in about 15 minutes." },
-  { price: `$${READINESS_PRICE.flat} flat`, name: "AI readiness check", Icon: Gauge, href: "/build/ai-readiness-check", cta: "See the readiness check", accent: true, text: `Know where you stand in about two weeks: a staff survey that finds hidden AI use, your main tools rated, your top 3 risks and a 30-day plan. The full $${READINESS_PRICE.flat} counts toward AI governance if you book within ${READINESS_PRICE.creditDays} days.` },
+  { price: `$${READINESS_PRICE.flat} flat`, name: "AI readiness check", Icon: Gauge, href: "/build/ai-readiness-check", cta: "See the readiness check", accent: true, text: `Get one real answer from your own data, and know where you stand with AI, in about two weeks: a staff survey that finds hidden AI use, your main tools rated, your top 3 risks and a 30-day plan. The full $${READINESS_PRICE.flat} counts toward AI governance if you book within ${READINESS_PRICE.creditDays} days.` },
 ];
 
 /** Where to start: the free kit, then the two questions leaders ask first. */
@@ -56,13 +56,18 @@ export function HomePage() {
         <section className="pb-20 pt-10 lg:pt-20">
           <p className="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-3 py-1 font-mono text-xs text-muted">
             <span className="h-1.5 w-1.5 rounded-full bg-down" aria-hidden />
-            AI governance for businesses and nonprofits
+            AI for businesses and nonprofits, with guardrails
           </p>
           <h1 className="mt-6 max-w-[18ch] text-5xl font-extrabold leading-[1.02] tracking-[-0.035em] [text-wrap:balance] sm:text-6xl lg:text-7xl">
-            Use AI safely. <span className="text-amber">Then put it to work.</span>
+            Get answers from your numbers. <span className="text-amber">Without leaking your data.</span>
           </h1>
           <p className="mt-6 max-w-[58ch] text-lg text-soft sm:text-xl">
-            Your people are already using AI, often on free personal accounts, with information you&apos;d rather keep in house. We help you see which tools are in use, set clear rules and train your team. Then we help you put AI to work, safely, so it saves time without putting your people or your data at risk.
+            Ask your spreadsheets and reports questions in plain English and get answers in minutes. We set it up with simple guardrails: what stays in house, which tools are approved, and when a person checks the answer. From someone who spent years leading Databricks and data projects for large companies.
+          </p>
+          <p className="mt-4">
+            <Link href="/apps/dashwise" className={`inline-flex items-center gap-1.5 rounded text-sm font-semibold text-amber hover:underline ${focus}`}>
+              See it answer questions on a sample café&apos;s numbers <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
           </p>
           <ul className="mt-10 grid max-w-4xl gap-4 md:grid-cols-2">
             {FIRST_STEPS.map((e) => (
