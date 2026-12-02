@@ -16,19 +16,19 @@ export interface Service {
 /** Each service leads naturally to the next: learn, plan, build, look after it. */
 export const SERVICES: Service[] = [
   {
+    name: "Data & AI readiness check",
+    interest: "Data & AI readiness check",
+    tagline: "Your numbers already hold the answers, but nobody has time to dig them out. We answer one real question from your own data in plain English, safely, and show you where you stand with AI, in about two weeks.",
+    includes: ["One answer from your own data, with names and private details removed first", "Your main AI tools rated, your top 3 risks and a 30-day plan", "$950 flat, credited toward full AI governance"],
+    href: "/build/ai-readiness-check",
+    featured: true,
+  },
+  {
     name: "AI governance",
     interest: "AI governance",
     tagline: "Know which AI tools your people use and set clear rules, so your team can use AI on your own data with confidence and your leaders can see you're in control.",
     includes: ["An AI register of every tool in use, each rated with reasons", "A tailored AI policy and a short team training", "A one-page leadership or board briefing"],
     href: "/build/ai-governance",
-    featured: true,
-  },
-  {
-    name: "AI readiness check",
-    interest: "AI readiness check",
-    tagline: "Get one real answer from your own data and find out where you stand with AI, in about two weeks, before you commit to anything bigger.",
-    includes: ["One quick answer from your own data, safely", "A staff survey, your main AI tools rated, a readiness score and your top 3 risks", "$950 flat, credited toward full AI governance"],
-    href: "/build/ai-readiness-check",
   },
   {
     name: "Guided build",
@@ -200,7 +200,7 @@ export const PRINCIPLES = [
 
 export const BUILD_FAQS = [
   { q: "What kinds of AI apps do you build?", a: "Small, focused web apps and website assistants: tools that answer questions in your voice, turn messy requests into next steps, recommend the right product or service, or give people a short personal summary. Every app in GrowDaily is an example you can try." },
-  { q: "How much does it cost?", a: "The first 20-minute call is free. The AI readiness check is a fixed $950 first step that includes one answer from your own data. After that, guided build sessions, training, AI plans, apps and care plans are billed, with the price agreed up front based on what you actually need. First versions of apps are deliberately small so they're affordable and quick to try." },
+  { q: "How much does it cost?", a: "The first 20-minute call is free. The Data & AI readiness check is a fixed $950 first step that includes one answer from your own data. After that, guided build sessions, training, AI plans, apps and care plans are billed, with the price agreed up front based on what you actually need. First versions of apps are deliberately small so they're affordable and quick to try." },
   { q: "Do you offer AI training for teams?", a: "Yes. Hands-on workshops, live or on Zoom, that teach your team to use AI tools well and safely on their own real work, plus a simple AI policy." },
   { q: "Can you look after an app once it's built?", a: "Yes. A care plan covers hosting, monitoring, updates, small changes and a monthly check-in, for a simple monthly fee." },
   { q: "Who owns the app?", a: "You do. We hand over the code and the accounts it runs on, so you're never locked in." },
@@ -325,7 +325,7 @@ export interface ServicePage {
   faqs: { q: string; a: string }[];
 }
 
-/** The AI readiness check's flat price, and the full AI governance service it counts toward. */
+/** The Data & AI readiness check's flat price, and the full AI governance service it counts toward. */
 export const READINESS_PRICE = { flat: 950, governance: 5000, creditDays: 60 };
 
 /** The build workshop's price; shown on the workshop page, the services list and in search results. */
@@ -364,15 +364,15 @@ export const SERVICE_PAGES: ServicePage[] = [
       { q: "Will this stop our team from using AI?", a: "No. The goal is the opposite: clear rules let people use AI confidently. Most tools end up approved, some with simple limits." },
       { q: "Is this legal compliance?", a: "It's practical governance, not legal advice. We'll flag areas like health, financial or children's information where you should check with a qualified advisor, and keep your policy easy to update as laws change." },
       { q: "What do we get at the end?", a: "Your AI register, a tailored AI policy, a team training session and a one-page leadership briefing, all yours to keep and update." },
-      { q: "How much does AI governance cost?", a: "The first 20-minute call is free. After that it's priced up front, based on the size of your team and how many tools are in use. Want to start smaller? Our $950 AI readiness check shows where you stand in about two weeks, and its full price counts toward this service." },
+      { q: "How much does AI governance cost?", a: "The first 20-minute call is free. After that it's priced up front, based on the size of your team and how many tools are in use. Want to start smaller? Our $950 Data & AI readiness check shows where you stand in about two weeks, and its full price counts toward this service." },
     ],
   },
   {
     slug: "ai-readiness-check",
-    interest: "AI readiness check",
-    label: "AI readiness check",
+    interest: "Data & AI readiness check",
+    label: "Data & AI readiness check",
     title: "AI Readiness Check for Businesses & Nonprofits · $950 · GrowDaily",
-    description: "A $950 AI readiness check for businesses, nonprofits and churches: one quick answer from your own data, a leader interview, a staff survey that finds hidden AI use, your main AI tools rated, a readiness score, your top 3 risks and a 30-day plan, in about two weeks.",
+    description: "A $950 Data & AI readiness check for businesses, nonprofits and churches: one quick answer from your own data, a leader interview, a staff survey that finds hidden AI use, your main AI tools rated, a readiness score, your top 3 risks and a 30-day plan, in about two weeks.",
     h1: "Get your first answer from your own data, safely, in about two weeks",
     intro: "Your numbers already hold answers: which services make money, where donations dip, what's slipping. AI can find them in plain English, once you know which tools are safe to use with that data. The readiness check does both: one quick answer from your own data, plus a clear picture of the AI your team already uses, your top three risks and a 30-day plan.",
     sections: [
@@ -399,7 +399,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       ],
     },
     faqs: [
-      { q: "Who is the AI readiness check for?", a: "Businesses, nonprofits and churches whose people already use AI, where a leader wants to know where things stand before setting rules or spending more." },
+      { q: "Who is the Data & AI readiness check for?", a: "Businesses, nonprofits and churches whose people already use AI, where a leader wants to know where things stand before setting rules or spending more." },
       { q: "What do we get at the end?", a: "One answer from your own data, a readiness score, your main AI tools rated with reasons, your top three risks and a 30-day plan, all on one page, plus a 45-minute readout with your leaders." },
       { q: "What's the quick answer from our data?", a: "One question your leaders keep asking, like which services or programs bring in the most, answered from one spreadsheet you choose. You remove names and private details first, we check the file together, and we use an approved AI tool, so you see what AI can do with your numbers and how to do it safely." },
       { q: "How long does it take?", a: "About two weeks. Most of that is giving your team time to answer the 10-minute survey." },

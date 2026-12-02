@@ -122,7 +122,7 @@ export default function AboutPage() {
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-soft marker:text-amber">
             <li>
               <Link href="/build/ai-readiness-check" className={link}>
-                AI readiness check
+                Data & AI readiness check
               </Link>
               : find out where you stand with AI in about two weeks, for $950 flat.
             </li>
