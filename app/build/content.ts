@@ -321,7 +321,7 @@ export interface ServicePage {
   /** What makes this service different, shown after what's included. */
   different?: { title: string; text: string }[];
   /** Hero buttons, when they differ from "Ask for a quote" and "See what we've built". */
-  hero?: { primary: string; secondary: { label: string; href: string } };
+  hero?: { primary: string; secondary: { label: string; href: string }; note?: string };
   /** The pain this service solves, shown before what's included. */
   problem?: { title: string; text: string[] };
   /** A day-by-day delivery plan, with what the client does each day. */
@@ -386,9 +386,10 @@ export const SERVICE_PAGES: ServicePage[] = [
     hero: {
       primary: "Book a free CSV teardown",
       secondary: { label: "Try the live Dashwise demo", href: "/apps/dashwise" },
+      note: "Free, 20 minutes, and no sales pitch. We look at one of your exports together, using a sample or anonymized file, and tell you honestly whether the sprint fits.",
     },
     problem: {
-      title: "You don't need a BI team. You need straight answers from your numbers.",
+      title: "You don't need a data analyst or expensive reporting software. You need straight answers from your numbers.",
       text: [
         "Every week or month, someone exports files from QuickBooks, Stripe, Square or your donor system, fixes broken columns and stitches charts together for a leadership or board meeting.",
         "Meanwhile, people paste sensitive customer, financial or donor spreadsheets into free AI accounts just to get help with a formula, and nobody has time to stop it.",
@@ -396,7 +397,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     },
     sections: [
       { title: "Your own dashboard, like Dashwise", text: "Your key numbers compared with last week, clean trend charts, a short \"what changed this week\" summary and a box where you ask questions in plain English, like \"Which donors lapsed this quarter?\" It works the way our Dashwise demo does on a sample café's numbers, built on yours." },
-      { title: "A simple weekly update", text: "Next week, add the same exports the same way and the dashboard updates. We test it with a second week's file before handoff, so there are no fragile macros and no per-seat BI licenses." },
+      { title: "A simple weekly update", text: "Next week, add the same exports the same way and the dashboard updates. We test it with a second week's file before handoff, so there are no fragile macros and no expensive reporting software." },
       { title: "Your data, de-identified first", text: "You take names, emails and customer or donor IDs out of your exports before you send them. We check each file with you and mask anything left before any AI tool sees it." },
       { title: "A 1-page AI and data rulebook", text: "Plain rules for your team, written for the tools you actually use: which ones are fine for which data, what never goes in, and who to ask." },
       { title: "One round of changes", text: "On day 3 you see a short video of the dashboard with your numbers. Tell us what to change, and we make one round of changes on day 4." },
@@ -430,12 +431,11 @@ export const SERVICE_PAGES: ServicePage[] = [
       ],
     },
     faqs: [
-      { q: "Who is the sprint for?", a: "Businesses, nonprofits and churches that already pull the same exports every week or month and turn them into a report by hand, and want answers without hiring a BI team." },
+      { q: "Who is the sprint for?", a: "Businesses, nonprofits and churches that already pull the same exports every week or month and turn them into a report by hand, and want answers without hiring a data analyst." },
       { q: "What do we get at the end?", a: "Your own dashboard with your key numbers, trend charts, a \"what changed this week\" summary and plain-English questions, a tested weekly update, a 1-page AI and data rulebook and a recorded 30-minute handoff." },
       { q: "How much of our time does it take?", a: "About an hour across the week: 15 minutes to send your exports and questions, 10 minutes to review a short video, 5 minutes to send a second week's file, and the 30-minute handoff." },
       { q: "Where do our files go, and who sees them?", a: "Only Rafael and the people you name see them. Names and IDs come out before anything reaches AI, the exports you send are deleted within 30 days of handoff, and the numbers behind your dashboard are deleted whenever you ask." },
-      { q: "Can we see how it works first?", a: "Yes. Try the live Dashwise demo on a sample café's numbers, or book a free 20-minute call and bring a sample or de-identified spreadsheet. We'll tell you honestly whether the sprint fits." },
-      { q: "What's not included?", a: "Live links into other systems, more than 3 data sources, and cleaning more than 24 months of old files. Each of those can be quoted separately once your first dashboard is working." },
+      { q: "Can we see how it works first?", a: "Yes. Try the live Dashwise demo on a sample café's numbers, or book a free 20-minute CSV teardown: we look at one of your exports together, using a sample or anonymized file, with no sales pitch, and tell you honestly whether the sprint fits." },
       { q: "How much does it cost?", a: "$950 flat, per organization. If you book our full AI governance service within 60 days, the whole $950 comes off its $5,000 price." },
       { q: "Who will we work with?", a: "Rafael, who has been in technology leadership since 2003 and has spent about six years leading AI and cloud data platform work for large organizations, including Databricks modernization for a healthcare client whose program grew from 1 to 14 agile teams." },
     ],
