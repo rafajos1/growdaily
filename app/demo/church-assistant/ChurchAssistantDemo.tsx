@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
-import { ArrowRight, BookOpen, ChevronDown, Church, HeartHandshake, Quote, Send, ShieldCheck } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronDown, Church, HeartHandshake, Lock, Quote, Send, ShieldCheck } from "lucide-react";
 import { MAX_QUESTION, STARTERS, type ChurchAnswer } from "../../../lib/church-demo/ask";
 import { CHURCH_NAME, LIBRARY } from "../../../lib/church-demo/library";
 import { btnPrimary, btnSecondary, eyebrow } from "../../build/parts";
@@ -94,6 +94,17 @@ export function ChurchAssistantDemo() {
               </button>
             ))}
           </div>
+        </div>
+
+        <div role="note" className="mt-5 flex gap-3 rounded-xl border border-line bg-panel p-4 text-sm text-muted">
+          <Lock className="mt-0.5 h-4 w-4 shrink-0 text-amber" aria-hidden />
+          <p>
+            <strong className="text-fg">What happens to your question:</strong> it&apos;s sent to Anthropic&apos;s Claude to write the answer. GrowDaily doesn&apos;t save your questions or the answers, and there&apos;s no sign-in. This is a demo, so please don&apos;t type prayer requests or personal details. More in our{" "}
+            <Link href="/privacy#ai-features" className="underline underline-offset-2 hover:text-fg">
+              privacy policy
+            </Link>
+            .
+          </p>
         </div>
       </section>
 
