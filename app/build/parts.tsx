@@ -191,7 +191,7 @@ export function ServicesSection({ heading = "Learn it, plan it, build it, keep i
       <h2 id="services-heading" className="mt-2 text-3xl font-extrabold tracking-tight">
         {heading}
       </h2>
-      <p className="mt-2 max-w-[60ch] text-muted">Start with a free 20-minute call. Everything after that is priced up front for what you actually need.</p>
+      <p className="mt-2 max-w-[60ch] text-muted">Start with a free 20-minute call, or the $950 readiness check for a first answer from your own data. Everything after that is priced up front for what you actually need.</p>
       <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {SERVICES.map((sv) => (
           <article key={sv.name} className={`flex flex-col rounded-2xl border p-6 ${sv.featured ? "border-amber/40 bg-amber/[0.05] md:col-span-2 lg:col-span-4" : "border-line bg-panel"}`}>

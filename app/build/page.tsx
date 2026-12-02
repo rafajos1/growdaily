@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
   title: "AI Governance, Training & AI Apps · GrowDaily",
   description: DESCRIPTION,
   path: "/build",
-  image: ogImage("Use AI safely. Then put it to work.", "AI governance · Workshops · Guided builds · Custom apps"),
+  image: ogImage("Get answers from your numbers. Keep your data safe.", "Answers from your data · AI governance · Workshops · Custom apps"),
 });
 
 const serviceSchema = {
@@ -38,12 +38,12 @@ export default function BuildPage() {
       <BuildHeader />
       <main className="mx-auto max-w-6xl">
         <section className="pb-20 pt-10 lg:pt-16">
-          <p className={eyebrow}>AI governance · workshops · guided builds · custom apps</p>
+          <p className={eyebrow}>Answers from your data · AI governance · workshops · custom apps</p>
           <h1 className="mt-4 max-w-[20ch] text-5xl font-extrabold leading-[1.04] tracking-[-0.035em] [text-wrap:balance] sm:text-6xl">
-            Use AI safely. <span className="text-amber">Then put it to work</span>.
+            Get answers from your numbers. <span className="text-amber">Keep your data safe.</span>
           </h1>
           <p className="mt-6 max-w-[54ch] text-lg text-soft">
-            We help businesses and nonprofits see which AI tools their people use, set clear rules and train their teams. Then we help you put AI to work: hands-on workshops, guided builds or apps built for you. Every app on GrowDaily was built this way.
+            We help businesses and nonprofits get plain-English answers from the spreadsheets and reports they already have, with simple guardrails: what stays in house, which tools are approved and when a person checks the answer. Then we help you put AI to work: hands-on workshops, guided builds or apps built for you. Every app on GrowDaily was built this way.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#idea" className={btnPrimary}>
