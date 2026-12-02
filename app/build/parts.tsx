@@ -165,7 +165,30 @@ export function HowItWorks() {
   );
 }
 
-export function Faqs({ faqs, heading = "Questions people ask" }: { faqs: { q: string; a: string }[]; heading?: string }) {
+export function Faqs({ faqs, heading = "Questions people ask", collapsible = false }: { faqs: { q: string; a: string }[]; heading?: string; collapsible?: boolean }) {
+  if (collapsible) {
+    return (
+      <section aria-labelledby="faq-heading" className="pb-12 sm:pb-20">
+        <p className={eyebrow}>FAQ</p>
+        <h2 id="faq-heading" className="mt-2 text-3xl font-extrabold tracking-tight">
+          {heading}
+        </h2>
+        <div className="mt-6 divide-y divide-hairline rounded-2xl border border-line bg-panel">
+          {faqs.map(({ q, a }) => (
+            <details key={q} className="group px-5 py-4">
+              <summary className={`flex cursor-pointer list-none items-center justify-between gap-4 rounded font-semibold [&::-webkit-details-marker]:hidden ${focus}`}>
+                {q}
+                <span className="shrink-0 font-mono text-amber transition group-open:rotate-45" aria-hidden>
+                  +
+                </span>
+              </summary>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    );
+  }
   return (
     <section aria-labelledby="faq-heading" className="pb-20">
       <p className={eyebrow}>FAQ</p>
@@ -191,7 +214,7 @@ export function ServicesSection({ heading = "Learn it, plan it, build it, keep i
       <h2 id="services-heading" className="mt-2 text-3xl font-extrabold tracking-tight">
         {heading}
       </h2>
-      <p className="mt-2 max-w-[60ch] text-muted">Start with a free 20-minute call, or the $950 Data & AI readiness check for a first answer from your own data. Everything after that is priced up front for what you actually need.</p>
+      <p className="mt-2 max-w-[60ch] text-muted">Start with a free 20-minute call, or the $950 Spreadsheet-to-Dashboard Sprint for your own AI dashboard in 5 business days. Everything after that is priced up front for what you actually need.</p>
       <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {SERVICES.map((sv) => (
           <article key={sv.name} className={`flex flex-col rounded-2xl border p-6 ${sv.featured ? "border-amber/40 bg-amber/[0.05] md:col-span-2 lg:col-span-4" : "border-line bg-panel"}`}>

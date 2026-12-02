@@ -20,11 +20,11 @@ export function DashPreview() {
   const points = [
     { Icon: Sparkles, title: "See what changed", text: "A plain-English summary of the week, written from your numbers." },
     { Icon: MessageSquare, title: "Ask in plain English", text: "“Which day should we bake less?” and get an answer from your data." },
-    { Icon: Table, title: "No BI team needed", text: "Start from the spreadsheet you already have. Your team can build it in a workshop." },
+    { Icon: Table, title: "No BI team needed", text: "Start from the spreadsheet you already have. We set it up for you in a 5-day sprint." },
   ];
   return (
-    <section id="dashboards" aria-labelledby="dash-heading" className="scroll-mt-8 pb-20">
-      <div className="grid items-center gap-8 rounded-3xl border border-line bg-panel p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+    <section id="dashboards" aria-labelledby="dash-heading" className="scroll-mt-8 pb-10 sm:pb-20">
+      <div className="grid items-center gap-5 rounded-3xl border border-line bg-panel p-4 sm:gap-8 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
         <div>
           <p className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-[0.14em]" style={{ color: ACCENT }}>
             AI dashboards
@@ -32,10 +32,10 @@ export function DashPreview() {
               New · Beta
             </span>
           </p>
-          <h2 id="dash-heading" className="mt-3 text-3xl font-extrabold tracking-tight [text-wrap:balance] sm:text-4xl">
+          <h2 id="dash-heading" className="mt-3 text-2xl font-extrabold tracking-tight [text-wrap:balance] sm:text-4xl">
             Turn your spreadsheet into an AI dashboard
           </h2>
-          <ul className="mt-6 space-y-4">
+          <ul className="mt-6 hidden space-y-4 sm:block">
             {points.map(({ Icon, title, text }) => (
               <li key={title} className="flex gap-3">
                 <Icon className="mt-0.5 h-5 w-5 shrink-0" style={{ color: ACCENT }} aria-hidden />
@@ -46,7 +46,7 @@ export function DashPreview() {
               </li>
             ))}
           </ul>
-          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <div className="mt-7 hidden flex-wrap items-center gap-x-5 gap-y-3 sm:flex">
             <Link
               href="/apps/dashwise"
               className="inline-flex items-center gap-2 rounded-[10px] px-5 py-3 text-sm font-bold text-[#17220a] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber"
@@ -84,7 +84,7 @@ export function DashPreview() {
               );
             })}
           </div>
-          <div className="mt-3 rounded-xl border border-hairline bg-panel p-3">
+          <div className="mt-3 hidden rounded-xl border border-hairline bg-panel p-3 sm:block">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">Revenue by week</p>
             <div className="mt-2 flex h-20 items-end gap-1.5" aria-hidden>
               {weeks.map((w, i) => (
@@ -93,8 +93,8 @@ export function DashPreview() {
             </div>
           </div>
           <ul className="mt-3 space-y-1.5 text-sm">
-            {found.slice(1).map((f) => (
-              <li key={f.title} className="flex gap-2">
+            {found.slice(1).map((f, i) => (
+              <li key={f.title} className={i > 0 ? "hidden gap-2 sm:flex" : "flex gap-2"}>
                 <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color: ACCENT }} aria-hidden />
                 <span className="text-soft">{f.title}</span>
               </li>

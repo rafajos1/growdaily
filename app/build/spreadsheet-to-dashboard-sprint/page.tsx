@@ -1,6 +1,6 @@
 import { ServicePageView, serviceMetadata, servicePage } from "../ServicePageView";
 
-const page = servicePage("ai-readiness-check");
+const page = servicePage("spreadsheet-to-dashboard-sprint");
 export const metadata = serviceMetadata(page);
 
 export default function Page() {
