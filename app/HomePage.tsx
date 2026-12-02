@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, ClipboardCheck, EyeOff, FileText } from "lucide-react";
+import { ArrowRight, ClipboardCheck, EyeOff, FileText, Gauge } from "lucide-react";
 import { GovScorecard } from "./build/GovScorecard";
-import { caseByName } from "./build/content";
+import { caseByName, READINESS_PRICE } from "./build/content";
 import { CafeArt, DashArt, QuoteArt, RoomArt } from "./components/AppArt";
 import { DashPreview } from "./components/DashPreview";
 import { LogoMark } from "./components/LogoMark";
@@ -9,6 +9,12 @@ import { LogoMark } from "./components/LogoMark";
 const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber";
 const btnPrimary = `inline-flex items-center justify-center gap-2 rounded-[10px] bg-amber px-5 py-3 text-sm font-bold text-amber-ink transition hover:bg-amber-hover ${focus}`;
 const CALL = "/build#idea";
+
+/** The two first steps shown side by side at the top: the free kit and the paid readiness check. */
+const FIRST_STEPS = [
+  { price: "Free", name: "AI governance kit", Icon: ClipboardCheck, href: "/apps/governwise", cta: "Build your free kit", accent: false, text: "List the AI tools your team uses and get an AI register, a ready-to-adopt policy and a one-page summary for your leaders, in about 15 minutes." },
+  { price: `$${READINESS_PRICE.flat} flat`, name: "AI readiness check", Icon: Gauge, href: "/build/ai-readiness-check", cta: "See the readiness check", accent: true, text: `Know where you stand in about two weeks: a staff survey that finds hidden AI use, your main tools rated, your top 3 risks and a 30-day plan. The full $${READINESS_PRICE.flat} counts toward AI governance if you book within ${READINESS_PRICE.creditDays} days.` },
+];
 
 /** Where to start: the free kit, then the two questions leaders ask first. */
 const START = [
@@ -58,12 +64,27 @@ export function HomePage() {
           <p className="mt-6 max-w-[58ch] text-lg text-soft sm:text-xl">
             Your people are already using AI, often on free personal accounts, with information you&apos;d rather keep in house. We help you see which tools are in use, set clear rules and train your team. Then we help you put AI to work, safely, so it saves time without putting your people or your data at risk.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <ul className="mt-10 grid max-w-4xl gap-4 md:grid-cols-2">
+            {FIRST_STEPS.map((e) => (
+              <li key={e.name}>
+                <Link href={e.href} className={`group flex h-full flex-col rounded-2xl border bg-panel p-6 transition hover:border-[#35507a] ${e.accent ? "border-amber/40" : "border-line"} ${focus}`}>
+                  <span className="flex items-center justify-between gap-3">
+                    <e.Icon className="h-6 w-6 text-amber" aria-hidden />
+                    <span className="rounded-full bg-amber/15 px-2.5 py-0.5 font-mono text-xs font-bold text-amber">{e.price}</span>
+                  </span>
+                  <span className="mt-4 text-2xl font-extrabold tracking-tight">{e.name}</span>
+                  <span className="mt-2 flex-1 text-soft">{e.text}</span>
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-amber">
+                    {e.cta} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
+            <span className="text-sm text-muted">Rather talk it through first?</span>
             <Link href={CALL} className={btnPrimary}>
               Book a free 20-minute call <ArrowRight className="h-4 w-4" aria-hidden />
-            </Link>
-            <Link href="/apps/governwise" className="text-sm font-semibold text-soft underline-offset-4 hover:text-fg hover:underline">
-              Try the free AI governance kit
             </Link>
           </div>
         </section>
