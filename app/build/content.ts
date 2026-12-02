@@ -18,7 +18,7 @@ export const SERVICES: Service[] = [
   {
     name: "AI governance",
     interest: "AI governance",
-    tagline: "Know which AI tools your people use, set clear rules, and show your leadership you're in control, without slowing your team down.",
+    tagline: "Know which AI tools your people use and set clear rules, so your team can use AI on your own data with confidence and your leaders can see you're in control.",
     includes: ["An AI register of every tool in use, each rated with reasons", "A tailored AI policy and a short team training", "A one-page leadership or board briefing"],
     href: "/build/ai-governance",
     featured: true,
@@ -200,7 +200,7 @@ export const PRINCIPLES = [
 
 export const BUILD_FAQS = [
   { q: "What kinds of AI apps do you build?", a: "Small, focused web apps and website assistants: tools that answer questions in your voice, turn messy requests into next steps, recommend the right product or service, or give people a short personal summary. Every app in GrowDaily is an example you can try." },
-  { q: "How much does it cost?", a: "The first 20-minute call is free. After that, guided build sessions, training, AI plans, apps and care plans are billed, with the price agreed up front based on what you actually need. First versions of apps are deliberately small so they're affordable and quick to try." },
+  { q: "How much does it cost?", a: "The first 20-minute call is free. The AI readiness check is a fixed $950 first step that includes one answer from your own data. After that, guided build sessions, training, AI plans, apps and care plans are billed, with the price agreed up front based on what you actually need. First versions of apps are deliberately small so they're affordable and quick to try." },
   { q: "Do you offer AI training for teams?", a: "Yes. Hands-on workshops, live or on Zoom, that teach your team to use AI tools well and safely on their own real work, plus a simple AI policy." },
   { q: "Can you look after an app once it's built?", a: "Yes. A care plan covers hosting, monitoring, updates, small changes and a monthly check-in, for a simple monthly fee." },
   { q: "Who owns the app?", a: "You do. We hand over the code and the accounts it runs on, so you're never locked in." },
