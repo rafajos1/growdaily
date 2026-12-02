@@ -384,7 +384,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     h1: "Stop spending hours every week turning spreadsheets into a report",
     intro: "In 5 business days, we turn the CSV and Excel exports you already pull into a dashboard of your own numbers that answers questions in plain English. Names and private details come out first, and your team gets simple rules so nobody pastes customer or donor records into free AI accounts.",
     hero: {
-      primary: "Book a free 20-minute call",
+      primary: "Book a free CSV teardown",
       secondary: { label: "Try the live Dashwise demo", href: "/apps/dashwise" },
     },
     problem: {

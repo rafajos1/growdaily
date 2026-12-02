@@ -41,6 +41,9 @@ const FOUNDER = {
 export function ServicePageView({ page: p }: { page: ServicePage }) {
   const path = `/build/${p.slug}`;
   const founder = p.slug === "spreadsheet-to-dashboard-sprint" ? FOUNDER.sprint : FOUNDER.governance;
+  // The sprint page stays short on phones: its own plan replaces the generic steps, and the
+  // portfolio and other services are one click away on /build.
+  const focused = p.slug === "spreadsheet-to-dashboard-sprint";
   const service = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -269,21 +272,23 @@ export function ServicePageView({ page: p }: { page: ServicePage }) {
           </section>
         )}
 
-        <section id="work" aria-labelledby="work-heading" className="scroll-mt-8 pb-12 sm:pb-20">
-          <p className={eyebrow}>Our work</p>
-          <h2 id="work-heading" className="mt-2 text-3xl font-extrabold tracking-tight">
-            We build with AI every day
-          </h2>
-          <p className="mt-2 max-w-[60ch] text-muted">Every app on GrowDaily is ours, so what we teach and recommend comes from real use. Try a few.</p>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {CASES.slice(0, 3).map((c) => (
-              <CaseCard key={c.name} c={c} />
-            ))}
-          </div>
-        </section>
+        {!focused && (
+          <section id="work" aria-labelledby="work-heading" className="scroll-mt-8 pb-12 sm:pb-20">
+            <p className={eyebrow}>Our work</p>
+            <h2 id="work-heading" className="mt-2 text-3xl font-extrabold tracking-tight">
+              We build with AI every day
+            </h2>
+            <p className="mt-2 max-w-[60ch] text-muted">Every app on GrowDaily is ours, so what we teach and recommend comes from real use. Try a few.</p>
+            <div className="mt-8 grid gap-4 md:grid-cols-3">
+              {CASES.slice(0, 3).map((c) => (
+                <CaseCard key={c.name} c={c} />
+              ))}
+            </div>
+          </section>
+        )}
 
-        <ServicesSection heading="And when you're ready for more" />
-        <HowItWorks />
+        {!focused && <ServicesSection heading="And when you're ready for more" />}
+        {!focused && <HowItWorks />}
         <Faqs faqs={p.faqs} collapsible />
         <IdeaSection defaultInterest={p.interest} page={path} />
       </main>
