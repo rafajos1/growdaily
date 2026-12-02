@@ -99,6 +99,9 @@ export function HomePage() {
             <Link href="/build#work" className={`inline-flex items-center gap-1.5 rounded font-semibold text-soft hover:text-fg hover:underline ${focus}`}>
               More apps we&apos;ve built <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
+            <Link href="/start" className={`inline-flex items-center gap-1.5 rounded font-semibold text-soft hover:text-fg hover:underline ${focus}`}>
+              Chat with Ivy: see if our AI governance workshop fits your team <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
           </div>
         </section>
 
