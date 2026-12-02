@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { pageMetadata } from "../../lib/seo";
 import { BuildFooter, BuildHeader, eyebrow } from "../build/parts";
 
-const UPDATED = "2026-11-30";
+const UPDATED = "2026-12-01";
 const CONTACT = "hello@growdaily.ai";
 
 export const metadata: Metadata = pageMetadata({
@@ -43,7 +43,7 @@ export default function PrivacyPage() {
         <p className={`${eyebrow} pt-8`}>Privacy</p>
         <h1 className="mt-3 text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-5xl">Privacy policy</h1>
         <p className="mt-4 text-sm text-muted">
-          Last updated <time dateTime={UPDATED}>November 30, 2026</time>
+          Last updated <time dateTime={UPDATED}>December 1, 2026</time>
         </p>
 
         <div className="mt-8 rounded-2xl border border-amber/30 bg-amber/[0.06] p-5 sm:p-6">
@@ -72,6 +72,7 @@ export default function PrivacyPage() {
           <p>When you choose to use an AI feature, our server sends only what that feature needs to Anthropic&apos;s Claude API and returns the answer to you:</p>
           <ul className="list-disc space-y-2 pl-5 marker:text-amber">
             <li>Ask: the question you type.</li>
+            <li>Church assistant demo: the question you type, with the sample church&apos;s library.</li>
             <li>Habitwise weekly review: a summary of your habits and check-offs.</li>
             <li>Moodwise insights: a summary of your mood, energy, sleep and tags. Your notes are never sent.</li>
             <li>Planwise: the to-do list you type and your day&apos;s start and end times.</li>
