@@ -121,10 +121,10 @@ export default function AboutPage() {
           </h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-soft marker:text-amber">
             <li>
-              <Link href="/build/ai-readiness-check" className={link}>
-                Data & AI readiness check
+              <Link href="/build/spreadsheet-to-dashboard-sprint" className={link}>
+                Spreadsheet-to-Dashboard Sprint
               </Link>
-              : find out where you stand with AI in about two weeks, for $950 flat.
+              : your own AI dashboard from the spreadsheets you already pull, in 5 business days, for $950 flat.
             </li>
             <li>
               <Link href="/build/ai-governance" className={link}>

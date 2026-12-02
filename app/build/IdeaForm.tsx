@@ -13,7 +13,7 @@ export const INTEREST_EVENT = "growdaily:build-interest";
 
 const PROMPTS: Record<Interest, { label: string; placeholder: string }> = {
   "AI governance": { label: "Tell us about your team and how it uses AI today", placeholder: "e.g. 30 staff. Some use ChatGPT on personal accounts and our board asked for an AI policy." },
-  "Data & AI readiness check": { label: "Tell us about your team and how it uses AI today", placeholder: "e.g. 40 staff. People use ChatGPT and Copilot, and our leaders want to know where we stand before we set rules." },
+  "Spreadsheet-to-Dashboard Sprint": { label: "Which reports do you rebuild by hand, and from which exports?", placeholder: "e.g. Every Monday we export sales from Square and our waste log, and spend half a day turning them into a report for the owners." },
   "Guided build": { label: "What tool would you like to build?", placeholder: "e.g. A simple way for customers to book appointments and get reminders, that I can change myself." },
   "Build an app": { label: "What do you wish an app did for you?", placeholder: "e.g. Answer customer questions on our website and send me the ones that need a person." },
   "AI training": { label: "Tell us about your team and what you'd like to learn", placeholder: "e.g. 12 staff, a few use ChatGPT. We'd like to save time on emails and meeting notes, safely." },

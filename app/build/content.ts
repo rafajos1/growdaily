@@ -16,11 +16,11 @@ export interface Service {
 /** Each service leads naturally to the next: learn, plan, build, look after it. */
 export const SERVICES: Service[] = [
   {
-    name: "Data & AI readiness check",
-    interest: "Data & AI readiness check",
-    tagline: "Your numbers already hold the answers, but nobody has time to dig them out. We answer one real question from your own data in plain English, safely, and show you where you stand with AI, in about two weeks.",
-    includes: ["One answer from your own data, with names and private details removed first", "Your main AI tools rated, your top 3 risks and a 30-day plan", "$950 flat, credited toward full AI governance"],
-    href: "/build/ai-readiness-check",
+    name: "Spreadsheet-to-Dashboard Sprint",
+    interest: "Spreadsheet-to-Dashboard Sprint",
+    tagline: "Stop spending hours every week turning spreadsheets into a report. In 5 business days we turn the exports you already pull into a dashboard of your own numbers that answers questions in plain English, with private details removed first.",
+    includes: ["Your key numbers, trend charts and a \"what changed this week\" summary", "Plain-English questions, a tested weekly update and a 1-page AI and data rulebook", "$950 flat, credited toward full AI governance"],
+    href: "/build/spreadsheet-to-dashboard-sprint",
     featured: true,
   },
   {
@@ -200,7 +200,7 @@ export const PRINCIPLES = [
 
 export const BUILD_FAQS = [
   { q: "What kinds of AI apps do you build?", a: "Small, focused web apps and website assistants: tools that answer questions in your voice, turn messy requests into next steps, recommend the right product or service, or give people a short personal summary. Every app in GrowDaily is an example you can try." },
-  { q: "How much does it cost?", a: "The first 20-minute call is free. The Data & AI readiness check is a fixed $950 first step that includes one answer from your own data. After that, guided build sessions, training, AI plans, apps and care plans are billed, with the price agreed up front based on what you actually need. First versions of apps are deliberately small so they're affordable and quick to try." },
+  { q: "How much does it cost?", a: "The first 20-minute call is free. The Spreadsheet-to-Dashboard Sprint is a fixed $950 first step: your own AI dashboard in 5 business days. After that, guided build sessions, training, AI plans, apps and care plans are billed, with the price agreed up front based on what you actually need. First versions of apps are deliberately small so they're affordable and quick to try." },
   { q: "Do you offer AI training for teams?", a: "Yes. Hands-on workshops, live or on Zoom, that teach your team to use AI tools well and safely on their own real work, plus a simple AI policy." },
   { q: "Can you look after an app once it's built?", a: "Yes. A care plan covers hosting, monitoring, updates, small changes and a monthly check-in, for a simple monthly fee." },
   { q: "Who owns the app?", a: "You do. We hand over the code and the accounts it runs on, so you're never locked in." },
@@ -309,7 +309,7 @@ export const audienceBySlug = (slug: string) => AUDIENCES.find((a) => a.slug ===
 export const caseByName = (name: string) => CASES.find((c) => c.name === name)!;
 
 export interface ServicePage {
-  slug: "ai-governance" | "ai-readiness-check" | "ai-training" | "ai-consulting";
+  slug: "ai-governance" | "spreadsheet-to-dashboard-sprint" | "ai-training" | "ai-consulting";
   interest: Interest;
   label: string;
   title: string;
@@ -320,13 +320,21 @@ export interface ServicePage {
   forWho: string[];
   /** What makes this service different, shown after what's included. */
   different?: { title: string; text: string }[];
+  /** Hero buttons, when they differ from "Ask for a quote" and "See what we've built". */
+  hero?: { primary: string; secondary: { label: string; href: string } };
+  /** The pain this service solves, shown before what's included. */
+  problem?: { title: string; text: string[] };
+  /** A day-by-day delivery plan, with what the client does each day. */
+  plan?: { day: string; title: string; text: string; you: string }[];
+  /** Plain answers on where client files go, who sees them and how long they're kept. */
+  dataCare?: { title: string; text: string }[];
   /** Published pricing, when the service has a fixed price. Without a regular price, the price shown is the flat price. */
   price?: { regular?: number; pilot: number; pilotLabel: string; terms: string[]; note?: string; cta?: string };
   faqs: { q: string; a: string }[];
 }
 
-/** The Data & AI readiness check's flat price, and the full AI governance service it counts toward. */
-export const READINESS_PRICE = { flat: 950, governance: 5000, creditDays: 60 };
+/** The Spreadsheet-to-Dashboard Sprint's flat price, and the full AI governance service it counts toward. */
+export const SPRINT_PRICE = { flat: 950, governance: 5000, creditDays: 60 };
 
 /** The build workshop's price; shown on the workshop page, the services list and in search results. */
 export const WORKSHOP_PRICE = { regular: 2000, pilot: 750 };
@@ -364,48 +372,72 @@ export const SERVICE_PAGES: ServicePage[] = [
       { q: "Will this stop our team from using AI?", a: "No. The goal is the opposite: clear rules let people use AI confidently. Most tools end up approved, some with simple limits." },
       { q: "Is this legal compliance?", a: "It's practical governance, not legal advice. We'll flag areas like health, financial or children's information where you should check with a qualified advisor, and keep your policy easy to update as laws change." },
       { q: "What do we get at the end?", a: "Your AI register, a tailored AI policy, a team training session and a one-page leadership briefing, all yours to keep and update." },
-      { q: "How much does AI governance cost?", a: "The first 20-minute call is free. After that it's priced up front, based on the size of your team and how many tools are in use. Want to start smaller? Our $950 Data & AI readiness check shows where you stand in about two weeks, and its full price counts toward this service." },
+      { q: "How much does AI governance cost?", a: "The first 20-minute call is free. After that it's priced up front, based on the size of your team and how many tools are in use. Want to start smaller? Our $950 Spreadsheet-to-Dashboard Sprint gives you a dashboard of your own numbers and a 1-page AI and data rulebook in 5 business days, and its full price counts toward this service." },
     ],
   },
   {
-    slug: "ai-readiness-check",
-    interest: "Data & AI readiness check",
-    label: "Data & AI readiness check",
-    title: "AI Readiness Check for Businesses & Nonprofits · $950 · GrowDaily",
-    description: "A $950 Data & AI readiness check for businesses, nonprofits and churches: one quick answer from your own data, a leader interview, a staff survey that finds hidden AI use, your main AI tools rated, a readiness score, your top 3 risks and a 30-day plan, in about two weeks.",
-    h1: "Get your first answer from your own data, safely, in about two weeks",
-    intro: "Your numbers already hold answers: which services make money, where donations dip, what's slipping. AI can find them in plain English, once you know which tools are safe to use with that data. The readiness check does both: one quick answer from your own data, plus a clear picture of the AI your team already uses, your top three risks and a 30-day plan.",
+    slug: "spreadsheet-to-dashboard-sprint",
+    interest: "Spreadsheet-to-Dashboard Sprint",
+    label: "Spreadsheet-to-Dashboard Sprint",
+    title: "Spreadsheet-to-Dashboard Sprint: Your AI Dashboard in 5 Days · $950 · GrowDaily",
+    description: "A $950 Spreadsheet-to-Dashboard Sprint for businesses, nonprofits and churches: in 5 business days we turn the CSV and Excel exports you already pull into a plain-English AI dashboard of your own numbers, with private details removed first and a 1-page AI and data rulebook for your team.",
+    h1: "Stop spending hours every week turning spreadsheets into a report",
+    intro: "In 5 business days, we turn the CSV and Excel exports you already pull into a dashboard of your own numbers that answers questions in plain English. Names and private details come out first, and your team gets simple rules so nobody pastes customer or donor records into free AI accounts.",
+    hero: {
+      primary: "Book a free 20-minute call",
+      secondary: { label: "Try the live Dashwise demo", href: "/apps/dashwise" },
+    },
+    problem: {
+      title: "You don't need a BI team. You need straight answers from your numbers.",
+      text: [
+        "Every week or month, someone exports files from QuickBooks, Stripe, Square or your donor system, fixes broken columns and stitches charts together for a leadership or board meeting.",
+        "Meanwhile, people paste sensitive customer, financial or donor spreadsheets into free AI accounts just to get help with a formula, and nobody has time to stop it.",
+      ],
+    },
     sections: [
-      { title: "One quick answer from your own data", text: "We take one question your leaders keep asking and answer it from a spreadsheet you choose, using an approved AI tool. You see the answer, how AI got there and what a person checked." },
-      { title: "Your data, de-identified first", text: "You pick one spreadsheet export and take out names, emails and donor or client details before you send it. We check it together on a short call before any AI tool sees it." },
-      { title: "A leader interview", text: "A 60-minute conversation with you and anyone who sets the rules: how AI is used today, what worries you, what you hope it could do, and the one question you'd most like your numbers to answer." },
-      { title: "A 10-minute staff survey", text: "A short, no-blame survey that finds the AI tools people actually use, including free accounts on personal phones, and what information goes into them." },
-      { title: "Your main tools rated", text: "Each of your main AI tools marked approved, approved with limits, or not allowed, with the reason in plain English." },
-      { title: "A readiness score and your top 3 risks", text: "Where you stand on policy, ownership, accounts, data, training and review, and the three risks to deal with first." },
-      { title: "A 30-day plan on one page", text: "The few steps that matter most this month, who owns each one, and what can wait. Yours to keep." },
-      { title: "A 45-minute readout", text: "We walk your leaders through the findings, answer questions and agree on next steps together." },
+      { title: "Your own dashboard, like Dashwise", text: "Your key numbers compared with last week, clean trend charts, a short \"what changed this week\" summary and a box where you ask questions in plain English, like \"Which donors lapsed this quarter?\" It works the way our Dashwise demo does on a sample café's numbers, built on yours." },
+      { title: "A simple weekly update", text: "Next week, add the same exports the same way and the dashboard updates. We test it with a second week's file before handoff, so there are no fragile macros and no per-seat BI licenses." },
+      { title: "Your data, de-identified first", text: "You take names, emails and customer or donor IDs out of your exports before you send them. We check each file with you and mask anything left before any AI tool sees it." },
+      { title: "A 1-page AI and data rulebook", text: "Plain rules for your team, written for the tools you actually use: which ones are fine for which data, what never goes in, and who to ask." },
+      { title: "One round of changes", text: "On day 3 you see a short video of the dashboard with your numbers. Tell us what to change, and we make one round of changes on day 4." },
+      { title: "A 30-minute handoff, recorded", text: "We walk your owner or operations lead through the weekly update and asking questions, then send the recording so anyone on your team can do it without calling IT." },
     ],
-    forWho: ["Owners and executive directors", "Nonprofits and churches with staff and volunteers", "Leaders whose teams already use AI", "Boards asking \"where do we stand?\""],
+    forWho: ["Owners and operations leads", "Nonprofit finance and development leads", "Church administrators", "Anyone who rebuilds the same report every week"],
+    plan: [
+      { day: "Day 1", title: "Your files and your questions", text: "We read your 2 or 3 exports, check that private details are out, tidy the columns and agree on the 5 questions you ask every week.", you: "Send the exports and your 5 questions (15 minutes)" },
+      { day: "Day 2", title: "The dashboard", text: "We build your dashboard: your key numbers, the trend charts, the \"what changed\" summary and the question box.", you: "Nothing" },
+      { day: "Day 3", title: "Rulebook and preview", text: "We write your 1-page AI and data rulebook and send a 5-minute video of the dashboard with your numbers.", you: "Watch the video and reply with changes (10 minutes)" },
+      { day: "Day 4", title: "Changes and update test", text: "We make your round of changes and test the weekly update with a second week's export.", you: "Send a second week's export (5 minutes)" },
+      { day: "Day 5", title: "Handoff", text: "A 30-minute call to walk through the weekly update and asking questions. You get the recording, the links and the rulebook.", you: "Join the 30-minute call" },
+    ],
+    dataCare: [
+      { title: "Who sees your files", text: "Rafael, and the people on your team you name. Nobody else, and nothing is shared or sold." },
+      { title: "What goes to AI", text: "Only de-identified numbers. Plain-English questions are answered by Anthropic's Claude, through its business API, from those numbers alone." },
+      { title: "Where your dashboard lives", text: "In a private workspace only your team can open. We agree in writing where it runs, ours or your own account, before we start." },
+      { title: "How long we keep it", text: "The exports you send are deleted within 30 days of handoff. The numbers behind your dashboard stay only while you use it, and are deleted whenever you ask." },
+    ],
     price: {
-      pilot: READINESS_PRICE.flat,
+      pilot: SPRINT_PRICE.flat,
       pilotLabel: "One flat price",
-      note: "Per organization, not per person.",
-      cta: "Ask for a readiness check",
+      note: "Per organization, not per person. Paid up front, or half at kickoff and half before handoff.",
+      cta: "Ask about the sprint",
       terms: [
-        "About two weeks from the first conversation to your readout",
-        "One quick answer from your own data, a leader interview, a 10-minute staff survey, your main tools rated, a readiness score, your top 3 risks and a 30-day plan",
-        `Book our full AI governance service within ${READINESS_PRICE.creditDays} days and the whole $${READINESS_PRICE.flat.toLocaleString("en-US")} comes off its $${READINESS_PRICE.governance.toLocaleString("en-US")} price`,
-        "Low enough that an owner or executive director can say yes without waiting for a board",
+        "5 business days from kickoff to handoff, and about an hour of your team's time",
+        "Up to 3 spreadsheet or CSV exports and up to 6 key numbers or charts",
+        "Your 1-page AI and data rulebook and a recorded 30-minute handoff",
+        `Book our full AI governance service within ${SPRINT_PRICE.creditDays} days and the whole $${SPRINT_PRICE.flat.toLocaleString("en-US")} comes off its $${SPRINT_PRICE.governance.toLocaleString("en-US")} price`,
+        "Not included, and quoted separately: live links into other systems, more than 3 data sources, or cleaning more than 24 months of old files",
       ],
     },
     faqs: [
-      { q: "Who is the Data & AI readiness check for?", a: "Businesses, nonprofits and churches whose people already use AI, where a leader wants to know where things stand before setting rules or spending more." },
-      { q: "What do we get at the end?", a: "One answer from your own data, a readiness score, your main AI tools rated with reasons, your top three risks and a 30-day plan, all on one page, plus a 45-minute readout with your leaders." },
-      { q: "What's the quick answer from our data?", a: "One question your leaders keep asking, like which services or programs bring in the most, answered from one spreadsheet you choose. You remove names and private details first, we check the file together, and we use an approved AI tool, so you see what AI can do with your numbers and how to do it safely." },
-      { q: "How long does it take?", a: "About two weeks. Most of that is giving your team time to answer the 10-minute survey." },
+      { q: "Who is the sprint for?", a: "Businesses, nonprofits and churches that already pull the same exports every week or month and turn them into a report by hand, and want answers without hiring a BI team." },
+      { q: "What do we get at the end?", a: "Your own dashboard with your key numbers, trend charts, a \"what changed this week\" summary and plain-English questions, a tested weekly update, a 1-page AI and data rulebook and a recorded 30-minute handoff." },
+      { q: "How much of our time does it take?", a: "About an hour across the week: 15 minutes to send your exports and questions, 10 minutes to review a short video, 5 minutes to send a second week's file, and the 30-minute handoff." },
+      { q: "Where do our files go, and who sees them?", a: "Only Rafael and the people you name see them. Names and IDs come out before anything reaches AI, the exports you send are deleted within 30 days of handoff, and the numbers behind your dashboard are deleted whenever you ask." },
+      { q: "Can we see how it works first?", a: "Yes. Try the live Dashwise demo on a sample café's numbers, or book a free 20-minute call and bring a sample or de-identified spreadsheet. We'll tell you honestly whether the sprint fits." },
+      { q: "What's not included?", a: "Live links into other systems, more than 3 data sources, and cleaning more than 24 months of old files. Each of those can be quoted separately once your first dashboard is working." },
       { q: "How much does it cost?", a: "$950 flat, per organization. If you book our full AI governance service within 60 days, the whole $950 comes off its $5,000 price." },
-      { q: "How is this different from full AI governance?", a: "The readiness check tells you where you stand and what to do first. Full AI governance does the work: a complete AI register, a tailored policy, team training, hardening the riskiest tools and a leadership briefing." },
-      { q: "Who will we work with?", a: "Rafael, who took enterprise AI agents from idea to production at a national clean energy company and led Databricks and AI modernization for large companies. He's trained in Microsoft Enterprise AI Governance." },
+      { q: "Who will we work with?", a: "Rafael, who has been in technology leadership since 2003 and has spent about six years leading AI and cloud data platform work for large organizations, including Databricks modernization for a healthcare client whose program grew from 1 to 14 agile teams." },
     ],
   },
   {
