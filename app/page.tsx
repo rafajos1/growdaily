@@ -7,7 +7,7 @@ export const metadata: Metadata = pageMetadata({
   title: "GrowDaily: AI Governance for Businesses & Nonprofits",
   description: "Practical AI governance for businesses and nonprofits: find the AI tools your people use, set clear rules, train your team, then put AI to work safely.",
   path: "/",
-  image: ogImage("Use AI safely. Then put it to work.", "AI governance for businesses and nonprofits"),
+  image: ogImage("Get answers from your numbers. Without leaking your data.", "AI for businesses and nonprofits, with guardrails"),
 });
 
 export default function Page() {
