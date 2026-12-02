@@ -195,7 +195,7 @@ export function IntakeChat({ page = "/start" }: { page?: string }) {
 
       {stage !== "fallback" && (
         <p className="mt-4 text-xs text-muted">
-          You&apos;re chatting with an AI assistant, not a person. We keep this conversation for up to 90 days to improve the assistant, and use your details only to reply to you. Please don&apos;t share passwords or customer data.{" "}
+          You&apos;re chatting with Ivy, an AI assistant, not a person. We keep this conversation for up to 90 days to improve the assistant, and use your details only to reply to you. Please don&apos;t share passwords or customer data.{" "}
           <Link href="/privacy" className="underline underline-offset-2 hover:text-fg">
             Privacy
           </Link>

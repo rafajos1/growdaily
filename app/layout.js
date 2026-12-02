@@ -3,6 +3,7 @@ import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { DM_Mono, Manrope } from "next/font/google";
 import { SyncAgent } from "./components/SyncAgent";
+import { IvyLauncher } from "./components/IvyLauncher";
 
 const GA_ID = "G-D3TJDXQZBD";
 
@@ -26,6 +27,7 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${manrope.variable} ${dmMono.variable}`}>
       <body className="min-h-screen font-sans antialiased">
         {children}
+        <IvyLauncher />
         <SyncAgent />
         {/* Vercel Web Analytics: cookieless visitor and page counts */}
         <Analytics />
