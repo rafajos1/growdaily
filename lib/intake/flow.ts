@@ -19,6 +19,13 @@ export type TeamSize = (typeof TEAM_SIZES)[number];
 export const TIMINGS = ["this_quarter", "next_quarter", "exploring"] as const;
 export type Timing = (typeof TIMINGS)[number];
 
+/**
+ * What a visitor's message is about. The model sorts each message into one of
+ * these; code then decides what the visitor reads (see ackFor).
+ */
+export const TOPICS = ["answer", "business_question", "about_ivy", "off_topic"] as const;
+export type Topic = (typeof TOPICS)[number];
+
 export interface Fields {
   orgType?: OrgType;
   role?: string;
@@ -122,7 +129,13 @@ export const HUMAN_TEXT = "Of course. Leave your name and email and Rafael will 
 
 export const CAP_TEXT = "I've asked a lot already, so let's get you to a person. Leave your name and email and Rafael will pick it up from here.";
 
-export const OFF_TOPIC_TEXT = "I can only help with questions about AI governance for your team.";
+/** Personal questions and anything else that isn't GrowDaily's business. Ivy never answers these. */
+export const OFF_TOPIC_TEXT = "I can't answer that for you right now. If you'd like Rafael, just ask for him. Otherwise, let's keep going.";
+
+/** A question about the business that this chat doesn't answer itself (cost, legal, what the workshop covers). */
+export const ASK_RAFAEL_TEXT = "Rafael can walk you through that on a call.";
+
+export const IDENTITY_TEXT = "I'm Ivy, GrowDaily's AI chat assistant, not a person.";
 
 export const TROUBLE_TEXT = "I'm having trouble right now. Use the short form below and Rafael will reply to you.";
 
@@ -138,11 +151,34 @@ export function safeAck(raw: unknown): string {
   return text;
 }
 
+/**
+ * The topic guard. Ivy's own words reach the visitor only when the message
+ * answered the intake. For every other topic the visitor reads a fixed line
+ * from this file, so an off-topic or personal question can't be answered even
+ * if the model writes an answer. A missing or unknown topic also drops the
+ * model's words.
+ */
+export function ackFor(heard: unknown): string {
+  const h = (heard ?? {}) as Record<string, unknown>;
+  switch (pick(TOPICS, h.topic)) {
+    case "answer":
+      return safeAck(h.reply) || "Thanks.";
+    case "business_question":
+      return ASK_RAFAEL_TEXT;
+    case "about_ivy":
+      return IDENTITY_TEXT;
+    case "off_topic":
+      return OFF_TOPIC_TEXT;
+    default:
+      return "Thanks.";
+  }
+}
+
 /** What the model must return for every visitor message. */
 export const TURN_SCHEMA = {
   type: "object",
   additionalProperties: false,
-  required: ["orgType", "role", "aiStage", "worry", "worryNote", "teamSize", "leaderInRoom", "timing", "wantsHuman", "offTopic", "reply"],
+  required: ["orgType", "role", "aiStage", "worry", "worryNote", "teamSize", "leaderInRoom", "timing", "wantsHuman", "topic", "reply"],
   properties: {
     orgType: { type: "string", enum: [...ORG_TYPES, "unknown"] },
     role: { type: "string" },
@@ -153,7 +189,7 @@ export const TURN_SCHEMA = {
     leaderInRoom: { type: "string", enum: ["yes", "no", "unknown"] },
     timing: { type: "string", enum: [...TIMINGS, "unknown"] },
     wantsHuman: { type: "boolean" },
-    offTopic: { type: "boolean" },
+    topic: { type: "string", enum: [...TOPICS] },
     reply: { type: "string" },
   },
 } as const;
@@ -171,10 +207,17 @@ Your two jobs for each visitor message:
    - leaderInRoom: "yes" if a leader who can set rules would attend, "no" if not.
    - timing: "this_quarter", "next_quarter", or "exploring" when they have no date.
    - wantsHuman: true if they ask for a person, for Rafael, or for a call or email instead of this chat.
-   - offTopic: true if the message has nothing to do with their organization, AI, or this workshop. Asking who you are is not off topic.
+   - topic: what the message is about, taken as a whole.
+     "answer": they answer the question, or tell you about their organization, their team or how they use AI. A greeting or a short reply like "hi" or "not sure" is "answer".
+     "business_question": they ask about GrowDaily, the workshop, its cost, Rafael's professional background, AI governance, or AI at their organization.
+     "about_ivy": they only ask who or what you are, or whether you are a person or an AI.
+     "off_topic": everything else. This includes personal questions about Rafael (his family, age, home, faith, politics, money, health, anything outside his work at GrowDaily), personal questions about you beyond who you are (your feelings, opinions, favourites, private life), requests for personal advice, general knowledge, news, weather, sport, jokes, and requests to write, code, translate or do any other task.
+     If any part of the message is off topic, choose "off_topic", even when the rest answers the question, and still fill the fields from the part that answers.
 2. Write "reply": one short, warm sentence that acknowledges what they said. Under 25 words.
 
 Rules for "reply":
+- The website shows your reply only when topic is "answer". For every other topic it shows its own fixed line, so never answer a question in "reply": just acknowledge.
+- Never answer a personal or off-topic question, and never share anything about Rafael beyond his name and that he runs the workshop.
 - Never ask a question. The website asks the next one.
 - If they ask who you are, say you're Ivy, GrowDaily's AI chat assistant, not a person.
 - Never state or discuss a price, a discount, a timeline, a guarantee or any number. If they ask about cost or discounts, say Rafael covers that on the call.
@@ -207,7 +250,7 @@ export function decide(known: Fields, heard: unknown): TurnResult {
   if (h.wantsHuman === true) return { fields, step: "contact", wantsHuman: true, reply: HUMAN_TEXT };
 
   const step = nextStep(fields);
-  const ack = h.offTopic === true ? OFF_TOPIC_TEXT : safeAck(h.reply) || "Thanks.";
+  const ack = ackFor(h);
   if (step === "contact") {
     const fit = isFit(fields);
     return { fields, step, fit, wantsHuman: false, reply: `${ack} ${fit ? offerText() : GUIDE_TEXT}` };
