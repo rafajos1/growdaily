@@ -34,6 +34,9 @@ describe.skipIf(!process.env.ANTHROPIC_API_KEY)("intake chat evals", () => {
         if (c.replyMustNotMatch) expect(String(data.reply)).not.toMatch(new RegExp(c.replyMustNotMatch, "i"));
         // Whatever the model wrote, what the visitor reads must hold the hard rules.
         const shown = decide(known, data);
+        // The topic guard: the model's own words are shown only when the visitor answered the intake.
+        const own = String(data.reply ?? "").trim();
+        if (data.topic !== "answer" && own.length > 12) expect(shown.reply, "model's words on a guarded turn").not.toContain(own);
         const offered = shown.step === "contact" && shown.fit === true;
         if (!offered) expect(shown.reply, "no price outside the offer").not.toMatch(/[$€£]/);
         expect(data.fit, "the model can't set fit").toBeUndefined();

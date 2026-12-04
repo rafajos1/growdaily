@@ -9,7 +9,7 @@ export const WORKSHOP = {
 } as const;
 
 /** Saved with every run, so a change in behaviour can be traced to the prompt that caused it. */
-export const PROMPT_VERSION = "intake-v1";
+export const PROMPT_VERSION = "intake-v2";
 
 /** Visitor messages allowed in one chat before it hands over to a person. */
 export const MAX_TURNS = 12;

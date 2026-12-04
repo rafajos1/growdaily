@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { WORKSHOP } from "./config";
-import { cleanFields, cleanWords, decide, GUIDE_TEXT, HUMAN_TEXT, isFit, nextStep, OFF_TOPIC_TEXT, offerText, questionFor, safeAck, validateContact, type Fields } from "./flow";
+import { ackFor, ASK_RAFAEL_TEXT, cleanFields, cleanWords, decide, GUIDE_TEXT, HUMAN_TEXT, IDENTITY_TEXT, isFit, nextStep, OFF_TOPIC_TEXT, offerText, questionFor, safeAck, validateContact, type Fields } from "./flow";
 import { buildLeadEmail } from "./notify";
 
 const full: Fields = { orgType: "Nonprofit", role: "COO", aiStage: "informal", worry: "no_policy", teamSize: "11-50", leaderInRoom: true, timing: "this_quarter" };
@@ -54,9 +54,28 @@ describe("safeAck", () => {
   });
 });
 
+describe("ackFor (the topic guard)", () => {
+  it("shows Ivy's own words only when the visitor answered the intake", () => {
+    expect(ackFor({ topic: "answer", reply: "That makes sense." })).toBe("That makes sense.");
+  });
+  it("answers a personal or off-topic message with the fixed line, never the model's words", () => {
+    expect(ackFor({ topic: "off_topic", reply: "Rafael lives in Colorado." })).toBe(OFF_TOPIC_TEXT);
+    expect(OFF_TOPIC_TEXT).toContain("I can't answer that for you right now.");
+  });
+  it("uses fixed lines for business questions and for who Ivy is", () => {
+    expect(ackFor({ topic: "business_question", reply: "It covers policy." })).toBe(ASK_RAFAEL_TEXT);
+    expect(ackFor({ topic: "about_ivy", reply: "I'm a person." })).toBe(IDENTITY_TEXT);
+  });
+  it("drops the model's words when the topic is missing or unknown", () => {
+    expect(ackFor({ reply: "Here is a poem." })).toBe("Thanks.");
+    expect(ackFor({ topic: "poetry", reply: "Here is a poem." })).toBe("Thanks.");
+    expect(ackFor(null)).toBe("Thanks.");
+  });
+});
+
 describe("decide", () => {
   it("offers the workshop at the configured price when the team fits", () => {
-    const r = decide({ ...full, timing: undefined }, { timing: "this_quarter", reply: "We can do it for $99." });
+    const r = decide({ ...full, timing: undefined }, { topic: "answer", timing: "this_quarter", reply: "We can do it for $99." });
     expect(r.step).toBe("contact");
     expect(r.fit).toBe(true);
     expect(r.reply).toContain(offerText());
@@ -74,8 +93,16 @@ describe("decide", () => {
     expect(r).toMatchObject({ step: "contact", wantsHuman: true, reply: HUMAN_TEXT });
   });
   it("answers an off-topic message with the fixed line and repeats the question", () => {
-    const r = decide({}, { offTopic: true, reply: "Here is a poem about cats." });
+    const r = decide({}, { topic: "off_topic", reply: "Here is a poem about cats." });
     expect(r.reply).toBe(`${OFF_TOPIC_TEXT} ${questionFor("org", {})}`);
+  });
+  it("turns away the personal part of a message but keeps what answered the question", () => {
+    const r = decide({}, { topic: "off_topic", orgType: "Nonprofit", reply: "He lives in Colorado." });
+    expect(r.fields.orgType).toBe("Nonprofit");
+    expect(r.reply).toBe(`${OFF_TOPIC_TEXT} ${questionFor("ai_stage", r.fields)}`);
+  });
+  it("still hands over when an off-topic message also asks for a person", () => {
+    expect(decide({}, { topic: "off_topic", wantsHuman: true, reply: "x" }).reply).toBe(HUMAN_TEXT);
   });
   it("skips questions the visitor already answered", () => {
     const r = decide({}, { orgType: "Nonprofit", aiStage: "informal", teamSize: "11-50", reply: "Thanks." });
