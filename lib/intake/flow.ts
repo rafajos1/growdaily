@@ -128,7 +128,7 @@ export function offerText(): string {
 }
 
 export const GUIDE_TEXT =
-  "It sounds like it's early to bring in a delivery lead, and that's a fine place to be. Our free guides at growdaily.ai/learn are the best next step. If you'd like Rafael to check in later, leave your name and email, or skip it.";
+  "It sounds like it's early to bring in a delivery lead, and that's a fine place to be. Our free guides at growdaily.ai/learn are a good next step. If you'd still like to talk it through, leave your name and email and Rafael will reply.";
 
 export const GOVERNANCE_TEXT =
   "Rafael helps with that too, from a first AI policy to a full governance review. Leave your name and email and he'll reply to you personally.";

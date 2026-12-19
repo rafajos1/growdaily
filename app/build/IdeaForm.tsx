@@ -109,12 +109,12 @@ export function IdeaForm({ defaultOrg = "Business", defaultInterest = "Not sure 
   }
 
   return (
-    <form onSubmit={submit} className="space-y-5">
+    <form onSubmit={submit} className="space-y-4">
       <fieldset>
         <legend className="mb-2 text-sm font-semibold">What are you looking for?</legend>
         <div className="flex flex-wrap gap-2">
           {INTERESTS.map((t) => (
-            <label key={t} className={`cursor-pointer rounded-full border px-3.5 py-2 text-sm font-semibold transition has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent ${interest === t ? "border-accent bg-accent/15 text-fg" : "border-line text-muted hover:text-fg"}`}>
+            <label key={t} className={`cursor-pointer rounded-full border px-3 py-1.5 text-sm font-semibold transition has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent ${interest === t ? "border-accent bg-accent/15 text-fg" : "border-line text-muted hover:text-fg"}`}>
               <input type="radio" name="interest" value={t} checked={interest === t} onChange={() => setInterest(t)} className="sr-only" />
               {t}
             </label>
@@ -125,7 +125,7 @@ export function IdeaForm({ defaultOrg = "Business", defaultInterest = "Not sure 
         <legend className="mb-2 text-sm font-semibold">For a…</legend>
         <div className="flex flex-wrap gap-2">
           {ORG_TYPES.map((t) => (
-            <label key={t} className={`cursor-pointer rounded-full border px-3.5 py-2 text-sm font-semibold transition has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent ${orgType === t ? "border-accent bg-accent/15 text-fg" : "border-line text-muted hover:text-fg"}`}>
+            <label key={t} className={`cursor-pointer rounded-full border px-3 py-1.5 text-sm font-semibold transition has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent ${orgType === t ? "border-accent bg-accent/15 text-fg" : "border-line text-muted hover:text-fg"}`}>
               <input type="radio" name="orgType" value={t} checked={orgType === t} onChange={() => setOrgType(t)} className="sr-only" />
               {t}
             </label>
@@ -139,7 +139,7 @@ export function IdeaForm({ defaultOrg = "Business", defaultInterest = "Not sure 
         </label>
         <textarea
           id="idea-text"
-          rows={4}
+          rows={3}
           value={idea}
           onChange={(e) => setIdea(e.target.value)}
           maxLength={2000}
