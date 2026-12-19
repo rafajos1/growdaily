@@ -9,6 +9,7 @@ import { IdeaForm } from "./IdeaForm";
 import { CafeArt, ChurchArt, DashArt, FindArt, HabitArt, MealArt, MoodArt, PilotArt, PlanArt, QuoteArt, RoomArt, SpendArt } from "../components/AppArt";
 import { FixedScopeList, type ScopeItem } from "./ServicesUI";
 import { LogoMark } from "../components/LogoMark";
+import { MobileNav } from "../components/MobileNav";
 
 const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 export const btnPrimary = `inline-flex min-h-12 items-center justify-center gap-2 rounded-[7px] bg-navy px-5 text-base font-semibold text-white transition hover:bg-navy-hover ${focus}`;
@@ -21,36 +22,38 @@ export const START = "/start";
 /** Full-width bleed for a band inside a page that pads its sides. */
 const bleed = "-mx-[max(16px,env(safe-area-inset-left))] px-[max(16px,env(safe-area-inset-left))]";
 
-/** The site header. On the home page it also links to the framework section. */
+/** The site header: one row at every width. On a phone the links fold into a menu; on the home page they include the framework section. */
 export function SiteHeader({ home = false }: { home?: boolean }) {
   const item = `rounded px-1 py-2 text-fg no-underline hover:text-accent ${focus}`;
+  const links = [...(home ? [{ href: "#framework", label: "Framework" }] : []), { href: "/build", label: "Services" }, { href: "/learn", label: "Learn" }, { href: "/about", label: "About" }];
   return (
-    <div className={`${home ? "px-[max(5vw,16px)]" : bleed} border-b border-line bg-[#f7f9fb]`}>
-      <header className={`mx-auto flex flex-wrap items-center gap-x-6 gap-y-1 py-3.5 ${home ? "max-w-[1240px]" : "max-w-6xl"}`}>
-        <Link href="/" className={`flex items-center gap-2.5 rounded text-[23px] font-bold tracking-tight text-fg ${focus}`}>
-          <LogoMark className="h-[30px] w-[30px]" />
+    <div className={`${home ? "px-[max(5vw,16px)]" : bleed} relative border-b border-line bg-[#f7f9fb]`}>
+      <header className={`mx-auto flex items-center gap-x-2.5 py-3 sm:gap-x-6 sm:py-3.5 ${home ? "max-w-[1240px]" : "max-w-6xl"}`}>
+        <Link href="/" className={`flex items-center gap-2 rounded text-xl font-bold tracking-tight text-fg sm:gap-2.5 sm:text-[23px] ${focus}`}>
+          <LogoMark className="h-7 w-7 sm:h-[30px] sm:w-[30px]" />
           GrowDaily
         </Link>
-        {/* On a phone the button sits beside the logo and the links wrap to a second row. */}
-        <nav aria-label="Main" className="order-3 flex w-full flex-wrap items-center gap-x-5 text-[15px] font-medium sm:order-none sm:ml-auto sm:w-auto sm:gap-x-6">
-          {home && (
-            <a href="#framework" className={item}>
-              Framework
-            </a>
+        <nav aria-label="Main" className="hidden items-center gap-x-6 text-[15px] font-medium sm:ml-auto sm:flex">
+          {links.map((l) =>
+            l.href.startsWith("#") ? (
+              <a key={l.href} href={l.href} className={item}>
+                {l.label}
+              </a>
+            ) : (
+              <Link key={l.href} href={l.href} className={item}>
+                {l.label}
+              </Link>
+            ),
           )}
-          <Link href="/build" className={item}>
-            Services
-          </Link>
-          <Link href="/learn" className={item}>
-            Learn
-          </Link>
-          <Link href="/about" className={item}>
-            About
-          </Link>
         </nav>
-        <Link href={START} className={`order-2 ml-auto inline-flex min-h-11 items-center rounded-[7px] bg-navy px-[18px] text-[15px] font-semibold text-white transition hover:bg-navy-hover sm:order-none sm:ml-0 ${focus}`}>
-          Book consultation
+        {/* Narrow phones get a shorter label, and the very narrowest find the button in the menu, so the row never wraps. */}
+        <Link href={START} className={`ml-auto inline-flex min-h-11 items-center whitespace-nowrap rounded-[7px] bg-navy px-3.5 text-sm font-semibold text-white transition hover:bg-navy-hover max-[339px]:hidden sm:ml-0 sm:px-[18px] sm:text-[15px] ${focus}`}>
+          <span className="max-[379px]:hidden">Book consultation</span>
+          <span className="min-[380px]:hidden">Book a call</span>
         </Link>
+        <div className="max-[339px]:ml-auto">
+          <MobileNav items={links} cta={{ href: START, label: "Book consultation" }} />
+        </div>
       </header>
     </div>
   );
@@ -59,7 +62,7 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
 export function SiteFooter({ home = false }: { home?: boolean }) {
   const link = "text-muted hover:text-fg";
   return (
-    <footer className={`mx-auto border-t border-line py-8 text-sm text-muted ${home ? "max-w-[1240px]" : "max-w-6xl"}`}>
+    <footer className={`mx-auto border-t border-line pb-24 pt-8 text-sm text-muted sm:pb-8 ${home ? "max-w-[1240px]" : "max-w-6xl"}`}>
       <nav aria-label="More from GrowDaily" className="flex flex-wrap gap-x-6 gap-y-2">
         <Link href="/build" className={link}>
           Services

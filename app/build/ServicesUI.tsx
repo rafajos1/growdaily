@@ -110,9 +110,9 @@ export interface AudienceTab {
   apps: AppItem[];
 }
 
-function AppCard({ app }: { app: AppItem }) {
+function AppCard({ app, span = "" }: { app: AppItem; span?: string }) {
   return (
-    <li className="flex flex-col rounded-xl border border-line bg-panel p-4">
+    <li className={`flex flex-col rounded-xl border border-line bg-panel p-4 ${span}`}>
       <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-bold">
         {app.name}
         {app.beta && <span className="rounded-full bg-teal-tint px-2 py-0.5 text-[10px] font-bold text-accent">New · Beta</span>}
@@ -125,7 +125,16 @@ function AppCard({ app }: { app: AppItem }) {
   );
 }
 
-const cards = "grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-[repeat(auto-fit,minmax(180px,1fr))]";
+/**
+ * Grid classes for a set of app cards, and how wide the first card is, so no card is left alone on a row.
+ * Five cards: the first runs full width on a phone with a 2x2 under it, then 2+1 over 3, then five across.
+ * Four cards: 2x2, then four across. The full list of 13 leads with a wide first card too.
+ */
+function layout(count: number): { grid: string; first: string } {
+  if (count === 5) return { grid: "grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5", first: "col-span-2 lg:col-span-1" };
+  if (count === 4) return { grid: "grid grid-cols-2 gap-3 md:grid-cols-4", first: "" };
+  return { grid: "grid grid-cols-2 gap-3 lg:grid-cols-7", first: count % 2 ? "col-span-2" : "" };
+}
 
 /**
  * Who we help and the apps to try, in one place: a tab per audience with its few most relevant
@@ -178,9 +187,9 @@ export function AudienceShowcase({ tabs, all }: { tabs: AudienceTab[]; all: AppI
               How I help {t.label.toLowerCase()} →
             </Link>
           </p>
-          <ul className={`mt-4 ${cards}`}>
-            {t.apps.map((a) => (
-              <AppCard key={a.name} app={a} />
+          <ul className={`mt-4 ${layout(t.apps.length).grid}`}>
+            {t.apps.map((a, n) => (
+              <AppCard key={a.name} app={a} span={n === 0 ? layout(t.apps.length).first : ""} />
             ))}
           </ul>
         </div>
@@ -197,9 +206,9 @@ export function AudienceShowcase({ tabs, all }: { tabs: AudienceTab[]; all: AppI
         <ChevronDown className={`h-4 w-4 transition ${showAll ? "rotate-180" : ""}`} aria-hidden />
       </button>
       <div id={`${base}-all`} hidden={!showAll}>
-        <ul className={`mt-2 ${cards}`}>
-          {all.map((a) => (
-            <AppCard key={a.name} app={a} />
+        <ul className={`mt-2 ${layout(all.length).grid}`}>
+          {all.map((a, n) => (
+            <AppCard key={a.name} app={a} span={n === 0 ? layout(all.length).first : ""} />
           ))}
         </ul>
       </div>
