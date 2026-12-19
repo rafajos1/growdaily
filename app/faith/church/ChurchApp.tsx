@@ -9,9 +9,9 @@ import { appleDirectionsUrl, directionsUrl, RADII_MILES, type Church } from "../
 import { FIRST_VISIT } from "../../../lib/faith/firstVisit";
 import { LogoMark } from "../../components/LogoMark";
 
-const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber";
-const btnPrimary = `inline-flex items-center justify-center gap-2 rounded-[10px] bg-amber px-4 py-2.5 text-sm font-bold text-amber-ink transition hover:bg-amber-hover disabled:opacity-60 ${focus}`;
-const btnSecondary = `inline-flex items-center justify-center gap-2 rounded-[10px] border border-line bg-raised px-4 py-2.5 text-sm font-semibold text-fg transition hover:bg-[#24364f] disabled:opacity-60 ${focus}`;
+const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+const btnPrimary = `inline-flex items-center justify-center gap-2 rounded-[7px] bg-accent px-4 py-2.5 text-sm font-bold text-accent-ink transition hover:bg-accent-hover disabled:opacity-60 ${focus}`;
+const btnSecondary = `inline-flex items-center justify-center gap-2 rounded-[7px] border border-line bg-raised px-4 py-2.5 text-sm font-semibold text-fg transition hover:bg-raised-hover disabled:opacity-60 ${focus}`;
 
 type State =
   | { kind: "idle" }
@@ -88,11 +88,11 @@ export function ChurchApp() {
 
       <main className="mx-auto max-w-3xl pb-24">
         <section className="pt-4 sm:pt-8">
-          <p className="inline-flex items-center gap-2 rounded-full border border-amber/40 bg-amber/10 px-3 py-1 font-mono text-xs text-amber">
+          <p className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 font-mono text-xs text-accent">
             <MapPin className="h-3.5 w-3.5" aria-hidden /> Find a church
           </p>
           <h1 className="mt-5 text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] [text-wrap:balance] sm:text-5xl">
-            Find a church <span className="text-amber">near you</span>.
+            Find a church <span className="text-accent">near you</span>.
           </h1>
           <p className="mt-4 max-w-[56ch] text-lg text-soft">Every church is different. Here&apos;s a simple way to find Protestant and Catholic churches nearby, and what to expect when you walk in.</p>
 
@@ -111,13 +111,13 @@ export function ChurchApp() {
                 maxLength={100}
                 placeholder="Or type a city or ZIP code"
                 autoComplete="postal-code"
-                className="min-w-0 flex-1 rounded-[10px] border border-line bg-sunken px-3 py-2.5 text-sm text-fg placeholder:text-dim focus:border-amber focus:outline-none focus:ring-2 focus:ring-amber/30"
+                className="min-w-0 flex-1 rounded-[7px] border border-line bg-sunken px-3 py-2.5 text-sm text-fg placeholder:text-dim focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
               />
               <div className="flex gap-2">
                 <label htmlFor="miles" className="sr-only">
                   Distance
                 </label>
-                <select id="miles" value={miles} onChange={(e) => setMiles(Number(e.target.value))} className="flex-1 rounded-[10px] border border-line bg-sunken px-3 py-2.5 text-sm text-fg sm:flex-none">
+                <select id="miles" value={miles} onChange={(e) => setMiles(Number(e.target.value))} className="flex-1 rounded-[7px] border border-line bg-sunken px-3 py-2.5 text-sm text-fg sm:flex-none">
                   {RADII_MILES.map((m) => (
                     <option key={m} value={m}>
                       Within {m} miles
@@ -175,7 +175,7 @@ export function ChurchApp() {
                           type="button"
                           aria-pressed={filter === d}
                           onClick={() => setFilter(d)}
-                          className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${filter === d ? "border-amber bg-amber/15 text-fg" : "border-line text-soft hover:border-amber/50"}`}
+                          className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${filter === d ? "border-accent bg-accent/15 text-fg" : "border-line text-soft hover:border-accent/50"}`}
                         >
                           {d} <span className="font-mono text-dim">{n}</span>
                         </button>
@@ -192,7 +192,7 @@ export function ChurchApp() {
                               {[c.denomination, c.address].filter(Boolean).join(" · ") || "Church"}
                             </p>
                           </div>
-                          <span className="shrink-0 font-mono text-sm text-amber">{c.miles < 0.1 ? "<0.1" : c.miles} mi</span>
+                          <span className="shrink-0 font-mono text-sm text-accent">{c.miles < 0.1 ? "<0.1" : c.miles} mi</span>
                         </div>
                         <div className="mt-3 flex flex-wrap gap-2">
                           {(appleFirst ? MAPS : [...MAPS].reverse()).map((m) => (
@@ -234,8 +234,8 @@ export function ChurchApp() {
           </div>
         </section>
 
-        <Link href="/faith/ask" className="mt-5 flex items-center gap-3 rounded-2xl border border-amber/30 bg-amber/[0.06] p-5 transition hover:border-amber/60">
-          <MessageCircleQuestion className="h-5 w-5 shrink-0 text-amber" aria-hidden />
+        <Link href="/faith/ask" className="mt-5 flex items-center gap-3 rounded-2xl border border-accent/30 bg-accent/[0.06] p-5 transition hover:border-accent/60">
+          <MessageCircleQuestion className="h-5 w-5 shrink-0 text-accent" aria-hidden />
           <span className="flex-1 text-sm">
             <strong className="text-fg">Not ready for church yet?</strong> <span className="text-soft">That&apos;s okay. Ask your questions first.</span>
           </span>

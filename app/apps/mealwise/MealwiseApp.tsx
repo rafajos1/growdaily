@@ -14,13 +14,13 @@ import { useFaith } from "../../components/useFaith";
 import { addToGrocery, groceryText, normalizeItem, parsePantry, suggestFromLibrary, type GroceryItem } from "../../../lib/mealwise/match";
 import { DIETS, TIMES, type Diet, type Meal } from "../../../lib/mealwise/types";
 
-const ACCENT = "#ef7fa8";
-const INK = "#2a0a17";
+const ACCENT = "#0b677b";
+const INK = "#ffffff";
 const STORAGE_KEY = "mealwise:v1";
-const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ef7fa8]";
+const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b677b]";
 const btn = {
-  primary: `inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#ef7fa8] px-4 py-2.5 text-sm font-bold text-[#2a0a17] transition hover:brightness-110 disabled:opacity-60 ${focus}`,
-  secondary: `inline-flex items-center justify-center gap-2 rounded-[10px] border border-line bg-raised px-4 py-2.5 text-sm font-semibold text-fg transition hover:bg-[#24364f] disabled:opacity-60 ${focus}`,
+  primary: `inline-flex items-center justify-center gap-2 rounded-[7px] bg-[#0b677b] px-4 py-2.5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60 ${focus}`,
+  secondary: `inline-flex items-center justify-center gap-2 rounded-[7px] border border-line bg-raised px-4 py-2.5 text-sm font-semibold text-fg transition hover:bg-raised-hover disabled:opacity-60 ${focus}`,
   ghost: `inline-flex items-center justify-center rounded-lg p-2 text-muted transition hover:bg-raised hover:text-fg ${focus}`,
 };
 const panel = "rounded-2xl border border-line bg-panel";
@@ -190,12 +190,12 @@ export function MealwiseApp({ intro }: { intro?: ReactNode } = {}) {
         <div className="flex items-center gap-1 sm:gap-3">
           <HomeLink />
           <span className="flex items-center gap-2.5 text-lg font-extrabold tracking-tight sm:text-xl">
-            <span className="h-3 w-3 rounded-full shadow-[0_0_0_4px_rgba(239,127,168,0.15)]" style={{ background: ACCENT }} aria-hidden />
+            <span className="h-3 w-3 rounded-full shadow-[0_0_0_4px_rgba(11,103,123,0.15)]" style={{ background: ACCENT }} aria-hidden />
             Mealwise
           </span>
         </div>
         <div className="ml-auto flex items-center gap-2">
-          <nav aria-label="Mealwise" className="flex gap-1 rounded-[10px] border border-line bg-panel p-1">
+          <nav aria-label="Mealwise" className="flex gap-1 rounded-[7px] border border-line bg-panel p-1">
           {([
             ["ideas", "Ideas", 0],
             ["grocery", "List", openGrocery],
@@ -246,7 +246,7 @@ export function MealwiseApp({ intro }: { intro?: ReactNode } = {}) {
                   }}
                   placeholder="e.g. eggs, spinach"
                   maxLength={300}
-                  className="min-w-0 flex-1 rounded-[10px] border border-line bg-sunken px-3 py-2.5 text-sm text-fg placeholder:text-dim focus:border-[#ef7fa8] focus:outline-none focus:ring-2 focus:ring-[#ef7fa8]/30"
+                  className="min-w-0 flex-1 rounded-[7px] border border-line bg-sunken px-3 py-2.5 text-sm text-fg placeholder:text-dim focus:border-[#0b677b] focus:outline-none focus:ring-2 focus:ring-[#0b677b]/30"
                 />
                 <button type="submit" className={btn.secondary} aria-label="Add ingredient">
                   <Plus className="h-4 w-4" />
@@ -255,7 +255,7 @@ export function MealwiseApp({ intro }: { intro?: ReactNode } = {}) {
               {pantry.length > 0 && (
                 <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Your ingredients">
                   {pantry.map((p) => (
-                    <li key={p} className="flex items-center gap-1 rounded-full py-1 pl-3 pr-1 text-sm" style={{ background: `${ACCENT}1f`, color: "#f6c1d6" }}>
+                    <li key={p} className="flex items-center gap-1 rounded-full py-1 pl-3 pr-1 text-sm" style={{ background: `${ACCENT}1f`, color: ACCENT }}>
                       {p}
                       <button type="button" onClick={() => setPantry((x) => x.filter((i) => i !== p))} className="rounded-full p-0.5 hover:bg-white/10" aria-label={`Remove ${p}`}>
                         <X className="h-3.5 w-3.5" />
@@ -269,7 +269,7 @@ export function MealwiseApp({ intro }: { intro?: ReactNode } = {}) {
                   <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">Quick add</p>
                   <div className="mt-1.5 flex flex-wrap gap-1.5">
                     {COMMON.filter((c) => !pantry.includes(c)).map((c) => (
-                      <button key={c} type="button" onClick={() => setPantry((p) => [...p, c])} className="rounded-full border border-line px-2.5 py-1 text-xs text-soft hover:border-[#2c4060]">
+                      <button key={c} type="button" onClick={() => setPantry((p) => [...p, c])} className="rounded-full border border-line px-2.5 py-1 text-xs text-soft hover:border-[#9fb0c2]">
                         + {c}
                       </button>
                     ))}
@@ -280,13 +280,13 @@ export function MealwiseApp({ intro }: { intro?: ReactNode } = {}) {
               <div className="mt-5 grid grid-cols-2 gap-3">
                 <div className="min-w-0">
                   <label htmlFor="max-time" className="mb-1 block font-mono text-xs text-muted">Time</label>
-                  <select id="max-time" value={maxMinutes} onChange={(e) => setMaxMinutes(Number(e.target.value))} className="block w-full min-w-0 rounded-[10px] border border-line bg-sunken px-3 py-2.5 text-sm text-fg">
+                  <select id="max-time" value={maxMinutes} onChange={(e) => setMaxMinutes(Number(e.target.value))} className="block w-full min-w-0 rounded-[7px] border border-line bg-sunken px-3 py-2.5 text-sm text-fg">
                     {TIMES.map((t) => <option key={t} value={t}>Up to {t} min</option>)}
                   </select>
                 </div>
                 <div className="min-w-0">
                   <label htmlFor="servings" className="mb-1 block font-mono text-xs text-muted">Servings</label>
-                  <select id="servings" value={servings} onChange={(e) => setServings(Number(e.target.value))} className="block w-full min-w-0 rounded-[10px] border border-line bg-sunken px-3 py-2.5 text-sm text-fg">
+                  <select id="servings" value={servings} onChange={(e) => setServings(Number(e.target.value))} className="block w-full min-w-0 rounded-[7px] border border-line bg-sunken px-3 py-2.5 text-sm text-fg">
                     {SERVING_OPTIONS.map((s) => <option key={s} value={s}>{s} {s === 1 ? "person" : "people"}</option>)}
                   </select>
                 </div>
@@ -297,7 +297,7 @@ export function MealwiseApp({ intro }: { intro?: ReactNode } = {}) {
                   {DIETS.map((d) => {
                     const on = diets.includes(d);
                     return (
-                      <button key={d} type="button" aria-pressed={on} onClick={() => setDiets(on ? diets.filter((x) => x !== d) : [...diets, d])} className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${on ? "border-[#ef7fa8] bg-[#ef7fa8]/15 text-fg" : "border-line text-soft hover:border-[#2c4060]"}`}>
+                      <button key={d} type="button" aria-pressed={on} onClick={() => setDiets(on ? diets.filter((x) => x !== d) : [...diets, d])} className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${on ? "border-[#0b677b] bg-[#0b677b]/15 text-fg" : "border-line text-soft hover:border-[#9fb0c2]"}`}>
                         {DIET_LABEL[d]}
                       </button>
                     );
@@ -305,9 +305,9 @@ export function MealwiseApp({ intro }: { intro?: ReactNode } = {}) {
                 </div>
               </fieldset>
               <label htmlFor="craving" className="mb-1 mt-4 block font-mono text-xs text-muted">Craving something? (optional)</label>
-              <input id="craving" value={craving} onChange={(e) => setCraving(e.target.value)} maxLength={80} placeholder="e.g. something spicy" className="block w-full rounded-[10px] border border-line bg-sunken px-3 py-2.5 text-sm text-fg placeholder:text-dim focus:border-[#ef7fa8] focus:outline-none" />
+              <input id="craving" value={craving} onChange={(e) => setCraving(e.target.value)} maxLength={80} placeholder="e.g. something spicy" className="block w-full rounded-[7px] border border-line bg-sunken px-3 py-2.5 text-sm text-fg placeholder:text-dim focus:border-[#0b677b] focus:outline-none" />
               <label className="mt-4 flex items-center gap-2.5 text-sm text-soft">
-                <input type="checkbox" checked={staples} onChange={(e) => setStaples(e.target.checked)} className="h-4 w-4 accent-[#ef7fa8]" />
+                <input type="checkbox" checked={staples} onChange={(e) => setStaples(e.target.checked)} className="h-4 w-4 accent-[#0b677b]" />
                 I have salt, pepper and oil
               </label>
               {error && <p role="alert" className="mt-3 text-sm font-semibold text-up">{error}</p>}
@@ -319,17 +319,17 @@ export function MealwiseApp({ intro }: { intro?: ReactNode } = {}) {
 
             <section className="min-w-0 space-y-4" aria-live="polite">
               {source === "example" && meals.length > 0 && (
-                <p className="flex items-start gap-3 rounded-xl border border-[#ef7fa8]/40 bg-[#ef7fa8]/10 p-4 text-sm text-soft">
+                <p className="flex items-start gap-3 rounded-xl border border-[#0b677b]/40 bg-[#0b677b]/10 p-4 text-sm text-soft">
                   <Info className="mt-0.5 h-5 w-5 shrink-0" style={{ color: ACCENT }} aria-hidden />
                   <span>These are <strong className="text-fg">example ideas</strong> for a sample fridge. Change the ingredients to yours and press Suggest 3 meals.</span>
                 </p>
               )}
-              {notice && <p role="status" className="rounded-xl border border-amber/40 bg-amber/10 p-4 text-sm text-soft">{notice}</p>}
+              {notice && <p role="status" className="rounded-xl border border-accent/40 bg-accent/10 p-4 text-sm text-soft">{notice}</p>}
               {faith && meals.length > 0 && !loading && (
                 <div className={`${panel} relative overflow-hidden p-5`} aria-labelledby="grace-heading">
-                  <div className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-amber" aria-hidden />
+                  <div className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-accent" aria-hidden />
                   <p id="grace-heading" className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-muted">
-                    <Church className="h-3.5 w-3.5 text-amber" aria-hidden /> Before you eat
+                    <Church className="h-3.5 w-3.5 text-accent" aria-hidden /> Before you eat
                   </p>
                   <p className="mt-2 text-[17px] leading-relaxed text-fg">{graceFor(localISO())}</p>
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-4">
@@ -403,7 +403,7 @@ export function MealwiseApp({ intro }: { intro?: ReactNode } = {}) {
                       aria-label={`${g.checked ? "Uncheck" : "Check"} ${g.item}`}
                       onClick={() => setGrocery((list) => list.map((x) => (x.item === g.item ? { ...x, checked: !x.checked } : x)))}
                       className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-2 transition"
-                      style={{ borderColor: g.checked ? ACCENT : "#2b3a50", background: g.checked ? ACCENT : "transparent", color: INK }}
+                      style={{ borderColor: g.checked ? ACCENT : "#9fb0c2", background: g.checked ? ACCENT : "transparent", color: INK }}
                     >
                       {g.checked && <Check className="h-4 w-4" strokeWidth={3} aria-hidden />}
                     </button>

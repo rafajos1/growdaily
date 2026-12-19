@@ -4,7 +4,7 @@ export const SITE_URL = "https://www.growdaily.ai";
 export const SITE_NAME = "GrowDaily";
 
 /** A social preview image in GrowDaily's own style, drawn by /og. */
-export function ogImage(title: string, subtitle = "", color = "#f2b54b"): string {
+export function ogImage(title: string, subtitle = "", color = "#19a7c2"): string {
   return `/og?${new URLSearchParams({ title, subtitle, color })}`;
 }
 

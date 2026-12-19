@@ -1,34 +1,61 @@
 @import "tailwindcss";
 
-/* "Pace" palette shared with the GrowDaily apps. Deliberately dark-only. */
+/*
+ * GrowDaily's look, shared by the site and the apps: a light gray-white ground,
+ * navy ink and one teal accent. Light only.
+ */
 @theme {
-  --color-bg: #0d1520;
-  --color-panel: #131e2c;
-  --color-raised: #1e2d42;
-  --color-sunken: #0f1a27;
-  --color-line: #22324a;
-  --color-hairline: #1b293b;
-  --color-fg: #e8eef5;
-  --color-soft: #cdd8e5;
-  --color-muted: #8a9bb2;
-  --color-dim: #6f829b;
-  --color-amber: #f2b54b;
-  --color-amber-hover: #f6c56d;
-  --color-amber-ink: #1b1408;
-  --color-up: #f2846b;
-  --color-down: #53cfa0;
+  --color-bg: #f3f6f9;
+  --color-panel: #ffffff;
+  --color-raised: #e1e8ef;
+  --color-raised-hover: #d3dde7;
+  --color-sunken: #eef2f6;
+  --color-line: #d5dde6;
+  --color-hairline: #e3e9ef;
+  --color-fg: #0f1b2d;
+  --color-soft: #3d4a5c;
+  --color-muted: #556273;
+  --color-dim: #5f6c7e;
 
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-dm-mono), ui-monospace, SFMono-Regular, monospace;
+  /* Navy: buttons and the dark bands. */
+  --color-navy: #0f1b2d;
+  --color-navy-hover: #1c2b44;
+  --color-navy-line: #2a3b55;
+  --color-navy-soft: #b5c3d1;
+
+  /* Teal: `accent` is dark enough for text on the light ground; `teal` is the bright one for navy bands. */
+  --color-accent: #0b677b;
+  --color-accent-hover: #095565;
+  --color-accent-ink: #ffffff;
+  --color-teal: #19a7c2;
+  --color-teal-bright: #3cc4dd;
+  --color-teal-tint: #e3f4f7;
+
+  --color-up: #b23a26;
+  --color-down: #0b7350;
+
+  /* Cards follow the mockup: 12px corners rather than 16px. */
+  --radius-2xl: 0.75rem;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* One typeface site-wide. Where the apps ask for mono, they get Inter with even-width digits. */
+  --font-mono: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono--font-feature-settings: "tnum";
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
   background: var(--color-bg);
   color: var(--color-fg);
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
 }
 
 @media (prefers-reduced-motion: reduce) {

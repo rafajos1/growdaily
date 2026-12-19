@@ -163,12 +163,12 @@ export function HabitwiseApp({ intro }: { intro?: ReactNode } = {}) {
         <div className="flex items-center gap-1 sm:gap-3">
           <HomeLink />
           <span className="flex items-center gap-2.5 text-lg font-extrabold tracking-tight sm:text-xl">
-            <span className="h-3 w-3 rounded-full bg-down shadow-[0_0_0_4px_rgba(83,207,160,0.15)]" aria-hidden />
+            <span className="h-3 w-3 rounded-full bg-down shadow-[0_0_0_4px_rgba(11,103,123,0.15)]" aria-hidden />
             Habitwise
           </span>
         </div>
         <div className="ml-auto flex items-center gap-2">
-          <nav aria-label="Habitwise" className="flex gap-1 rounded-[10px] border border-line bg-panel p-1">
+          <nav aria-label="Habitwise" className="flex gap-1 rounded-[7px] border border-line bg-panel p-1">
             {(["today", "progress"] as const).map((t) => (
               <button
                 key={t}
@@ -251,7 +251,7 @@ export function HabitwiseApp({ intro }: { intro?: ReactNode } = {}) {
         type="button"
         onClick={() => setDialog({ kind: "create" })}
         aria-label="New habit"
-        className="fixed bottom-[calc(20px+env(safe-area-inset-bottom))] right-[max(20px,env(safe-area-inset-right))] z-40 flex h-14 w-14 items-center justify-center rounded-2xl bg-down text-[#06231a] shadow-lg shadow-black/40 sm:hidden"
+        className="fixed bottom-[calc(20px+env(safe-area-inset-bottom))] right-[max(20px,env(safe-area-inset-right))] z-40 flex h-14 w-14 items-center justify-center rounded-2xl bg-down text-white shadow-lg shadow-black/40 sm:hidden"
       >
         <Plus className="h-6 w-6" aria-hidden />
       </button>
@@ -298,7 +298,7 @@ function ProgressRing({ done, due }: { done: number; due: number }) {
     <svg width="84" height="84" viewBox="0 0 84 84" role="img" aria-label={`${done} of ${due} done`}>
       <circle cx="42" cy="42" r={r} fill="none" stroke="#1d2b3e" strokeWidth="8" />
       <circle cx="42" cy="42" r={r} fill="none" stroke={ACCENT} strokeWidth="8" strokeLinecap="round" strokeDasharray={`${c * frac} ${c}`} transform="rotate(-90 42 42)" style={{ transition: "stroke-dasharray 300ms ease" }} />
-      <text x="42" y="47" textAnchor="middle" fontFamily="var(--font-dm-mono)" fontSize="15" fill="#e8eef5">
+      <text x="42" y="47" textAnchor="middle" fontFamily="var(--font-inter)" fontSize="15" fill="#0f1b2d">
         {due ? Math.round(frac * 100) : 0}%
       </text>
     </svg>
@@ -308,7 +308,7 @@ function ProgressRing({ done, due }: { done: number; due: number }) {
 function FaithPanel({ on, onToggle }: { on: boolean; onToggle: () => void }) {
   return (
     <section className={`${panel} flex items-center gap-4 p-4 sm:p-5`}>
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber/15 text-amber">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent">
         <Church className="h-5 w-5" aria-hidden />
       </span>
       <div className="min-w-0 flex-1">
@@ -317,11 +317,11 @@ function FaithPanel({ on, onToggle }: { on: boolean; onToggle: () => void }) {
         </p>
         <p className="mt-0.5 text-xs text-muted">
           A word of encouragement each day drawn from the Bible, ideas like prayer and gratitude, and a weekly review that honors them. Questions welcome, no church background needed.{" "}
-          <Link href="/faith/ask" className="font-semibold text-amber underline-offset-2 hover:underline">
+          <Link href="/faith/ask" className="font-semibold text-accent underline-offset-2 hover:underline">
             Ask a question
           </Link>
           {" · "}
-          <Link href="/faith" className="text-amber underline-offset-2 hover:underline">
+          <Link href="/faith" className="text-accent underline-offset-2 hover:underline">
             More about Faith
           </Link>
         </p>
@@ -335,15 +335,15 @@ function WordForToday({ today, canSuggest, onAddFaithHabit }: { today: string; c
   const v = encouragementFor(today);
   return (
     <section className={`${panel} relative overflow-hidden p-5 sm:p-6`} aria-labelledby="word-heading">
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-amber" aria-hidden />
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-accent" aria-hidden />
       <p id="word-heading" className={`${eyebrow} flex items-center gap-1.5`}>
-        <BookOpen className="h-3.5 w-3.5 text-amber" aria-hidden /> A word for today
+        <BookOpen className="h-3.5 w-3.5 text-accent" aria-hidden /> A word for today
       </p>
       <p className="mt-3 text-lg font-medium leading-relaxed text-fg sm:text-xl">{v.text}</p>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
         <p className="font-mono text-xs text-muted">
           Inspired by {v.ref} ·{" "}
-          <a href={passageUrl(v)} target="_blank" rel="noopener noreferrer" className="text-amber underline-offset-2 hover:underline">
+          <a href={passageUrl(v)} target="_blank" rel="noopener noreferrer" className="text-accent underline-offset-2 hover:underline">
             Read it
           </a>
         </p>
@@ -421,7 +421,7 @@ function TodayView({
                   {describeSchedule(h.days)}
                   {!scheduledToday && <span>· not today</span>}
                   {streak > 0 && (
-                    <span className="inline-flex items-center gap-1 text-amber">
+                    <span className="inline-flex items-center gap-1 text-accent">
                       <Flame className="h-3.5 w-3.5" aria-hidden /> {streak} day{streak === 1 ? "" : "s"}
                     </span>
                   )}
@@ -449,7 +449,7 @@ function TodayView({
                             ? { borderColor: "transparent", background: "#172638" }
                             : ok
                               ? { borderColor: h.color, background: h.color }
-                              : { borderColor: date === today ? h.color : "#2b3a50", background: "transparent" }
+                              : { borderColor: date === today ? h.color : "#9fb0c2", background: "transparent" }
                         }
                       />
                       <span className={`font-mono text-[10px] ${date === today ? "text-fg" : "text-dim"}`}>{DAY_SHORT[weekday(date)][0]}</span>
@@ -478,7 +478,7 @@ function TodayView({
 // ---------------------------------------------------------------------------
 
 const WEEKS = 15;
-const HEAT = ["#172638", "#1c4a3d", "#24705a", "#36a47f", "#53cfa0"];
+const HEAT = ["#e1e8ef", "#bfe3d5", "#7fcbb0", "#2f9f7c", "#0b7350"];
 
 function Heatmap({ data, today }: { data: HabitData; today: string }) {
   // Columns are weeks (oldest left), rows Sunday..Saturday; the last column is this week.
@@ -504,7 +504,7 @@ function Heatmap({ data, today }: { data: HabitData; today: string }) {
                   key={d}
                   title={date}
                   className={`h-4 w-4 rounded-[4px] sm:h-5 sm:w-5 ${date === today ? "outline outline-1 outline-offset-1 outline-down" : ""}`}
-                  style={{ background: lv === -1 ? "transparent" : HEAT[lv], border: lv === -1 ? "1px dashed #22324a" : undefined }}
+                  style={{ background: lv === -1 ? "transparent" : HEAT[lv], border: lv === -1 ? "1px dashed #c2ccd8" : undefined }}
                 />
               );
             })}
@@ -640,7 +640,7 @@ function ProgressView({ data, today, faith }: { data: HabitData; today: string; 
                 </div>
                 <p className="mt-1.5 flex gap-4 font-mono text-xs text-muted">
                   <span>{rate.done}/{rate.scheduled} days</span>
-                  <span className="inline-flex items-center gap-1"><Flame className="h-3 w-3 text-amber" aria-hidden /> {current} now</span>
+                  <span className="inline-flex items-center gap-1"><Flame className="h-3 w-3 text-accent" aria-hidden /> {current} now</span>
                   <span>best {best}</span>
                 </p>
               </li>
@@ -663,7 +663,7 @@ function ProgressView({ data, today, faith }: { data: HabitData; today: string; 
             {misses.map((m, i) => (
               <div key={i} className="flex flex-1 flex-col items-center gap-1.5">
                 <span className={`font-mono text-[11px] ${i === worst && m > 0 ? "text-up" : "text-muted"}`}>{m}</span>
-                <div className="w-full rounded-md" style={{ height: `${Math.max((m / maxMiss) * 96, 3)}px`, background: i === worst && m > 0 ? "#f2846b" : "#2a4462" }} />
+                <div className="w-full rounded-md" style={{ height: `${Math.max((m / maxMiss) * 96, 3)}px`, background: i === worst && m > 0 ? "#b23a26" : "#2a4462" }} />
                 <span className="font-mono text-[11px] text-muted">{DAY_SHORT[i]}</span>
               </div>
             ))}

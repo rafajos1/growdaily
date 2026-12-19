@@ -62,7 +62,7 @@ export function HabitForm({
                   setColor(s.color);
                   setError(null);
                 }}
-                className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${name === s.name ? "border-down bg-down/15 text-fg" : "border-line text-soft hover:border-[#2c4060]"}`}
+                className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${name === s.name ? "border-down bg-down/15 text-fg" : "border-line text-soft hover:border-[#9fb0c2]"}`}
               >
                 {s.name}
               </button>
@@ -83,7 +83,7 @@ export function HabitForm({
           }}
           placeholder="e.g. Walk 10,000 steps"
           maxLength={60}
-          className="block w-full rounded-[10px] border border-line bg-sunken px-3 py-2.5 text-sm text-fg placeholder:text-dim focus:border-down focus:outline-none focus:ring-2 focus:ring-down/30"
+          className="block w-full rounded-[7px] border border-line bg-sunken px-3 py-2.5 text-sm text-fg placeholder:text-dim focus:border-down focus:outline-none focus:ring-2 focus:ring-down/30"
         />
       </div>
 
@@ -100,7 +100,7 @@ export function HabitForm({
               type="button"
               aria-pressed={same(days, p.d)}
               onClick={() => preset(p.d)}
-              className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${same(days, p.d) ? "border-down bg-down/15 text-fg" : "border-line text-soft hover:border-[#2c4060]"}`}
+              className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${same(days, p.d) ? "border-down bg-down/15 text-fg" : "border-line text-soft hover:border-[#9fb0c2]"}`}
             >
               {p.label}
             </button>
@@ -116,7 +116,7 @@ export function HabitForm({
                 aria-pressed={on}
                 aria-label={DAY_LABELS[i]}
                 onClick={() => setDays(on ? days.filter((d) => d !== i) : [...days, i])}
-                className={`rounded-[10px] border py-2.5 font-mono text-sm transition ${on ? "border-down bg-down/15 text-fg" : "border-line bg-sunken text-muted"}`}
+                className={`rounded-[7px] border py-2.5 font-mono text-sm transition ${on ? "border-down bg-down/15 text-fg" : "border-line bg-sunken text-muted"}`}
               >
                 {l}
               </button>

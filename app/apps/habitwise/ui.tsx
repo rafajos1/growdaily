@@ -3,12 +3,12 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { X } from "lucide-react";
 
-export const ACCENT = "#53cfa0";
+export const ACCENT = "#0b677b";
 const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-down";
 export const btn = {
-  primary: `inline-flex items-center justify-center gap-2 rounded-[10px] bg-down px-4 py-2.5 text-sm font-bold text-[#06231a] transition hover:brightness-110 disabled:opacity-60 ${focus}`,
-  secondary: `inline-flex items-center justify-center gap-2 rounded-[10px] border border-line bg-raised px-4 py-2.5 text-sm font-semibold text-fg transition hover:bg-[#24364f] ${focus}`,
-  danger: `inline-flex items-center justify-center gap-2 rounded-[10px] bg-up px-4 py-2.5 text-sm font-bold text-[#2a0d06] transition hover:brightness-110 ${focus}`,
+  primary: `inline-flex items-center justify-center gap-2 rounded-[7px] bg-down px-4 py-2.5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60 ${focus}`,
+  secondary: `inline-flex items-center justify-center gap-2 rounded-[7px] border border-line bg-raised px-4 py-2.5 text-sm font-semibold text-fg transition hover:bg-raised-hover ${focus}`,
+  danger: `inline-flex items-center justify-center gap-2 rounded-[7px] bg-up px-4 py-2.5 text-sm font-bold text-white transition hover:brightness-110 ${focus}`,
   ghost: `inline-flex items-center justify-center rounded-lg p-2 text-muted transition hover:bg-raised hover:text-fg ${focus}`,
 };
 export const panel = "rounded-2xl border border-line bg-panel";

@@ -41,7 +41,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Sea
               <input type="hidden" name="e" value={one(q.e)} />
               <input type="hidden" name="ids" value={one(q.ids)} />
               <input type="hidden" name="t" value={one(q.t)} />
-              <button type="submit" className="inline-flex min-h-11 items-center rounded-[10px] bg-amber px-5 font-bold text-[#2a1c05] hover:brightness-110">
+              <button type="submit" className="inline-flex min-h-11 items-center rounded-[7px] bg-accent px-5 font-bold text-accent-ink hover:brightness-110">
                 Unsubscribe
               </button>
             </form>

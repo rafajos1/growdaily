@@ -9,9 +9,9 @@ import { chapterLink } from "../../../lib/faith/bible";
 import { LogoMark } from "../../components/LogoMark";
 
 const HISTORY_KEY = "faith:ask:history";
-const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber";
-const btnPrimary = `inline-flex items-center justify-center gap-2 rounded-[10px] bg-amber px-5 py-3 text-sm font-bold text-amber-ink transition hover:bg-amber-hover disabled:opacity-60 ${focus}`;
-const chip = `rounded-full border border-line px-3 py-1.5 text-sm text-soft transition hover:border-amber/50 hover:text-fg ${focus}`;
+const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+const btnPrimary = `inline-flex items-center justify-center gap-2 rounded-[7px] bg-accent px-5 py-3 text-sm font-bold text-accent-ink transition hover:bg-accent-hover disabled:opacity-60 ${focus}`;
+const chip = `rounded-full border border-line px-3 py-1.5 text-sm text-soft transition hover:border-accent/50 hover:text-fg ${focus}`;
 
 type View =
   | { kind: "idle" }
@@ -113,11 +113,11 @@ export function AskApp() {
 
       <main className="mx-auto max-w-3xl pb-24">
         <section className="pt-4 sm:pt-8">
-          <p className="inline-flex items-center gap-2 rounded-full border border-amber/40 bg-amber/10 px-3 py-1 font-mono text-xs text-amber">
+          <p className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 font-mono text-xs text-accent">
             <MessageCircleQuestion className="h-3.5 w-3.5" aria-hidden /> Ask your questions
           </p>
           <h1 className="mt-5 text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] [text-wrap:balance] sm:text-5xl">
-            Ask anything about <span className="text-amber">God</span>.
+            Ask anything about <span className="text-accent">God</span>.
           </h1>
           <p className="mt-4 max-w-[54ch] text-lg text-soft">Honest answers in plain words. No question is too small, too big, or too full of doubt.</p>
 
@@ -172,7 +172,7 @@ export function AskApp() {
           )}
           {view.kind === "answer" && <AnswerCard answer={view.answer} onAsk={(q) => void ask(q)} />}
           {view.kind === "unavailable" && (
-            <section className="rounded-2xl border border-amber/30 bg-amber/[0.06] p-6">
+            <section className="rounded-2xl border border-accent/30 bg-accent/[0.06] p-6">
               <p className="text-lg font-bold">{view.question}</p>
               <p className="mt-2 text-soft">
                 {view.message} Until then, these common questions already have answers. And if your question can&apos;t wait, a pastor or a Christian friend would be glad to talk it through.
@@ -227,8 +227,8 @@ export function AskApp() {
           </section>
         )}
 
-        <Link href="/faith/church" className="mt-10 flex items-center gap-3 rounded-2xl border border-line bg-panel p-5 transition hover:border-amber/50">
-          <MapPin className="h-5 w-5 shrink-0 text-amber" aria-hidden />
+        <Link href="/faith/church" className="mt-10 flex items-center gap-3 rounded-2xl border border-line bg-panel p-5 transition hover:border-accent/50">
+          <MapPin className="h-5 w-5 shrink-0 text-accent" aria-hidden />
           <span className="flex-1 text-sm">
             <strong className="text-fg">Want to talk to someone in person?</strong> <span className="text-soft">Find a church near you.</span>
           </span>
@@ -272,7 +272,7 @@ function AnswerCard({ answer, onAsk }: { answer: AskAnswer; onAsk: (q: string) =
   return (
     <article className="overflow-hidden rounded-2xl border border-line bg-panel">
       <div className="relative p-6 sm:p-7">
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-amber" aria-hidden />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-accent" aria-hidden />
         <h2 className="text-xl font-extrabold tracking-tight sm:text-2xl">{answer.question}</h2>
         <div className="mt-4 space-y-3.5 text-[16px] leading-relaxed text-soft">
           {answer.answer.split(/\n{2,}/).map((p, i) => (
@@ -281,7 +281,7 @@ function AnswerCard({ answer, onAsk }: { answer: AskAnswer; onAsk: (q: string) =
         </div>
         {answer.differ && (
           <div className="mt-5 flex gap-3 rounded-xl border border-line bg-sunken p-4 text-sm text-soft">
-            <Scale className="mt-0.5 h-4 w-4 shrink-0 text-amber" aria-hidden />
+            <Scale className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
             <p>
               <strong className="text-fg">Where Christians differ: </strong>
               {answer.differ}
@@ -293,12 +293,12 @@ function AnswerCard({ answer, onAsk }: { answer: AskAnswer; onAsk: (q: string) =
       {answer.passages.length > 0 && (
         <div className="border-t border-hairline p-6 sm:px-7">
           <h3 className="flex items-center gap-2 text-sm font-bold">
-            <BookOpen className="h-4 w-4 text-amber" aria-hidden /> Read it for yourself
+            <BookOpen className="h-4 w-4 text-accent" aria-hidden /> Read it for yourself
           </h3>
           <ul className="mt-3 space-y-3">
             {answer.passages.map((p) => (
               <li key={p.ref} className="text-sm">
-                <a href={chapterLink(p)} target="_blank" rel="noopener noreferrer" className="font-semibold text-amber underline-offset-2 hover:underline">
+                <a href={chapterLink(p)} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline-offset-2 hover:underline">
                   {p.ref}
                 </a>
                 {p.why && <span className="text-muted"> · {p.why}</span>}
@@ -311,7 +311,7 @@ function AnswerCard({ answer, onAsk }: { answer: AskAnswer; onAsk: (q: string) =
       {answer.nextStep && (
         <div className="border-t border-hairline p-6 sm:px-7">
           <p className="flex gap-3 text-sm text-soft">
-            <Footprints className="mt-0.5 h-4 w-4 shrink-0 text-amber" aria-hidden />
+            <Footprints className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
             <span>
               <strong className="text-fg">A next step: </strong>
               {answer.nextStep}

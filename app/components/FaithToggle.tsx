@@ -16,13 +16,13 @@ export function FaithToggle({ on, onChange }: { on: boolean; onChange: (on: bool
       aria-label="Faith"
       title={on ? "Faith is on. Tap to turn it off." : "Turn on Faith: a little room for God in your day"}
       onClick={() => onChange(!on)}
-      className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber sm:px-3 ${
-        on ? "border-amber/60 bg-amber/15 text-amber" : "border-line text-muted hover:border-[#2c4060] hover:text-fg"
+      className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-3 ${
+        on ? "border-accent/60 bg-accent/15 text-accent" : "border-line text-muted hover:border-[#9fb0c2] hover:text-fg"
       }`}
     >
       <Church className="h-4 w-4" aria-hidden />
       <span className="hidden sm:inline">Faith</span>
-      <span className={`h-1.5 w-1.5 rounded-full ${on ? "bg-amber" : "bg-[#3a4c66]"}`} aria-hidden />
+      <span className={`h-1.5 w-1.5 rounded-full ${on ? "bg-accent" : "bg-[#3a4c66]"}`} aria-hidden />
     </button>
   );
 }

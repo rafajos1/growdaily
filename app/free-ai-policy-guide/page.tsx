@@ -62,7 +62,7 @@ export default function Page() {
           <div>
             <p className={eyebrow}>Free starter guide</p>
             <h1 className="mt-3 text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] [text-wrap:balance] sm:text-5xl">
-              Write your first <span className="text-amber">AI policy</span> in an afternoon
+              Write your first <span className="text-accent">AI policy</span> in an afternoon
             </h1>
             <p className="mt-5 max-w-[60ch] text-lg text-soft">
               Your team is probably already using AI. This free guide walks you through four steps to a one-page AI policy people will actually follow, with a template you can fill in.
@@ -70,7 +70,7 @@ export default function Page() {
             <ul className="mt-8 space-y-5">
               {INSIDE.map((s, i) => (
                 <li key={s.title} className="flex gap-4">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber/15 font-mono text-sm font-bold text-amber" aria-hidden>
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent/15 font-mono text-sm font-bold text-accent" aria-hidden>
                     {i + 1}
                   </span>
                   <span>
@@ -97,17 +97,17 @@ export default function Page() {
           <ul className="mt-8 space-y-2 text-soft">
             {["A ready-to-use AI register table", "A five-row guide to what information can go into AI", "An eight-part one-page AI policy template", "A rollout plan, a pulse check and a seven-item checklist"].map((t) => (
               <li key={t} className="flex gap-3">
-                <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-amber" aria-hidden /> {t}
+                <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-accent" aria-hidden /> {t}
               </li>
             ))}
           </ul>
           <p className="mt-6 text-muted">
             Just want a quick template? See our free{" "}
-            <Link href="/learn/ai-policy-template" className="font-semibold text-amber underline-offset-2 hover:underline">
+            <Link href="/learn/ai-policy-template" className="font-semibold text-accent underline-offset-2 hover:underline">
               AI policy template
             </Link>{" "}
             and{" "}
-            <Link href="/learn" className="font-semibold text-amber underline-offset-2 hover:underline">
+            <Link href="/learn" className="font-semibold text-accent underline-offset-2 hover:underline">
               other plain-English guides
             </Link>
             .

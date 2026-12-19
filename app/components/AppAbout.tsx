@@ -43,7 +43,7 @@ export function AppAbout({ content, accent }: { content: AboutContent; accent: s
         </dl>
         {content.guide && (
           <p className="mt-8 text-sm">
-            <Link href={content.guide.href} className="font-semibold text-amber underline-offset-4 hover:underline">
+            <Link href={content.guide.href} className="font-semibold text-accent underline-offset-4 hover:underline">
               Read the guide: {content.guide.title} →
             </Link>
           </p>

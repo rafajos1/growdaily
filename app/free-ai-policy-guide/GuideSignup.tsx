@@ -6,7 +6,7 @@ import { ArrowRight, FileText } from "lucide-react";
 import { GUIDE_READ } from "../../lib/guide/signup";
 
 const label = "text-sm font-semibold text-soft";
-const input = "min-h-12 rounded-[10px] border border-line bg-sunken px-3.5 text-base text-fg outline-none focus:border-amber";
+const input = "min-h-12 rounded-[7px] border border-line bg-sunken px-3.5 text-base text-fg outline-none focus:border-accent";
 const STORE = "growdaily-ai-policy-guide";
 
 /** The sign-up form that unlocks the guide. Remembers a sign-up in this browser. */
@@ -51,15 +51,15 @@ export function GuideSignup() {
 
   if (done)
     return (
-      <div className="rounded-2xl border border-amber/40 bg-amber/[0.06] p-6 sm:p-8">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-amber">You&apos;re in</p>
+      <div className="rounded-2xl border border-accent/40 bg-accent/[0.06] p-6 sm:p-8">
+        <p className="font-mono text-xs uppercase tracking-[0.14em] text-accent">You&apos;re in</p>
         <h2 className="mt-2 text-2xl font-extrabold tracking-tight">Your guide is ready</h2>
         <p className="mt-2 text-muted">We&apos;ve also emailed you a link, so you can come back to it anytime.</p>
         <div className="mt-5 flex flex-wrap gap-3">
-          <Link href={GUIDE_READ} className="inline-flex min-h-12 items-center gap-2 rounded-[10px] bg-amber px-5 font-bold text-[#2a1c05] hover:brightness-110">
+          <Link href={GUIDE_READ} className="inline-flex min-h-12 items-center gap-2 rounded-[7px] bg-accent px-5 font-bold text-accent-ink hover:brightness-110">
             <FileText className="h-4 w-4" aria-hidden /> Open the guide
           </Link>
-          <Link href="/start" className="inline-flex min-h-12 items-center gap-2 rounded-[10px] border border-line bg-raised px-5 font-semibold text-fg hover:bg-[#24364f]">
+          <Link href="/start" className="inline-flex min-h-12 items-center gap-2 rounded-[7px] border border-line bg-raised px-5 font-semibold text-fg hover:bg-raised-hover">
             Want help putting it in place? <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
         </div>
@@ -68,7 +68,7 @@ export function GuideSignup() {
 
   return (
     <form onSubmit={submit} className="grid gap-3 rounded-2xl border border-line bg-raised p-6 sm:p-8">
-      <p className="font-mono text-xs uppercase tracking-[0.14em] text-amber">Free download</p>
+      <p className="font-mono text-xs uppercase tracking-[0.14em] text-accent">Free download</p>
       <h2 className="text-2xl font-extrabold tracking-tight">Get the starter guide</h2>
       <div className="grid gap-1.5">
         <label htmlFor="g-name" className={label}>
@@ -104,7 +104,7 @@ export function GuideSignup() {
           {error}
         </p>
       )}
-      <button type="submit" disabled={busy} className="mt-1 min-h-12 rounded-[10px] bg-amber px-5 font-bold text-[#2a1c05] hover:brightness-110 disabled:opacity-60">
+      <button type="submit" disabled={busy} className="mt-1 min-h-12 rounded-[7px] bg-accent px-5 font-bold text-accent-ink hover:brightness-110 disabled:opacity-60">
         {busy ? "Sending…" : "Send me the guide"}
       </button>
       <p className="text-xs text-dim">

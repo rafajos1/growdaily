@@ -29,13 +29,13 @@ import {
 } from "../../lib/audit/model";
 
 const KEY = "growdaily.audit.v1";
-const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber";
-const input = "w-full rounded-lg border border-line bg-sunken px-3 py-2 text-sm text-fg placeholder:text-dim focus:border-amber/60 focus:outline-none";
+const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+const input = "w-full rounded-lg border border-line bg-sunken px-3 py-2 text-sm text-fg placeholder:text-dim focus:border-accent/60 focus:outline-none";
 const label = "text-xs font-semibold uppercase tracking-[0.08em] text-muted";
-const btn = `inline-flex items-center gap-1.5 rounded-lg border border-line bg-raised px-3 py-2 text-sm font-semibold text-fg hover:bg-[#24364f] ${focus}`;
-const tabCls = (on: boolean) => `rounded-lg px-3 py-2 text-sm font-semibold ${focus} ${on ? "bg-amber text-amber-ink" : "text-muted hover:text-fg"}`;
-const STATUS_STYLE: Record<Status, string> = { "not-assessed": "border-line text-muted", met: "border-down/60 bg-down/10 text-down", partial: "border-amber/60 bg-amber/10 text-amber", "not-met": "border-up/60 bg-up/10 text-up", na: "border-line bg-raised text-soft" };
-const SEV_STYLE: Record<Severity, string> = { high: "text-up", medium: "text-amber", low: "text-soft" };
+const btn = `inline-flex items-center gap-1.5 rounded-lg border border-line bg-raised px-3 py-2 text-sm font-semibold text-fg hover:bg-raised-hover ${focus}`;
+const tabCls = (on: boolean) => `rounded-lg px-3 py-2 text-sm font-semibold ${focus} ${on ? "bg-accent text-accent-ink" : "text-muted hover:text-fg"}`;
+const STATUS_STYLE: Record<Status, string> = { "not-assessed": "border-line text-muted", met: "border-down/60 bg-down/10 text-down", partial: "border-accent/60 bg-accent/10 text-accent", "not-met": "border-up/60 bg-up/10 text-up", na: "border-line bg-raised text-soft" };
+const SEV_STYLE: Record<Severity, string> = { high: "text-up", medium: "text-accent", low: "text-soft" };
 const statusName = (s: Status) => STATUSES.find((x) => x.id === s)!.label;
 const today = () => new Date().toISOString().slice(0, 10);
 const stamp = (iso: string) => new Date(iso).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
@@ -137,7 +137,7 @@ export function AuditApp() {
           {list.map((e) => {
             const s = score(e);
             return (
-              <button key={e.id} type="button" onClick={() => setActiveId(e.id)} className={`rounded-xl border p-3 text-left ${focus} ${e.id === activeId ? "border-amber/60 bg-amber/[0.06]" : "border-line bg-panel hover:border-[#35507a]"}`}>
+              <button key={e.id} type="button" onClick={() => setActiveId(e.id)} className={`rounded-xl border p-3 text-left ${focus} ${e.id === activeId ? "border-accent/60 bg-accent/[0.06]" : "border-line bg-panel hover:border-[#9fb0c2]"}`}>
                 <span className="block font-semibold">{e.client}</span>
                 <span className="text-xs text-muted">
                   {s.pct}% · {s.assessed}/{s.total} assessed
@@ -156,7 +156,7 @@ export function AuditApp() {
           <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={(e) => void onImport(e.target.files?.[0])} />
           <p className="text-xs text-dim">Audits are saved only in this browser. Back up after each session.</p>
           {msg && (
-            <p role="status" className="text-xs text-amber">
+            <p role="status" className="text-xs text-accent">
               {msg}
             </p>
           )}
@@ -234,7 +234,7 @@ function Overview({ e, update, onDelete }: { e: Engagement; update: Update; onDe
               <p className={label}>{f.name}</p>
               <p className="mt-1 text-2xl font-extrabold">{s.pct}%</p>
               <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-sunken" aria-hidden>
-                <div className="h-full rounded-full bg-amber" style={{ width: `${s.pct}%` }} />
+                <div className="h-full rounded-full bg-accent" style={{ width: `${s.pct}%` }} />
               </div>
               <p className="mt-1.5 text-xs text-muted">
                 {s.assessed}/{s.total} assessed
@@ -244,16 +244,16 @@ function Overview({ e, update, onDelete }: { e: Engagement; update: Update; onDe
         })}
       </div>
 
-      <div className={`rounded-2xl border p-5 ${blockers.length ? "border-amber/40 bg-amber/[0.05]" : "border-down/40 bg-down/[0.06]"}`}>
+      <div className={`rounded-2xl border p-5 ${blockers.length ? "border-accent/40 bg-accent/[0.05]" : "border-down/40 bg-down/[0.06]"}`}>
         <p className="flex items-center gap-2 font-bold">
-          {blockers.length ? <AlertTriangle className="h-5 w-5 text-amber" aria-hidden /> : <ShieldCheck className="h-5 w-5 text-down" aria-hidden />}
+          {blockers.length ? <AlertTriangle className="h-5 w-5 text-accent" aria-hidden /> : <ShieldCheck className="h-5 w-5 text-down" aria-hidden />}
           {blockers.length ? `Not audit-ready yet: ${blockers.length} blocker${blockers.length === 1 ? "" : "s"}, ${issues.length - blockers.length} warning${issues.length - blockers.length === 1 ? "" : "s"}` : issues.length ? `Audit-ready, with ${issues.length} warning${issues.length === 1 ? "" : "s"} to tidy up` : "Audit-ready: every control assessed, evidenced and followed up"}
         </p>
         {issues.length > 0 && (
           <ul className="mt-3 max-h-60 space-y-1 overflow-auto text-sm text-soft">
             {issues.map((i) => (
               <li key={i.text} className="flex gap-2">
-                <span className={`shrink-0 font-mono text-[11px] uppercase ${i.level === "blocker" ? "text-amber" : "text-dim"}`}>{i.level}</span> {i.text}
+                <span className={`shrink-0 font-mono text-[11px] uppercase ${i.level === "blocker" ? "text-accent" : "text-dim"}`}>{i.level}</span> {i.text}
               </li>
             ))}
           </ul>
@@ -290,7 +290,7 @@ function Overview({ e, update, onDelete }: { e: Engagement; update: Update; onDe
           <div className="mt-1 grid gap-1.5 sm:grid-cols-2">
             {DATA_KINDS.map((d) => (
               <label key={d.id} className="flex items-start gap-2 text-sm text-soft">
-                <input type="checkbox" className="mt-0.5 accent-[#f2b54b]" checked={e.dataKinds.includes(d.id)} onChange={() => update((x) => ({ ...x, dataKinds: x.dataKinds.includes(d.id) ? x.dataKinds.filter((k) => k !== d.id) : [...x.dataKinds, d.id] }))} />
+                <input type="checkbox" className="mt-0.5 accent-[#0b677b]" checked={e.dataKinds.includes(d.id)} onChange={() => update((x) => ({ ...x, dataKinds: x.dataKinds.includes(d.id) ? x.dataKinds.filter((k) => k !== d.id) : [...x.dataKinds, d.id] }))} />
                 {d.label}
               </label>
             ))}
@@ -371,7 +371,7 @@ function ControlCard({ c, r, open, toggle, update }: { c: Control; r: ControlRes
       <button type="button" onClick={toggle} aria-expanded={open} className={`flex w-full items-center gap-3 p-4 text-left ${focus}`}>
         <span className="w-10 shrink-0 font-mono text-xs text-dim">{c.id}</span>
         <span className="min-w-0 flex-1 font-semibold">{c.title}</span>
-        {missingEvidence && <AlertTriangle className="h-4 w-4 shrink-0 text-amber" aria-label="No evidence yet" />}
+        {missingEvidence && <AlertTriangle className="h-4 w-4 shrink-0 text-accent" aria-label="No evidence yet" />}
         <span className={`shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-bold ${STATUS_STYLE[r.status]}`}>{statusName(r.status)}</span>
         <ChevronDown className={`h-4 w-4 shrink-0 text-muted transition ${open ? "rotate-180" : ""}`} aria-hidden />
       </button>
@@ -402,7 +402,7 @@ function ControlCard({ c, r, open, toggle, update }: { c: Control; r: ControlRes
                 <li key={x.id} className="flex items-start gap-2 rounded-lg border border-line bg-sunken px-3 py-2 text-sm">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-down" aria-hidden />
                   <span className="min-w-0 flex-1 break-words">
-                    <strong>{x.label}</strong> · {/^https?:\/\//.test(x.where) ? <a href={x.where} target="_blank" rel="noopener noreferrer" className="text-amber underline-offset-2 hover:underline">{x.where}</a> : x.where} {x.date && <span className="text-dim">· {x.date}</span>}
+                    <strong>{x.label}</strong> · {/^https?:\/\//.test(x.where) ? <a href={x.where} target="_blank" rel="noopener noreferrer" className="text-accent underline-offset-2 hover:underline">{x.where}</a> : x.where} {x.date && <span className="text-dim">· {x.date}</span>}
                   </span>
                   <button type="button" aria-label={`Remove evidence ${x.label}`} onClick={() => setResult({ evidence: r.evidence.filter((y) => y.id !== x.id) }, `${c.id} evidence removed: ${x.label}.`)} className={`text-muted hover:text-up ${focus}`}>
                     <X className="h-4 w-4" aria-hidden />
@@ -412,7 +412,7 @@ function ControlCard({ c, r, open, toggle, update }: { c: Control; r: ControlRes
             </ul>
             <div className="flex flex-wrap gap-1.5">
               {c.evidence.map((s) => (
-                <button key={s} type="button" onClick={() => setEv({ ...ev, label: s })} className={`rounded-full border border-line px-2.5 py-1 text-xs text-soft hover:border-amber/50 ${focus}`}>
+                <button key={s} type="button" onClick={() => setEv({ ...ev, label: s })} className={`rounded-full border border-line px-2.5 py-1 text-xs text-soft hover:border-accent/50 ${focus}`}>
                   + {s}
                 </button>
               ))}
@@ -436,7 +436,7 @@ function ControlCard({ c, r, open, toggle, update }: { c: Control; r: ControlRes
           </div>
 
           {gap && (
-            <div className="grid gap-3 rounded-lg border border-amber/30 bg-amber/[0.04] p-3 sm:grid-cols-2">
+            <div className="grid gap-3 rounded-lg border border-accent/30 bg-accent/[0.04] p-3 sm:grid-cols-2">
               <p className={`${label} sm:col-span-2`}>Finding</p>
               <div className="grid gap-1 sm:col-span-2">
                 <label htmlFor={`rec-${c.id}`} className={label}>
@@ -637,7 +637,7 @@ function Report({ e }: { e: Engagement }) {
   );
 }
 
-const TIER_STYLE: Record<Tier, string> = { approved: "border-down/60 bg-down/10 text-down", limited: "border-amber/60 bg-amber/10 text-amber", "not-allowed": "border-up/60 bg-up/10 text-up" };
+const TIER_STYLE: Record<Tier, string> = { approved: "border-down/60 bg-down/10 text-down", limited: "border-accent/60 bg-accent/10 text-accent", "not-allowed": "border-up/60 bg-up/10 text-up" };
 
 function Register({ e, update }: { e: Engagement; update: Update }) {
   const patch = (id: string, p: Partial<Tool>) => update((x) => ({ ...x, tools: x.tools.map((t) => (t.id === id ? { ...t, ...p } : t)) }));
@@ -648,11 +648,11 @@ function Register({ e, update }: { e: Engagement; update: Update }) {
       <p className="text-sm text-muted">List every AI tool the client&apos;s people use, including free tools on personal phones and AI built into existing software. Ratings follow the same fixed rules as the free Governwise kit and feed the AI register and AI policy documents.</p>
       <div className="flex flex-wrap gap-2">
         {unused.map((n) => (
-          <button key={n} type="button" onClick={() => add(n)} className={`inline-flex items-center gap-1 rounded-full border border-line bg-raised px-3 py-1.5 text-sm text-soft hover:border-amber/50 ${focus}`}>
+          <button key={n} type="button" onClick={() => add(n)} className={`inline-flex items-center gap-1 rounded-full border border-line bg-raised px-3 py-1.5 text-sm text-soft hover:border-accent/50 ${focus}`}>
             <Plus className="h-3.5 w-3.5" aria-hidden /> {n}
           </button>
         ))}
-        <button type="button" onClick={() => add("")} className={`inline-flex items-center gap-1 rounded-full border border-amber/50 px-3 py-1.5 text-sm font-semibold text-amber ${focus}`}>
+        <button type="button" onClick={() => add("")} className={`inline-flex items-center gap-1 rounded-full border border-accent/50 px-3 py-1.5 text-sm font-semibold text-accent ${focus}`}>
           <Plus className="h-3.5 w-3.5" aria-hidden /> Another tool
         </button>
       </div>
@@ -705,10 +705,10 @@ function Register({ e, update }: { e: Engagement; update: Update }) {
               </div>
               <div className="grid content-end gap-1.5 text-sm text-soft">
                 <label className="flex items-center gap-2">
-                  <input type="checkbox" className="accent-[#f2b54b]" checked={t.aboutPeople} onChange={(x) => patch(t.id, { aboutPeople: x.target.checked })} /> Decisions about people
+                  <input type="checkbox" className="accent-[#0b677b]" checked={t.aboutPeople} onChange={(x) => patch(t.id, { aboutPeople: x.target.checked })} /> Decisions about people
                 </label>
                 <label className="flex items-center gap-2">
-                  <input type="checkbox" className="accent-[#f2b54b]" checked={t.publicFacing} onChange={(x) => patch(t.id, { publicFacing: x.target.checked })} /> Public sees its output
+                  <input type="checkbox" className="accent-[#0b677b]" checked={t.publicFacing} onChange={(x) => patch(t.id, { publicFacing: x.target.checked })} /> Public sees its output
                 </label>
               </div>
             </div>
@@ -746,9 +746,9 @@ function Documents({ e, update }: { e: Engagement; update: Update }) {
         {ARTIFACTS.map((a) => {
           const n = e.artifacts.filter((x) => x.type === a.type).length;
           return (
-            <button key={a.type} type="button" onClick={() => setType(a.type)} className={`rounded-xl border p-3 text-left ${focus} ${type === a.type ? "border-amber/60 bg-amber/[0.06]" : "border-line bg-panel hover:border-[#35507a]"}`}>
+            <button key={a.type} type="button" onClick={() => setType(a.type)} className={`rounded-xl border p-3 text-left ${focus} ${type === a.type ? "border-accent/60 bg-accent/[0.06]" : "border-line bg-panel hover:border-[#9fb0c2]"}`}>
               <span className="flex items-center gap-2 font-semibold">
-                <FileText className="h-4 w-4 text-amber" aria-hidden /> {a.name}
+                <FileText className="h-4 w-4 text-accent" aria-hidden /> {a.name}
               </span>
               <span className="text-xs text-muted">{n ? `${n} issued · latest v${Math.max(...e.artifacts.filter((x) => x.type === a.type).map((x) => x.version))}` : "Not issued yet"}</span>
             </button>
@@ -762,7 +762,7 @@ function Documents({ e, update }: { e: Engagement; update: Update }) {
         </div>
         <textarea aria-label={`${meta.name} text`} className={`${input} min-h-[420px] font-mono text-[13px] leading-relaxed`} value={text} onChange={(x) => update((y) => ({ ...y, drafts: { ...y.drafts, [type]: x.target.value } }))} />
         <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={() => void doIssue()} disabled={busy} className="inline-flex items-center gap-1.5 rounded-lg bg-amber px-4 py-2 text-sm font-bold text-amber-ink hover:brightness-110 disabled:opacity-60">
+          <button type="button" onClick={() => void doIssue()} disabled={busy} className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-bold text-accent-ink hover:brightness-110 disabled:opacity-60">
             <Fingerprint className="h-4 w-4" aria-hidden /> Issue v{versions.length ? versions[0].version + 1 : 1}
           </button>
           <button type="button" className={btn} onClick={() => download(`${slug(e.client)}-${type}-draft.md`, text, "text/markdown")}>

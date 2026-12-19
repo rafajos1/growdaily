@@ -43,7 +43,7 @@ export function NewPlan({ busy, error, onAi, onTemplate }: { busy: boolean; erro
       <textarea id="pw-usecase" rows={3} maxLength={1500} className={`${input} mt-4`} value={i.useCase} onChange={(e) => set({ useCase: e.target.value })} placeholder="Draft first replies to customer support emails so agents answer faster" />
       <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Examples">
         {EXAMPLES.map((ex) => (
-          <button key={ex} type="button" onClick={() => set({ useCase: ex })} className="rounded-full border border-line px-3 py-1 text-xs text-soft transition hover:border-amber/50 hover:text-fg">
+          <button key={ex} type="button" onClick={() => set({ useCase: ex })} className="rounded-full border border-line px-3 py-1 text-xs text-soft transition hover:border-accent/50 hover:text-fg">
             {ex.length > 46 ? `${ex.slice(0, 44)}…` : ex}
           </button>
         ))}
@@ -113,7 +113,7 @@ export function NewPlan({ busy, error, onAi, onTemplate }: { busy: boolean; erro
       </div>
       {busy && (
         <p className="mt-4 flex items-center gap-2 text-sm text-soft" aria-live="polite">
-          <span className="h-2 w-2 animate-pulse rounded-full bg-amber" aria-hidden /> {STAGES[stage]}… <span className="text-muted">(about 30 seconds)</span>
+          <span className="h-2 w-2 animate-pulse rounded-full bg-accent" aria-hidden /> {STAGES[stage]}… <span className="text-muted">(about 30 seconds)</span>
         </p>
       )}
       {error && (

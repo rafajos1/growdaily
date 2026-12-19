@@ -7,10 +7,10 @@ import { deleteSavedCopy, getStatus, inAppBrowserName, sendSignInEmail, signOut,
 const DISMISS_KEY = "growdaily:save-dismissed";
 const DISMISS_DAYS = 14;
 
-const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber";
-const btnPrimary = `inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] bg-amber px-4 text-sm font-bold text-[#2a1c05] transition hover:brightness-110 disabled:opacity-60 ${focus}`;
-const btnSecondary = `inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] border border-line bg-raised px-4 text-sm font-semibold text-fg transition hover:bg-[#24364f] disabled:opacity-60 ${focus}`;
-const input = `block min-h-12 w-full rounded-[10px] border border-line bg-sunken px-3.5 text-base text-fg placeholder:text-muted ${focus}`;
+const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+const btnPrimary = `inline-flex min-h-11 items-center justify-center gap-2 rounded-[7px] bg-accent px-4 text-sm font-bold text-accent-ink transition hover:brightness-110 disabled:opacity-60 ${focus}`;
+const btnSecondary = `inline-flex min-h-11 items-center justify-center gap-2 rounded-[7px] border border-line bg-raised px-4 text-sm font-semibold text-fg transition hover:bg-raised-hover disabled:opacity-60 ${focus}`;
+const input = `block min-h-12 w-full rounded-[7px] border border-line bg-sunken px-3.5 text-base text-fg placeholder:text-muted ${focus}`;
 
 /** Live sync status, starting the sync engine on first use. */
 export function useSyncStatus(): SyncStatus | null {
@@ -103,8 +103,8 @@ export function SaveProgress() {
   }
   return (
     <>
-      <section aria-label="Save my progress" className="flex flex-col gap-3 rounded-xl border border-amber/40 bg-amber/10 p-4 text-sm text-soft sm:flex-row sm:items-center">
-        <Cloud className="h-5 w-5 shrink-0 text-amber" aria-hidden />
+      <section aria-label="Save my progress" className="flex flex-col gap-3 rounded-xl border border-accent/40 bg-accent/10 p-4 text-sm text-soft sm:flex-row sm:items-center">
+        <Cloud className="h-5 w-5 shrink-0 text-accent" aria-hidden />
         <p className="flex-1">
           {status.message ? (
             <span className="text-fg">{status.message}</span>
@@ -133,7 +133,7 @@ export function SaveProgress() {
               }
               setHidden(true);
             }}
-            className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-[10px] text-muted hover:text-fg ${focus}`}
+            className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-[7px] text-muted hover:text-fg ${focus}`}
           >
             <X className="h-4 w-4" aria-hidden />
           </button>
@@ -327,7 +327,7 @@ function ManageSheet({ status, onClose }: { status: SyncStatus; onClose: () => v
               <button type="button" onClick={() => setConfirmDelete(false)} className={`${btnSecondary} flex-1`}>
                 Keep it
               </button>
-              <button type="button" disabled={busy} onClick={() => run(deleteSavedCopy)} className={`inline-flex min-h-11 flex-1 items-center justify-center rounded-[10px] bg-up px-4 text-sm font-bold text-[#2a0d06] ${focus}`}>
+              <button type="button" disabled={busy} onClick={() => run(deleteSavedCopy)} className={`inline-flex min-h-11 flex-1 items-center justify-center rounded-[7px] bg-up px-4 text-sm font-bold text-white ${focus}`}>
                 Delete saved copy
               </button>
             </div>

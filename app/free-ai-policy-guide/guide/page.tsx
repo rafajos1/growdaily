@@ -30,7 +30,7 @@ export default function Page() {
         <h1 className="mt-3 text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] [text-wrap:balance] sm:text-5xl print:text-black">{GUIDE_TITLE}</h1>
         <div className="mt-6 flex flex-wrap gap-3 print:hidden">
           <PrintButton />
-          <Link href="/start" className="inline-flex min-h-11 items-center gap-2 rounded-[10px] bg-amber px-4 font-bold text-[#2a1c05] hover:brightness-110">
+          <Link href="/start" className="inline-flex min-h-11 items-center gap-2 rounded-[7px] bg-accent px-4 font-bold text-accent-ink hover:brightness-110">
             Get help putting it in place <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
         </div>

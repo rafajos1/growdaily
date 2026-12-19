@@ -1,11 +1,19 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Interest } from "../../lib/build/idea";
 import { INTEREST_EVENT } from "./IdeaForm";
 
-/** Jumps to the quote form on this page with the matching service picked. */
+/** Jumps to the quote form on this page with the matching service picked. A guided build starts with a call, which books through Ivy. */
 export function QuoteButton({ interest, className }: { interest: Interest; className: string }) {
+  if (interest === "Guided build") {
+    return (
+      <Link href="/start" className={className}>
+        Book a free call <ArrowRight className="h-4 w-4" aria-hidden />
+      </Link>
+    );
+  }
   return (
     <a
       href="#idea"
@@ -15,7 +23,7 @@ export function QuoteButton({ interest, className }: { interest: Interest; class
       }}
       className={className}
     >
-      {interest === "Guided build" ? "Book a free call" : "Ask for a quote"} <ArrowRight className="h-4 w-4" aria-hidden />
+      Ask for a quote <ArrowRight className="h-4 w-4" aria-hidden />
     </a>
   );
 }

@@ -57,7 +57,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
           </div>
           {s.differ && (
             <div className="mt-6 flex gap-3 rounded-xl border border-line bg-panel p-4 text-soft">
-              <Scale className="mt-1 h-4 w-4 shrink-0 text-amber" aria-hidden />
+              <Scale className="mt-1 h-4 w-4 shrink-0 text-accent" aria-hidden />
               <p>
                 <strong className="text-fg">Where Christians differ: </strong>
                 {s.differ}
@@ -66,12 +66,12 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
           )}
           <section className="mt-8">
             <h2 className="flex items-center gap-2 text-lg font-bold">
-              <BookOpen className="h-5 w-5 text-amber" aria-hidden /> Read it for yourself
+              <BookOpen className="h-5 w-5 text-accent" aria-hidden /> Read it for yourself
             </h2>
             <ul className="mt-3 space-y-2.5">
               {s.passages.map((p) => (
                 <li key={p.ref}>
-                  <a href={chapterLink(p)} target="_blank" rel="noopener noreferrer" className="font-semibold text-amber underline-offset-2 hover:underline">
+                  <a href={chapterLink(p)} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline-offset-2 hover:underline">
                     {p.ref}
                   </a>
                   <span className="text-muted"> · {p.why}</span>
@@ -79,8 +79,8 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
               ))}
             </ul>
           </section>
-          <p className="mt-8 flex gap-3 rounded-xl border border-amber/30 bg-amber/[0.06] p-4 text-soft">
-            <Footprints className="mt-1 h-4 w-4 shrink-0 text-amber" aria-hidden />
+          <p className="mt-8 flex gap-3 rounded-xl border border-accent/30 bg-accent/[0.06] p-4 text-soft">
+            <Footprints className="mt-1 h-4 w-4 shrink-0 text-accent" aria-hidden />
             <span>
               <strong className="text-fg">A next step: </strong>
               {s.nextStep}
@@ -93,7 +93,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
           <ul className="mt-3 flex flex-wrap gap-2">
             {s.followUps.map((f) => (
               <li key={f}>
-                <Link href={`/faith/questions/${slugFor(f)}`} className="inline-block rounded-full border border-line px-3 py-1.5 text-sm text-soft transition hover:border-amber/50 hover:text-fg">
+                <Link href={`/faith/questions/${slugFor(f)}`} className="inline-block rounded-full border border-line px-3 py-1.5 text-sm text-soft transition hover:border-accent/50 hover:text-fg">
                   {f}
                 </Link>
               </li>
@@ -102,15 +102,15 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
         </section>
 
         <div className="mt-10 grid gap-3 sm:grid-cols-2">
-          <Link href="/faith/ask" className="flex items-center gap-3 rounded-2xl border border-line bg-panel p-5 transition hover:border-amber/50">
-            <MessageCircleQuestion className="h-5 w-5 shrink-0 text-amber" aria-hidden />
+          <Link href="/faith/ask" className="flex items-center gap-3 rounded-2xl border border-line bg-panel p-5 transition hover:border-accent/50">
+            <MessageCircleQuestion className="h-5 w-5 shrink-0 text-accent" aria-hidden />
             <span className="text-sm">
               <strong className="text-fg">Ask your own question</strong>
               <span className="block text-muted">In your own words, any time.</span>
             </span>
           </Link>
-          <Link href="/faith/church" className="flex items-center gap-3 rounded-2xl border border-line bg-panel p-5 transition hover:border-amber/50">
-            <MapPin className="h-5 w-5 shrink-0 text-amber" aria-hidden />
+          <Link href="/faith/church" className="flex items-center gap-3 rounded-2xl border border-line bg-panel p-5 transition hover:border-accent/50">
+            <MapPin className="h-5 w-5 shrink-0 text-accent" aria-hidden />
             <span className="text-sm">
               <strong className="text-fg">Find a church near you</strong>
               <span className="block text-muted">And what to expect on a first visit.</span>

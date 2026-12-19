@@ -9,8 +9,8 @@ import { FaithSwitch } from "../components/FaithSwitch";
 import { useFaith } from "../components/useFaith";
 import { LogoMark } from "../components/LogoMark";
 
-const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber";
-const btnPrimary = `inline-flex items-center justify-center gap-2 rounded-[10px] bg-amber px-5 py-3 text-sm font-bold text-amber-ink transition hover:bg-amber-hover ${focus}`;
+const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+const btnPrimary = `inline-flex items-center justify-center gap-2 rounded-[7px] bg-accent px-5 py-3 text-sm font-bold text-accent-ink transition hover:bg-accent-hover ${focus}`;
 
 /** What Faith adds to each app. Apps not listed here are still on the way. */
 const ADDS: Record<string, { live: boolean; text: string }> = {
@@ -50,11 +50,11 @@ export function FaithLanding() {
 
       <main className="mx-auto max-w-5xl pb-24">
         <section className="pb-14 pt-8 sm:pt-14">
-          <p className="inline-flex items-center gap-2 rounded-full border border-amber/40 bg-amber/10 px-3 py-1 font-mono text-xs text-amber">
+          <p className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 font-mono text-xs text-accent">
             <Church className="h-3.5 w-3.5" aria-hidden /> Faith on GrowDaily
           </p>
           <h1 className="mt-6 max-w-[18ch] text-5xl font-extrabold leading-[1.04] tracking-[-0.035em] [text-wrap:balance] sm:text-6xl">
-            Questions about God are <span className="text-amber">welcome here</span>.
+            Questions about God are <span className="text-accent">welcome here</span>.
           </h1>
           <p className="mt-6 max-w-[52ch] text-lg text-soft">
             Turn on Faith and the same free apps leave a little room for God in your day. No church background needed, nothing to sign up for, and you can turn it off any time.
@@ -63,7 +63,7 @@ export function FaithLanding() {
           <div className="mt-8 max-w-2xl">
             <p className="mb-2 text-sm font-semibold text-soft">Got a question? Ask it here. Doubts welcome.</p>
             <AskBox />
-            <Link href="/faith/questions" className="mt-3 inline-block text-sm font-semibold text-amber hover:underline">
+            <Link href="/faith/questions" className="mt-3 inline-block text-sm font-semibold text-accent hover:underline">
               Read answers to common questions
             </Link>
           </div>
@@ -97,7 +97,7 @@ export function FaithLanding() {
                   </div>
                   <p className="mt-2 flex-1 text-sm text-soft">{add.text}</p>
                   {add.live && app.href && (
-                    <a href={app.href} className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-amber hover:underline">
+                    <a href={app.href} className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
                       Open {app.name} <ArrowRight className="h-4 w-4" aria-hidden />
                     </a>
                   )}
@@ -113,11 +113,11 @@ export function FaithLanding() {
           <ul className="mt-6 grid gap-4 sm:grid-cols-3">
             {NEXT_STEPS.map(({ icon: Icon, title, text, href, cta }) => (
               <li key={title} className="rounded-2xl border border-line bg-panel p-5">
-                <Icon className="h-5 w-5 text-amber" aria-hidden />
+                <Icon className="h-5 w-5 text-accent" aria-hidden />
                 <h3 className="mt-3 font-bold">{title}</h3>
                 <p className="mt-1 text-sm text-muted">{text}</p>
                 {href && (
-                  <a href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-amber hover:underline">
+                  <a href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
                     {cta} <ArrowRight className="h-4 w-4" aria-hidden />
                   </a>
                 )}

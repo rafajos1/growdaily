@@ -24,22 +24,22 @@ import {
   type Plan,
 } from "../../../lib/planwise/plan";
 
-const ACCENT = "#5cb8e6";
+const ACCENT = "#0b677b";
 const STORAGE_KEY = "planwise:v1";
-const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5cb8e6]";
+const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b677b]";
 const btn = {
-  primary: `inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#5cb8e6] px-4 py-2.5 text-sm font-bold text-[#04202e] transition hover:brightness-110 disabled:opacity-60 ${focus}`,
-  secondary: `inline-flex items-center justify-center gap-2 rounded-[10px] border border-line bg-raised px-4 py-2.5 text-sm font-semibold text-fg transition hover:bg-[#24364f] disabled:opacity-60 ${focus}`,
+  primary: `inline-flex items-center justify-center gap-2 rounded-[7px] bg-[#0b677b] px-4 py-2.5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60 ${focus}`,
+  secondary: `inline-flex items-center justify-center gap-2 rounded-[7px] border border-line bg-raised px-4 py-2.5 text-sm font-semibold text-fg transition hover:bg-raised-hover disabled:opacity-60 ${focus}`,
   ghost: `inline-flex items-center justify-center rounded-lg p-2 text-muted transition hover:bg-raised hover:text-fg ${focus}`,
 };
 const panel = "rounded-2xl border border-line bg-panel";
 const eyebrow = "font-mono text-xs uppercase tracking-[0.14em] text-muted";
 
 const KIND: Record<BlockKind, { label: string; color: string }> = {
-  focus: { label: "Focus", color: "#5cb8e6" },
-  task: { label: "Task", color: "#8a9bb2" },
-  break: { label: "Break", color: "#53cfa0" },
-  fixed: { label: "Fixed", color: "#f2b54b" },
+  focus: { label: "Focus", color: "#0b677b" },
+  task: { label: "Task", color: "#556273" },
+  break: { label: "Break", color: "#0b7350" },
+  fixed: { label: "Fixed", color: "#8a5a00" },
 };
 
 type Source = "ai" | "basic" | "example";
@@ -225,7 +225,7 @@ export function PlanwiseApp({ intro }: { intro?: ReactNode } = {}) {
       <header className="mx-auto flex h-[72px] max-w-6xl items-center gap-2">
         <HomeLink />
         <span className="flex items-center gap-2.5 text-lg font-extrabold tracking-tight sm:text-xl">
-          <span className="h-3 w-3 rounded-full shadow-[0_0_0_4px_rgba(92,184,230,0.15)]" style={{ background: ACCENT }} aria-hidden />
+          <span className="h-3 w-3 rounded-full shadow-[0_0_0_4px_rgba(11,103,123,0.15)]" style={{ background: ACCENT }} aria-hidden />
           Planwise
         </span>
         <div className="ml-auto">
@@ -255,16 +255,16 @@ export function PlanwiseApp({ intro }: { intro?: ReactNode } = {}) {
             rows={10}
             maxLength={4000}
             placeholder={"Finish the report\nCall the bank\nGym at 6pm\n…"}
-            className="mt-4 block w-full resize-y rounded-[10px] border border-line bg-sunken px-3 py-2.5 text-sm leading-relaxed text-fg placeholder:text-dim focus:border-[#5cb8e6] focus:outline-none focus:ring-2 focus:ring-[#5cb8e6]/30"
+            className="mt-4 block w-full resize-y rounded-[7px] border border-line bg-sunken px-3 py-2.5 text-sm leading-relaxed text-fg placeholder:text-dim focus:border-[#0b677b] focus:outline-none focus:ring-2 focus:ring-[#0b677b]/30"
           />
           <div className="mt-4 grid grid-cols-2 gap-3">
             <div className="min-w-0">
               <label htmlFor="day-start" className="mb-1 block font-mono text-xs text-muted">Start</label>
-              <input id="day-start" type="time" step={900} value={dayStart} onChange={(e) => setDayStart(e.target.value)} className="block w-full min-w-0 rounded-[10px] border border-line bg-sunken px-3 py-2.5 text-sm text-fg [color-scheme:dark] focus:border-[#5cb8e6] focus:outline-none" />
+              <input id="day-start" type="time" step={900} value={dayStart} onChange={(e) => setDayStart(e.target.value)} className="block w-full min-w-0 rounded-[7px] border border-line bg-sunken px-3 py-2.5 text-sm text-fg [color-scheme:dark] focus:border-[#0b677b] focus:outline-none" />
             </div>
             <div className="min-w-0">
               <label htmlFor="day-end" className="mb-1 block font-mono text-xs text-muted">End</label>
-              <input id="day-end" type="time" step={900} value={dayEnd} onChange={(e) => setDayEnd(e.target.value)} className="block w-full min-w-0 rounded-[10px] border border-line bg-sunken px-3 py-2.5 text-sm text-fg [color-scheme:dark] focus:border-[#5cb8e6] focus:outline-none" />
+              <input id="day-end" type="time" step={900} value={dayEnd} onChange={(e) => setDayEnd(e.target.value)} className="block w-full min-w-0 rounded-[7px] border border-line bg-sunken px-3 py-2.5 text-sm text-fg [color-scheme:dark] focus:border-[#0b677b] focus:outline-none" />
             </div>
           </div>
           {error && (
@@ -282,7 +282,7 @@ export function PlanwiseApp({ intro }: { intro?: ReactNode } = {}) {
         {/* Plan */}
         <section className="order-1 min-w-0 space-y-5 lg:order-2" aria-live="polite">
           {source === "example" && plan && (
-            <div className="flex flex-col gap-3 rounded-xl border border-[#5cb8e6]/40 bg-[#5cb8e6]/10 p-4 text-sm text-soft sm:flex-row sm:items-center">
+            <div className="flex flex-col gap-3 rounded-xl border border-[#0b677b]/40 bg-[#0b677b]/10 p-4 text-sm text-soft sm:flex-row sm:items-center">
               <Info className="h-5 w-5 shrink-0" style={{ color: ACCENT }} aria-hidden />
               <p className="flex-1">
                 This is an <strong className="text-fg">example plan</strong> made from a sample brain dump. Write your own list and press Plan my day.
@@ -302,15 +302,15 @@ export function PlanwiseApp({ intro }: { intro?: ReactNode } = {}) {
             </div>
           )}
           {faith && new Date(`${date}T12:00:00`).getDay() === 0 && (
-            <div className="flex items-start gap-3 rounded-xl border border-amber/30 bg-amber/[0.06] p-4 text-sm text-soft">
-              <Sun className="mt-0.5 h-5 w-5 shrink-0 text-amber" aria-hidden />
+            <div className="flex items-start gap-3 rounded-xl border border-accent/30 bg-accent/[0.06] p-4 text-sm text-soft">
+              <Sun className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden />
               <p>
                 <strong className="text-fg">It&apos;s Sunday.</strong> Rest is a gift, not a reward. Keep today light: plan just what matters and leave room to breathe, worship and be with people you love.
               </p>
             </div>
           )}
           {notice && (
-            <p role="status" className={`rounded-xl border p-4 text-sm ${notice.tone === "warn" ? "border-amber/40 bg-amber/10 text-soft" : "border-line bg-panel text-soft"}`}>
+            <p role="status" className={`rounded-xl border p-4 text-sm ${notice.tone === "warn" ? "border-accent/40 bg-accent/10 text-soft" : "border-line bg-panel text-soft"}`}>
               {notice.text}
             </p>
           )}
@@ -323,7 +323,7 @@ export function PlanwiseApp({ intro }: { intro?: ReactNode } = {}) {
             </div>
           ) : !plan ? (
             <div className={`${panel} flex flex-col items-center px-6 py-16 text-center`}>
-              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#5cb8e6]/15" style={{ color: ACCENT }}>
+              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0b677b]/15" style={{ color: ACCENT }}>
                 <Target className="h-7 w-7" aria-hidden />
               </span>
               <h1 className="mt-4 text-lg font-bold">Your plan will appear here</h1>
@@ -350,7 +350,7 @@ export function PlanwiseApp({ intro }: { intro?: ReactNode } = {}) {
                     <div className="flex flex-wrap gap-2">
                       {faith && !plan.blocks.some(isQuiet) && (
                         <button type="button" onClick={() => setPlan(addQuietMoments(plan, dayStart, dayEnd, now))} className={btn.secondary}>
-                          <Church className="h-4 w-4 text-amber" aria-hidden /> Add quiet moments
+                          <Church className="h-4 w-4 text-accent" aria-hidden /> Add quiet moments
                         </button>
                       )}
                       <button type="button" onClick={replanRest} className={btn.secondary} disabled={loading}>
@@ -380,10 +380,10 @@ export function PlanwiseApp({ intro }: { intro?: ReactNode } = {}) {
                   const isNext = i === current && !isNow;
                   const past = toMinutes(b.end)! <= now;
                   const quiet = isQuiet(b);
-                  const kind = quiet ? { label: "Pause, breathe, and talk with God", color: "#f2b54b" } : KIND[b.kind];
+                  const kind = quiet ? { label: "Pause, breathe, and talk with God", color: "#8a5a00" } : KIND[b.kind];
                   const isBreak = b.kind === "break";
                   return (
-                    <li key={key} className={`relative flex items-center gap-3 px-4 py-3.5 sm:gap-4 sm:px-5 ${isNow ? "bg-[#5cb8e6]/[0.07]" : ""} ${past && !isNow ? "opacity-55" : ""}`}>
+                    <li key={key} className={`relative flex items-center gap-3 px-4 py-3.5 sm:gap-4 sm:px-5 ${isNow ? "bg-[#0b677b]/[0.07]" : ""} ${past && !isNow ? "opacity-55" : ""}`}>
                       {isNow && <span className="absolute inset-y-0 left-0 w-1" style={{ background: ACCENT }} aria-hidden />}
                       <div className="w-[76px] shrink-0 font-mono text-xs text-muted sm:w-24">
                         <span className="block text-fg">{formatTime(b.start)}</span>
@@ -393,7 +393,7 @@ export function PlanwiseApp({ intro }: { intro?: ReactNode } = {}) {
                       <div className="min-w-0 flex-1">
                         <p className={`truncate font-semibold ${isDone ? "text-muted line-through decoration-2" : ""}`}>
                           {quiet ? (
-                            <Church className="mr-1.5 inline h-4 w-4 align-[-2px] text-amber" aria-hidden />
+                            <Church className="mr-1.5 inline h-4 w-4 align-[-2px] text-accent" aria-hidden />
                           ) : (
                             isBreak && <Coffee className="mr-1.5 inline h-4 w-4 align-[-2px] text-down" aria-hidden />
                           )}
@@ -401,7 +401,7 @@ export function PlanwiseApp({ intro }: { intro?: ReactNode } = {}) {
                         </p>
                         <p className="mt-0.5 flex flex-wrap items-center gap-x-2 font-mono text-xs" style={{ color: kind.color }}>
                           {kind.label}
-                          {isNow && <span className="rounded-full bg-[#5cb8e6] px-2 text-[10px] font-semibold uppercase tracking-wider text-[#04202e]">Now</span>}
+                          {isNow && <span className="rounded-full bg-[#0b677b] px-2 text-[10px] font-semibold uppercase tracking-wider text-white">Now</span>}
                           {isNext && <span className="text-muted">· up next</span>}
                         </p>
                       </div>
@@ -417,7 +417,7 @@ export function PlanwiseApp({ intro }: { intro?: ReactNode } = {}) {
                           aria-pressed={isDone}
                           aria-label={`${isDone ? "Mark not done" : "Mark done"}: ${b.title}`}
                           className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 transition active:scale-95"
-                          style={{ borderColor: isDone ? ACCENT : "#2b3a50", background: isDone ? ACCENT : "transparent", color: "#04202e" }}
+                          style={{ borderColor: isDone ? ACCENT : "#9fb0c2", background: isDone ? ACCENT : "transparent", color: "#04202e" }}
                         >
                           {isDone && <Check className="h-5 w-5" strokeWidth={3} aria-hidden />}
                         </button>

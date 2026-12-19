@@ -10,12 +10,12 @@ import { btn, eyebrow, inline, Modal, panel } from "./ui";
 
 const STATUS: Record<CriterionStatus, { label: string; cls: string }> = {
   "not-measured": { label: "Not measured", cls: "text-muted" },
-  "on-track": { label: "On track", cls: "text-amber" },
+  "on-track": { label: "On track", cls: "text-accent" },
   met: { label: "Met", cls: "text-down" },
   missed: { label: "Missed", cls: "text-up" },
 };
 const ROAM_LABEL: Record<Roam, string> = { open: "Not decided", owned: "Someone owns it", mitigated: "Reduced", accepted: "Accepted", resolved: "No longer a risk" };
-const TONE = { good: "#53cfa0", warn: "#f2b54b", bad: "#f2846b" } as const;
+const TONE = { good: "#0b7350", warn: "#8a5a00", bad: "#b23a26" } as const;
 
 /** A collapsible part of the full plan: closed by default so the summary leads. */
 function Fold({ id, title, meta, children }: { id: string; title: string; meta?: string; children: ReactNode }) {
@@ -41,9 +41,9 @@ function Gauge({ score, color }: { score: number; color: string }) {
   const len = Math.PI * r;
   return (
     <svg viewBox="0 0 128 76" className="w-40" role="img" aria-label={`Readiness ${score} out of 100`}>
-      <path d="M 12 68 A 52 52 0 0 1 116 68" fill="none" stroke="#1e2d42" strokeWidth="11" strokeLinecap="round" />
+      <path d="M 12 68 A 52 52 0 0 1 116 68" fill="none" stroke="#e1e8ef" strokeWidth="11" strokeLinecap="round" />
       <path d="M 12 68 A 52 52 0 0 1 116 68" fill="none" stroke={color} strokeWidth="11" strokeLinecap="round" strokeDasharray={`${(len * score) / 100} ${len}`} style={{ transition: "stroke-dasharray 400ms ease" }} />
-      <text x="64" y="62" textAnchor="middle" fontSize="26" fontWeight="800" fill="#e8eef5" fontFamily="var(--font-manrope), sans-serif">
+      <text x="64" y="62" textAnchor="middle" fontSize="26" fontWeight="800" fill="#0f1b2d" fontFamily="var(--font-inter), sans-serif">
         {score}
       </text>
     </svg>
@@ -53,7 +53,7 @@ function Gauge({ score, color }: { score: number; color: string }) {
 /** Phases drawn to scale by weeks, with the go/no-go gate marked where the pilot ends. */
 function Timeline({ plan }: { plan: Plan }) {
   const total = Math.max(1, totalWeeks(plan));
-  const colors = ["#5cb8e6", "#f2b54b", "#b48cf2", "#53cfa0", "#ef7fa8", "#d9965b"];
+  const colors = ["#8ccbe6", "#f2c877", "#c9b0f2", "#8fd9bd", "#f2a9c2", "#e3b58d"];
   // The gate sits at the end of a "gate/decide" phase, or else where scaling starts.
   const decideIdx = plan.phases.findIndex((p) => /gate|decide|decision|go\/no/i.test(p.name));
   const scaleIdx = plan.phases.findIndex((p) => /scale|roll ?out/i.test(p.name));
@@ -75,7 +75,7 @@ function Timeline({ plan }: { plan: Plan }) {
       </div>
       <div className="mt-1 flex justify-between font-mono text-[11px] text-muted">
         <span>Week 0</span>
-        {gateWeek !== null && <span className="text-amber">◆ Go/no-go at week {gateWeek}</span>}
+        {gateWeek !== null && <span className="text-accent">◆ Go/no-go at week {gateWeek}</span>}
         <span>Week {acc}</span>
       </div>
     </div>
@@ -197,7 +197,7 @@ export function PlanView({ pilot, onChange, onBack, onDelete, onToast }: { pilot
               {plan.firstSteps.slice(0, 3).map((s) => (
                 <li key={s.id}>
                   <label className="flex cursor-pointer gap-2.5 text-sm">
-                    <input type="checkbox" checked={s.done} onChange={() => toggleStep(s.id)} className="mt-0.5 h-4 w-4 shrink-0 accent-[#f2b54b]" />
+                    <input type="checkbox" checked={s.done} onChange={() => toggleStep(s.id)} className="mt-0.5 h-4 w-4 shrink-0 accent-[#0b677b]" />
                     <span className={s.done ? "text-muted line-through" : "text-soft"}>{s.text}</span>
                   </label>
                 </li>
@@ -249,7 +249,7 @@ export function PlanView({ pilot, onChange, onBack, onDelete, onToast }: { pilot
                         aria-checked={r.score === n}
                         aria-label={`${n} of 5`}
                         onClick={() => set({ readiness: plan.readiness.map((x) => (x.area === a.id ? { ...x, score: n } : x)) })}
-                        className={`h-7 w-7 rounded-md text-xs font-bold transition ${n <= r.score ? (r.score <= 2 ? "bg-up/70 text-[#2a0d06]" : r.score === 3 ? "bg-amber/80 text-amber-ink" : "bg-down/80 text-[#06231a]") : "bg-raised text-muted hover:bg-[#24364f]"}`}
+                        className={`h-7 w-7 rounded-md text-xs font-bold transition ${n <= r.score ? (r.score <= 2 ? "bg-up/70 text-white" : r.score === 3 ? "bg-accent/80 text-accent-ink" : "bg-down/80 text-white") : "bg-raised text-muted hover:bg-raised-hover"}`}
                       >
                         {n}
                       </button>
@@ -277,7 +277,7 @@ export function PlanView({ pilot, onChange, onBack, onDelete, onToast }: { pilot
                   <p className="px-0.5 text-xs text-muted">{c.measure}</p>
                 </div>
                 <div className="flex items-center gap-1">
-                  <select aria-label={`${c.name} status`} value={c.status} onChange={(e) => setCriterion(c.id, { status: e.target.value as CriterionStatus })} className={`w-36 rounded-[10px] border border-line bg-sunken px-2 py-2 text-sm font-semibold ${STATUS[c.status].cls}`}>
+                  <select aria-label={`${c.name} status`} value={c.status} onChange={(e) => setCriterion(c.id, { status: e.target.value as CriterionStatus })} className={`w-36 rounded-[7px] border border-line bg-sunken px-2 py-2 text-sm font-semibold ${STATUS[c.status].cls}`}>
                     {(Object.keys(STATUS) as CriterionStatus[]).map((s) => (
                       <option key={s} value={s}>
                         {STATUS[s].label}
@@ -311,7 +311,7 @@ export function PlanView({ pilot, onChange, onBack, onDelete, onToast }: { pilot
                   {ph.features.map((f) => (
                     <li key={f.id}>
                       <label className="flex cursor-pointer gap-2.5 text-sm">
-                        <input type="checkbox" checked={f.done} onChange={() => set({ phases: plan.phases.map((p) => (p.id === ph.id ? { ...p, features: p.features.map((x) => (x.id === f.id ? { ...x, done: !x.done } : x)) } : p)) })} className="mt-0.5 h-4 w-4 shrink-0 accent-[#f2b54b]" />
+                        <input type="checkbox" checked={f.done} onChange={() => set({ phases: plan.phases.map((p) => (p.id === ph.id ? { ...p, features: p.features.map((x) => (x.id === f.id ? { ...x, done: !x.done } : x)) } : p)) })} className="mt-0.5 h-4 w-4 shrink-0 accent-[#0b677b]" />
                         <span className={f.done ? "text-muted line-through" : ""}>
                           <strong className="font-semibold text-fg">{f.title}</strong>
                           {f.outcome ? `: ${f.outcome}` : ""}
@@ -341,7 +341,7 @@ export function PlanView({ pilot, onChange, onBack, onDelete, onToast }: { pilot
                   <p className="mt-1 text-sm text-soft">{r.response}</p>
                 </div>
                 <div className="flex items-center gap-1">
-                  <select aria-label={`${r.risk} status`} value={r.roam} onChange={(e) => set({ risks: plan.risks.map((x) => (x.id === r.id ? { ...x, roam: e.target.value as Roam } : x)) })} className="w-40 rounded-[10px] border border-line bg-sunken px-2 py-2 text-sm font-semibold text-fg">
+                  <select aria-label={`${r.risk} status`} value={r.roam} onChange={(e) => set({ risks: plan.risks.map((x) => (x.id === r.id ? { ...x, roam: e.target.value as Roam } : x)) })} className="w-40 rounded-[7px] border border-line bg-sunken px-2 py-2 text-sm font-semibold text-fg">
                     {(Object.keys(ROAM_LABEL) as Roam[]).map((k) => (
                       <option key={k} value={k}>
                         {ROAM_LABEL[k]}
@@ -380,7 +380,7 @@ export function PlanView({ pilot, onChange, onBack, onDelete, onToast }: { pilot
             {plan.firstSteps.map((s) => (
               <li key={s.id}>
                 <label className="flex cursor-pointer gap-2.5 text-sm">
-                  <input type="checkbox" checked={s.done} onChange={() => toggleStep(s.id)} className="mt-0.5 h-4 w-4 shrink-0 accent-[#f2b54b]" />
+                  <input type="checkbox" checked={s.done} onChange={() => toggleStep(s.id)} className="mt-0.5 h-4 w-4 shrink-0 accent-[#0b677b]" />
                   <span className={s.done ? "text-muted line-through" : "text-soft"}>{s.text}</span>
                 </label>
               </li>
@@ -432,11 +432,11 @@ function AddRisk({ onAdd }: { onAdd: (r: Plan["risks"][number]) => void }) {
       <label className="sr-only" htmlFor="pw-newrisk">
         New risk
       </label>
-      <input id="pw-newrisk" value={text} maxLength={200} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === "Enter" && add()} placeholder="Add a risk…" className="min-w-0 flex-1 basis-48 rounded-[10px] border border-line bg-sunken px-3 py-2 text-sm text-fg placeholder:text-dim" />
+      <input id="pw-newrisk" value={text} maxLength={200} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === "Enter" && add()} placeholder="Add a risk…" className="min-w-0 flex-1 basis-48 rounded-[7px] border border-line bg-sunken px-3 py-2 text-sm text-fg placeholder:text-dim" />
       <label className="sr-only" htmlFor="pw-newcat">
         Category
       </label>
-      <select id="pw-newcat" value={category} onChange={(e) => setCategory(e.target.value as typeof category)} className="rounded-[10px] border border-line bg-sunken px-2 py-2 text-sm capitalize text-fg">
+      <select id="pw-newcat" value={category} onChange={(e) => setCategory(e.target.value as typeof category)} className="rounded-[7px] border border-line bg-sunken px-2 py-2 text-sm capitalize text-fg">
         {RISK_CATEGORIES.map((c) => (
           <option key={c} value={c}>
             {c}

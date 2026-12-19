@@ -1,15 +1,11 @@
 /**
- * Settings for the intake chat on /start. The model never sees or writes the
- * price: code reads it from here and puts it in the offer.
+ * Settings for the intake chat on /start. The model never sees or writes a
+ * price: code reads the two retainers from lib/offers.ts and puts them in the offer.
  */
-export const WORKSHOP = {
-  name: "AI governance workshop",
-  format: "a half-day session for your leadership team",
-  priceUsd: 5000,
-} as const;
+export { RETAINERS } from "../offers";
 
 /** Saved with every run, so a change in behaviour can be traced to the prompt that caused it. */
-export const PROMPT_VERSION = "intake-v1";
+export const PROMPT_VERSION = "intake-v2";
 
 /** Visitor messages allowed in one chat before it hands over to a person. */
 export const MAX_TURNS = 12;

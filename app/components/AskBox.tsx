@@ -20,7 +20,7 @@ export function AskBox({ starters = 4 }: { starters?: number }) {
 
   return (
     <div>
-      <form onSubmit={submit} className="flex gap-2 rounded-2xl border border-amber/40 bg-panel p-2 shadow-[0_0_0_4px_rgba(242,181,75,0.06)] focus-within:border-amber">
+      <form onSubmit={submit} className="flex gap-2 rounded-2xl border border-accent/40 bg-panel p-2 shadow-[0_0_0_4px_rgba(11,103,123,0.06)] focus-within:border-accent">
         <label htmlFor="ask-box" className="sr-only">
           Ask a question about God
         </label>
@@ -34,7 +34,7 @@ export function AskBox({ starters = 4 }: { starters?: number }) {
         />
         <button
           type="submit"
-          className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-amber px-4 py-2.5 text-sm font-bold text-amber-ink transition hover:bg-amber-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber"
+          className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-bold text-accent-ink transition hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <Send className="h-4 w-4" aria-hidden /> Ask
         </button>
@@ -42,7 +42,7 @@ export function AskBox({ starters = 4 }: { starters?: number }) {
       {starters > 0 && (
         <div className="mt-3 flex flex-wrap gap-2">
           {STARTERS.slice(0, starters).map((s) => (
-            <a key={s.question} href={askUrl(s.question)} className="rounded-full border border-line px-3 py-1.5 text-sm text-soft transition hover:border-amber/50 hover:text-fg">
+            <a key={s.question} href={askUrl(s.question)} className="rounded-full border border-line px-3 py-1.5 text-sm text-soft transition hover:border-accent/50 hover:text-fg">
               {s.question}
             </a>
           ))}

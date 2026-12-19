@@ -18,7 +18,7 @@ export function CopyButton({ text, label = "Copy template" }: { text: string; la
           /* clipboard blocked: the text is still selectable */
         }
       }}
-      className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-line bg-raised px-3 text-sm font-semibold text-fg transition hover:bg-[#24364f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber"
+      className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-line bg-raised px-3 text-sm font-semibold text-fg transition hover:bg-raised-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
       {copied ? <Check className="h-4 w-4 text-down" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}
       {copied ? "Copied" : label}

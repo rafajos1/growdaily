@@ -8,9 +8,9 @@ import { BOOKING_URL } from "../../lib/build/contact";
 import { MAX_MESSAGE } from "../../lib/intake/config";
 import { GREETING, questionFor, type Fields } from "../../lib/intake/flow";
 
-const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber";
-const input = `block min-h-12 w-full rounded-[10px] border border-line bg-sunken px-3.5 text-base text-fg placeholder:text-dim ${focus}`;
-const button = `inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] bg-amber px-5 text-base font-bold text-[#2a1c05] transition hover:brightness-110 disabled:opacity-60 ${focus}`;
+const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+const input = `block min-h-12 w-full rounded-[7px] border border-line bg-sunken px-3.5 text-base text-fg placeholder:text-dim ${focus}`;
+const button = `inline-flex min-h-12 items-center justify-center gap-2 rounded-[7px] bg-navy px-5 text-base font-semibold text-white transition hover:bg-navy-hover disabled:opacity-60 ${focus}`;
 
 interface Line {
   from: "assistant" | "visitor";
@@ -110,7 +110,7 @@ export function IntakeChat({ page = "/start" }: { page?: string }) {
       <ol className="space-y-3" aria-live="polite" aria-label="Conversation">
         {lines.map((l, i) => (
           <li key={i} className={l.from === "visitor" ? "flex justify-end" : "flex justify-start"}>
-            <p className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-base ${l.from === "visitor" ? "bg-amber/15 text-fg" : "border border-line bg-sunken text-soft"}`}>
+            <p className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-base ${l.from === "visitor" ? "bg-teal-tint text-fg" : "border border-line bg-sunken text-soft"}`}>
               <span className="sr-only">{l.from === "visitor" ? "You: " : "Assistant: "}</span>
               {l.text}
             </p>
@@ -189,7 +189,7 @@ export function IntakeChat({ page = "/start" }: { page?: string }) {
 
       {stage === "fallback" && (
         <div className="mt-5 border-t border-line pt-5">
-          <IdeaForm defaultInterest="AI governance" page={page} />
+          <IdeaForm defaultInterest="Not sure yet" page={page} />
         </div>
       )}
 
