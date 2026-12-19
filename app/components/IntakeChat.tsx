@@ -6,7 +6,7 @@ import { Check, Loader2, Mic, Send, Square } from "lucide-react";
 import { IdeaForm } from "../build/IdeaForm";
 import { BOOKING_URL } from "../../lib/build/contact";
 import { MAX_MESSAGE } from "../../lib/intake/config";
-import { GREETING, HUMAN_TEXT, questionFor, type Fields } from "../../lib/intake/flow";
+import { cleanFields, GREETING, HUMAN_TEXT, questionFor, type Fields } from "../../lib/intake/flow";
 
 const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 const input = `block min-h-12 w-full rounded-[7px] border border-line bg-sunken px-3.5 text-base text-fg placeholder:text-muted ${focus}`;
@@ -35,6 +35,13 @@ interface Line {
   text: string;
 }
 
+type Stage = "chat" | "contact" | "fallback" | "sent";
+const STAGES: Stage[] = ["chat", "contact", "fallback", "sent"];
+
+/** Where an unfinished chat is kept, in this browser tab only, so a reload or a trip to another page doesn't lose it. */
+const SAVED = "growdaily-intake-v2";
+const firstLine = (): Line[] => [{ from: "assistant", text: `${GREETING} ${questionFor("org", {})}` }];
+
 interface TurnReply {
   traceId?: string;
   fields?: Fields;
@@ -48,13 +55,13 @@ interface TurnReply {
 
 /** The intake chat: a few short questions, then name and email. Falls back to the plain form if the assistant is unavailable. */
 export function IntakeChat({ page = "/start" }: { page?: string }) {
-  const [lines, setLines] = useState<Line[]>([{ from: "assistant", text: `${GREETING} ${questionFor("org", {})}` }]);
+  const [lines, setLines] = useState<Line[]>(firstLine);
   const [fields, setFields] = useState<Fields>({});
   const [traceId, setTraceId] = useState<string | undefined>();
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [stage, setStage] = useState<"chat" | "contact" | "fallback" | "sent">("chat");
+  const [stage, setStage] = useState<Stage>("chat");
   const [wantsHuman, setWantsHuman] = useState(false);
   const [fit, setFit] = useState(false);
   const [name, setName] = useState("");
@@ -63,7 +70,10 @@ export function IntakeChat({ page = "/start" }: { page?: string }) {
   // Set when they skip the questions: one optional line about what they need, sent with their details.
   const [skipped, setSkipped] = useState(false);
   const [note, setNote] = useState("");
-  const endRef = useRef<HTMLDivElement>(null);
+  // The conversation scrolls inside its own pane, so the answer box under it never slides off the screen.
+  const paneRef = useRef<HTMLDivElement>(null);
+  const dockRef = useRef<HTMLDivElement>(null);
+  const [restored, setRestored] = useState(false);
   // Answering by voice: the browser turns speech into text in the answer box, and the visitor still presses send.
   const [canListen, setCanListen] = useState(false);
   const [listening, setListening] = useState(false);
@@ -107,9 +117,57 @@ export function IntakeChat({ page = "/start" }: { page?: string }) {
     }
   };
 
+  // Pick the chat back up after a reload, a closed tab reopened, or a visit to another page.
   useEffect(() => {
-    if (lines.length > 1) endRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }, [lines, stage]);
+    try {
+      const raw = JSON.parse(window.sessionStorage.getItem(SAVED) ?? "null") as Record<string, unknown> | null;
+      const saved = Array.isArray(raw?.lines) ? (raw.lines as Line[]).filter((l) => (l?.from === "assistant" || l?.from === "visitor") && typeof l.text === "string").slice(0, 80) : [];
+      if (raw && saved.length > 1) {
+        setLines(saved);
+        setFields(cleanFields(raw.fields));
+        if (typeof raw.traceId === "string") setTraceId(raw.traceId);
+        if (STAGES.includes(raw.stage as Stage)) setStage(raw.stage as Stage);
+        setWantsHuman(raw.wantsHuman === true);
+        setFit(raw.fit === true);
+        setSkipped(raw.skipped === true);
+      }
+    } catch {
+      // Storage is off or the saved chat is unreadable: start fresh.
+    }
+    setRestored(true);
+  }, []);
+
+  useEffect(() => {
+    if (!restored) return;
+    try {
+      if (lines.length > 1) window.sessionStorage.setItem(SAVED, JSON.stringify({ lines, fields, traceId, stage, wantsHuman, fit, skipped }));
+      else window.sessionStorage.removeItem(SAVED);
+    } catch {
+      // Storage is off: the chat still works, it just won't survive a reload.
+    }
+  }, [restored, lines, fields, traceId, stage, wantsHuman, fit, skipped]);
+
+  // Each new message: show the latest lines, and keep whatever the visitor has to do next on screen.
+  useEffect(() => {
+    const pane = paneRef.current;
+    if (pane) pane.scrollTop = pane.scrollHeight;
+    if (lines.length > 1) dockRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [lines, stage, busy]);
+
+  const startOver = () => {
+    listener.current?.abort();
+    setLines(firstLine());
+    setFields({});
+    setTraceId(undefined);
+    setDraft("");
+    setError(null);
+    setVoiceNote(null);
+    setStage("chat");
+    setWantsHuman(false);
+    setFit(false);
+    setSkipped(false);
+    setNote("");
+  };
 
   const send = async (e: FormEvent) => {
     e.preventDefault();
@@ -179,6 +237,7 @@ export function IntakeChat({ page = "/start" }: { page?: string }) {
 
   return (
     <div className="rounded-2xl border border-line bg-panel p-4 sm:p-6">
+      <div ref={paneRef} tabIndex={0} role="group" aria-label="Conversation with Ivy" className={`overflow-y-auto overscroll-contain rounded-lg pr-1 ${focus} ${stage === "chat" ? "max-h-[min(56svh,560px)]" : "max-h-[min(34svh,340px)]"}`}>
       <ol className="space-y-3" aria-live="polite" aria-label="Conversation">
         {lines.map((l, i) => (
           <li key={i} className={l.from === "visitor" ? "flex justify-end" : "flex justify-start"}>
@@ -196,7 +255,9 @@ export function IntakeChat({ page = "/start" }: { page?: string }) {
           </li>
         )}
       </ol>
-      <div ref={endRef} />
+      </div>
+
+      <div ref={dockRef} className="scroll-mb-4">
 
       {stage === "chat" && (
         <form onSubmit={send} className="mt-4 flex gap-2">
@@ -299,6 +360,8 @@ export function IntakeChat({ page = "/start" }: { page?: string }) {
         </div>
       )}
 
+      </div>
+
       {stage !== "fallback" && (
         <p className="mt-4 text-xs text-soft">
           You&apos;re chatting with Ivy, an AI assistant, not a person. We keep this conversation for up to 90 days to improve the assistant, and use your details only to reply to you. Please don&apos;t share passwords or customer data.{" "}
@@ -306,6 +369,11 @@ export function IntakeChat({ page = "/start" }: { page?: string }) {
             Privacy
           </Link>
         </p>
+      )}
+      {lines.length > 1 && (
+        <button type="button" onClick={startOver} className={`mt-2 rounded text-xs font-semibold text-soft underline underline-offset-2 hover:text-fg ${focus}`}>
+          Start a new chat
+        </button>
       )}
     </div>
   );
