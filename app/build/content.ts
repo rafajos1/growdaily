@@ -7,6 +7,10 @@ export interface Service {
   interest: Interest;
   tagline: string;
   includes: string[];
+  /** Shown beside the name on the collapsed row: a real price where one is published, otherwise how it is priced. */
+  price: string;
+  /** True when `price` is a published figure, so it gets the stronger style. */
+  priced?: boolean;
   /** A page with more detail, when there is one. */
   href?: string;
 }
@@ -15,6 +19,8 @@ export interface Service {
 export const SERVICES: Service[] = [
   {
     name: "Spreadsheet-to-Dashboard Sprint",
+    price: "$950 flat",
+    priced: true,
     interest: "Spreadsheet-to-Dashboard Sprint",
     tagline: "Stop spending hours every week turning spreadsheets into a report. In 5 business days we turn the exports you already pull into a dashboard of your own numbers that answers questions in plain English, with private details removed first.",
     includes: ["Your key numbers, trend charts and a \"what changed this week\" summary", "Plain-English questions, a tested weekly update and a 1-page AI and data rulebook", "$950 flat, credited toward full AI governance"],
@@ -22,6 +28,7 @@ export const SERVICES: Service[] = [
   },
   {
     name: "AI plan",
+    price: "Quoted up front",
     interest: "AI plan",
     tagline: "We find the few places AI would save your team the most time, and say plainly where it wouldn't.",
     includes: ["Short interviews with your team", "Tool recommendations, often ones you already have", "A one-page plan with next steps"],
@@ -29,6 +36,8 @@ export const SERVICES: Service[] = [
   },
   {
     name: "Build workshop",
+    price: "Pilot $750 (reg. $2,000)",
+    priced: true,
     interest: "AI training",
     tagline: "A hands-on workshop where your team builds its first AI app, on a real problem, with the rules to keep it safe.",
     includes: ["Half a day, live or on Zoom", "Everyone leaves with a working first version", "Pilot price $750 for our first three teams (regular $2,000)"],
@@ -36,18 +45,21 @@ export const SERVICES: Service[] = [
   },
   {
     name: "Guided build",
+    price: "Free first call",
     interest: "Guided build",
     tagline: "Build your own AI tool with Rafael guiding you from idea to something that works, the safe way. No coding experience needed.",
     includes: ["A free 20-minute first call to shape the idea", "Paid working sessions, priced up front", "You own the tool and understand how it works"],
   },
   {
     name: "Custom AI app",
+    price: "Fixed quote",
     interest: "Build an app",
     tagline: "A small, focused app or website assistant built around how you work. You own it.",
     includes: ["A fixed quote before work starts", "A small first version to try with real people", "Guardrails written with you"],
   },
   {
     name: "AI governance",
+    price: "Quoted up front",
     interest: "AI governance",
     tagline: "Know which AI tools your people use and set clear rules, so your team can use AI on your own data with confidence and your leaders can see you're in control.",
     includes: ["An AI register of every tool in use, each rated with reasons", "A tailored AI policy and a short team training", "A simple test for your Claude agent, run before and after changes", "A one-page leadership or board briefing"],
@@ -55,6 +67,7 @@ export const SERVICES: Service[] = [
   },
   {
     name: "Care plan",
+    price: "Monthly fee",
     interest: "Care plan",
     tagline: "We keep your AI app running, up to date and improving, for a simple monthly fee.",
     includes: ["Hosting, monitoring and updates", "Small changes and improvements", "A monthly check-in"],
@@ -66,6 +79,8 @@ export interface CaseStudy {
   href: string;
   color: string;
   problem: string;
+  /** The problem in one short line, for the compact cards on /build. */
+  short: string;
   ai: string;
   /** What an organization could build on the same idea. */
   forYou: string;
@@ -79,6 +94,7 @@ export const CASES: CaseStudy[] = [
     href: "/apps/dashwise",
     color: "#a3d35c",
     problem: "Small businesses have the numbers in spreadsheets, but no time or analyst to turn them into decisions.",
+    short: "Numbers in spreadsheets, and no time to turn them into decisions.",
     ai: "An AI dashboard for a sample café: key numbers, charts, plain-English insights on what changed, and answers to questions about the data.",
     forYou: "A dashboard built on your own sales, donations or programs data that explains itself every week.",
     beta: true,
@@ -88,6 +104,7 @@ export const CASES: CaseStudy[] = [
     href: "/apps/pilotwise",
     color: "#f2b54b",
     problem: "Most AI pilots never reach production because the problem, data, success measures and path to production were never pinned down.",
+    short: "Most AI pilots never reach production.",
     ai: "Turns one AI use case into a pilot-to-production plan: readiness score, go/no-go exit criteria, agile phases, ROAM risks and a sponsor brief.",
     forYou: "Hands-on help framing your AI use cases and running pilots to a clear go or no-go.",
   },
@@ -96,6 +113,7 @@ export const CASES: CaseStudy[] = [
     href: "/apps/spendwise",
     color: "#f2b54b",
     problem: "Budgets fail because people only look back at what they spent, when it's too late.",
+    short: "Budgets that only look back, when it's too late.",
     ai: "Projects where the month will end at today's pace and spots repeating subscriptions on its own.",
     forYou: "Dashboards that turn your numbers into a plain-English forecast.",
   },
@@ -104,6 +122,7 @@ export const CASES: CaseStudy[] = [
     href: "/apps/habitwise",
     color: "#53cfa0",
     problem: "Habit trackers count streaks but never say why a habit keeps slipping.",
+    short: "Habit trackers never say why a habit keeps slipping.",
     ai: "A weekly review that reads the pattern (\"Thursdays are hard\") and suggests one small change.",
     forYou: "Programs and coaching tools that give each person a short, personal check-in.",
   },
@@ -112,6 +131,7 @@ export const CASES: CaseStudy[] = [
     href: "/apps/planwise",
     color: "#5cb8e6",
     problem: "A long to-do list doesn't tell you what to do first or what won't fit today.",
+    short: "A long to-do list doesn't tell you what to do first.",
     ai: "Turns a messy brain dump into a realistic, time-blocked plan, most important work first.",
     forYou: "Intake tools that turn messy requests, notes or emails into organized next steps.",
   },
@@ -120,6 +140,7 @@ export const CASES: CaseStudy[] = [
     href: "/apps/mealwise",
     color: "#ef7fa8",
     problem: "\"What's for dinner?\" with half a fridge of ingredients and no plan.",
+    short: "\"What's for dinner?\" with half a fridge and no plan.",
     ai: "Suggests three meals from what you already have and writes the grocery list for the rest.",
     forYou: "Recommenders that match your products, menu or services to what a customer has and needs.",
   },
@@ -128,6 +149,7 @@ export const CASES: CaseStudy[] = [
     href: "/apps/roomwise",
     color: "#4fc7b8",
     problem: "Church calendars live in someone's head or a paper sheet, so rooms get double-booked and requests slip through.",
+    short: "Double-booked rooms and requests that slip through.",
     ai: "Turns \"a room for 25 with a projector Tuesday evenings\" into a search across every room and every week, on a map of the building.",
     forYou: "Online room requests with approvals, reminders and calendar sync, built around your building and your people.",
   },
@@ -136,6 +158,7 @@ export const CASES: CaseStudy[] = [
     href: "/apps/quotewise",
     color: "#8fb3ff",
     problem: "Owners lose evenings typing up quotes, and slow quotes lose jobs.",
+    short: "Slow quotes lose jobs, and typing them up eats evenings.",
     ai: "Turns a plain-English job description into itemized line items at the owner's own rate, ready to send and turn into an invoice.",
     forYou: "Quoting tools with your price list, online acceptance and payments, connected to your accounting software.",
   },
@@ -144,6 +167,7 @@ export const CASES: CaseStudy[] = [
     href: "/apps/cafewise",
     color: "#d9965b",
     problem: "Cafés run out of oat milk on busy Saturdays and throw away pastries on slow Tuesdays, and few owners know what each drink really costs.",
+    short: "Running out on busy days and throwing food away on slow ones.",
     ai: "Turns quick stock counts into an order list and reviews four weeks of use and waste to suggest better par levels.",
     forYou: "Ordering, costing and stock tools for your business, connected to the systems you already use.",
   },
@@ -152,6 +176,7 @@ export const CASES: CaseStudy[] = [
     href: "/apps/moodwise",
     color: "#b48cf2",
     problem: "People rarely notice what actually lifts or drains their week.",
+    short: "People rarely notice what lifts or drains their week.",
     ai: "Finds patterns in daily check-ins, using only numbers and tags, never private notes.",
     forYou: "Private, careful check-in tools for care teams, groups and programs.",
   },
@@ -160,6 +185,7 @@ export const CASES: CaseStudy[] = [
     href: "/demo/church-assistant",
     color: "#4fc7b8",
     problem: "Pastors want to offer AI to their church, but only if it teaches what their church teaches.",
+    short: "AI for your church that teaches only what your church teaches.",
     ai: "Answers only from one church's sermons, beliefs and information, quotes its source every time, and declines what its library doesn't cover.",
     forYou: "A website or member assistant built on your own content, with your pastors deciding what goes in.",
   },
@@ -168,6 +194,7 @@ export const CASES: CaseStudy[] = [
     href: "/faith/ask",
     color: "#f2b54b",
     problem: "Big questions about God feel awkward to ask a person, and search results are preachy or cluttered.",
+    short: "Big questions about God feel awkward to ask a person.",
     ai: "Answers in a warm, honest voice with real passages to read, and points people in crisis to real help.",
     forYou: "An assistant that answers questions in your organization's own voice and beliefs, with clear guardrails.",
   },
@@ -176,6 +203,7 @@ export const CASES: CaseStudy[] = [
     href: "/faith/church",
     color: "#5cb8e6",
     problem: "Finding a church nearby, and knowing what to expect on a first visit, takes too much digging.",
+    short: "Finding a church nearby takes too much digging.",
     ai: "Searches open map data around any town and pairs results with a plain first-visit guide.",
     forYou: "Locators and directories for your locations, partners or services.",
   },
@@ -303,6 +331,13 @@ export const AUDIENCES: Audience[] = [
     ],
   },
 ];
+
+/** The apps each audience sees first on /build, with a note where an app is used differently for them. */
+export const SHOWCASE: Record<AudienceSlug, { name: string; note?: string }[]> = {
+  businesses: [{ name: "Dashwise" }, { name: "Pilotwise" }, { name: "Spendwise" }, { name: "Quotewise" }, { name: "Cafewise" }],
+  nonprofits: [{ name: "Dashwise", note: "For donor and program data." }, { name: "Planwise" }, { name: "Habitwise" }, { name: "Moodwise" }],
+  churches: [{ name: "Roomwise" }, { name: "Church library assistant" }, { name: "Ask" }, { name: "Find a church" }],
+};
 
 export const audienceBySlug = (slug: string) => AUDIENCES.find((a) => a.slug === slug);
 export const caseByName = (name: string) => CASES.find((c) => c.name === name)!;
