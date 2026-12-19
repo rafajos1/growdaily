@@ -179,7 +179,15 @@ export function HowItWorks() {
             {i < PROCESS.length - 1 && <span className="absolute left-[17px] top-9 h-full w-px bg-line md:left-9 md:top-[17px] md:h-px md:w-[calc(100%+1.5rem)]" aria-hidden />}
             <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy text-sm font-bold text-white">{i + 1}</span>
             <div className="md:mt-3">
-              <h3 className="text-lg font-bold leading-snug">{p.title}</h3>
+              <h3 className="text-lg font-bold leading-snug">
+                {i === 0 ? (
+                  <Link href={START} className={`rounded text-accent underline underline-offset-4 hover:text-fg ${focus}`}>
+                    {p.title}
+                  </Link>
+                ) : (
+                  p.title
+                )}
+              </h3>
               <p className="mt-1 text-sm text-muted md:max-w-[34ch]">{p.text}</p>
             </div>
           </li>
@@ -307,6 +315,7 @@ export function TrackRecord() {
   );
 }
 
+/** The close of every service page: the call is the main action, with the calendar when there is one; the written form is the second choice. */
 export function IdeaSection({ defaultOrg, defaultInterest, page }: { defaultOrg?: OrgType; defaultInterest?: Interest; page: string }) {
   const link = "font-semibold text-accent underline underline-offset-2 hover:text-fg";
   return (
@@ -314,19 +323,17 @@ export function IdeaSection({ defaultOrg, defaultInterest, page }: { defaultOrg?
       <div className="grid gap-6 rounded-xl border border-line bg-panel p-5 sm:p-8 lg:grid-cols-[1fr_1.5fr] lg:gap-10">
         <div>
           <h2 id="idea-heading" className="text-3xl font-bold">
-            Ask for a quote
+            Tell me what&apos;s stuck
           </h2>
-          <p className="mt-2 text-soft">Tell me what you need and I&apos;ll reply by email. No obligation, and paid work is priced up front.</p>
+          <p className="mt-2 text-soft">The quickest way to find out if I can help is a free 20-minute call. No pitch deck, no pressure.</p>
+          <Link href={START} className={`${btnPrimary} mt-5 w-full sm:w-auto`}>
+            Book a free 20-minute call <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
           <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm lg:flex-col">
-            <li>
-              <Link href={START} className={link}>
-                Book a free 20-minute call
-              </Link>
-            </li>
             {BOOKING_URL && (
               <li>
                 <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className={link}>
-                  Pick a time on the calendar
+                  Pick a time on my calendar
                 </a>
               </li>
             )}
@@ -337,7 +344,11 @@ export function IdeaSection({ defaultOrg, defaultInterest, page }: { defaultOrg?
             </li>
           </ul>
         </div>
-        <IdeaForm defaultOrg={defaultOrg} defaultInterest={defaultInterest} page={page} />
+        <div>
+          <h3 className="text-lg font-bold">Or ask for a quote in writing</h3>
+          <p className="mb-4 mt-1 text-sm text-muted">I&apos;ll reply by email. Paid work is priced up front.</p>
+          <IdeaForm defaultOrg={defaultOrg} defaultInterest={defaultInterest} page={page} />
+        </div>
       </div>
     </section>
   );

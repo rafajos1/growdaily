@@ -90,12 +90,12 @@ export function HomePage() {
               </h1>
               <p className="max-w-[30em] text-xl text-soft">Embed executive SAFe and AI delivery leadership without the full-time overhead.</p>
               <div className="flex flex-wrap gap-3.5">
-                <a href="#framework" className={`${btn} min-h-[52px] px-[22px]`}>
-                  Explore the framework
-                </a>
-                <Link href={START} className={`${ghost} min-h-[52px] px-[22px]`}>
+                <Link href={START} className={`${btn} min-h-[52px] px-[22px]`}>
                   Schedule an intro
                 </Link>
+                <a href="#framework" className={`${ghost} min-h-[52px] px-[22px]`}>
+                  Explore the framework
+                </a>
               </div>
               <p className="text-sm text-muted">Rafael Abreu · Director of Technical Delivery · SAFe 6 Enterprise Leadership · Microsoft 365 Copilot and Claude</p>
             </div>

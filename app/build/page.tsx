@@ -77,6 +77,12 @@ export default function BuildPage() {
           <div className="mt-5">
             <AudienceShowcase tabs={tabs} all={allApps} />
           </div>
+          <p className="mt-6 rounded-xl border border-line bg-panel p-4 text-soft sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-5">
+            <span className="block font-semibold text-fg">Want something like these for your team?</span>
+            <Link href={START} className={`${btnPrimary} mt-3 w-full sm:mt-0 sm:w-auto`}>
+              Book a free 20-minute call <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+          </p>
         </section>
 
         <HowItWorks />

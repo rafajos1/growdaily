@@ -2,15 +2,33 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Check, Loader2, Send } from "lucide-react";
+import { Check, Loader2, Mic, Send, Square } from "lucide-react";
 import { IdeaForm } from "../build/IdeaForm";
 import { BOOKING_URL } from "../../lib/build/contact";
 import { MAX_MESSAGE } from "../../lib/intake/config";
-import { GREETING, questionFor, type Fields } from "../../lib/intake/flow";
+import { GREETING, HUMAN_TEXT, questionFor, type Fields } from "../../lib/intake/flow";
 
 const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-const input = `block min-h-12 w-full rounded-[7px] border border-line bg-sunken px-3.5 text-base text-fg placeholder:text-dim ${focus}`;
+const input = `block min-h-12 w-full rounded-[7px] border border-line bg-sunken px-3.5 text-base text-fg placeholder:text-muted ${focus}`;
 const button = `inline-flex min-h-12 items-center justify-center gap-2 rounded-[7px] bg-navy px-5 text-base font-semibold text-white transition hover:bg-navy-hover disabled:opacity-60 ${focus}`;
+
+/** The parts of the browser's speech-to-text we use. Chrome, Edge and Safari have it; Firefox does not. */
+interface Listener {
+  lang: string;
+  interimResults: boolean;
+  continuous: boolean;
+  onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+  onerror: ((e: { error: string }) => void) | null;
+  onend: (() => void) | null;
+  start(): void;
+  stop(): void;
+  abort(): void;
+}
+type ListenerMaker = new () => Listener;
+const listenerMaker = (): ListenerMaker | undefined => {
+  const w = window as unknown as { SpeechRecognition?: ListenerMaker; webkitSpeechRecognition?: ListenerMaker };
+  return w.SpeechRecognition ?? w.webkitSpeechRecognition;
+};
 
 interface Line {
   from: "assistant" | "visitor";
@@ -42,7 +60,52 @@ export function IntakeChat({ page = "/start" }: { page?: string }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [website, setWebsite] = useState("");
+  // Set when they skip the questions: one optional line about what they need, sent with their details.
+  const [skipped, setSkipped] = useState(false);
+  const [note, setNote] = useState("");
   const endRef = useRef<HTMLDivElement>(null);
+  // Answering by voice: the browser turns speech into text in the answer box, and the visitor still presses send.
+  const [canListen, setCanListen] = useState(false);
+  const [listening, setListening] = useState(false);
+  const [voiceNote, setVoiceNote] = useState<string | null>(null);
+  const listener = useRef<Listener | null>(null);
+
+  useEffect(() => {
+    setCanListen(Boolean(listenerMaker()));
+    return () => listener.current?.abort();
+  }, []);
+
+  const talk = () => {
+    if (listening) {
+      listener.current?.stop();
+      return;
+    }
+    const Maker = listenerMaker();
+    if (!Maker) return;
+    const r = new Maker();
+    r.lang = "en-US";
+    r.interimResults = true;
+    r.continuous = false;
+    const before = draft.trim();
+    r.onresult = (e) => {
+      let heard = "";
+      for (let i = 0; i < e.results.length; i++) heard += e.results[i][0].transcript;
+      setDraft(`${before ? `${before} ` : ""}${heard.trim()}`.slice(0, MAX_MESSAGE));
+    };
+    r.onerror = (e) => {
+      if (e.error === "not-allowed" || e.error === "service-not-allowed") setVoiceNote("The microphone is blocked for this site. You can type your answer instead.");
+      else if (e.error !== "aborted" && e.error !== "no-speech") setVoiceNote("I couldn't hear that. Try again, or type your answer.");
+    };
+    r.onend = () => setListening(false);
+    listener.current = r;
+    setVoiceNote(null);
+    setListening(true);
+    try {
+      r.start();
+    } catch {
+      setListening(false);
+    }
+  };
 
   useEffect(() => {
     if (lines.length > 1) endRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -52,6 +115,7 @@ export function IntakeChat({ page = "/start" }: { page?: string }) {
     e.preventDefault();
     const message = draft.replace(/\s+/g, " ").trim();
     if (!message || busy) return;
+    listener.current?.stop();
     const next: Line[] = [...lines, { from: "visitor", text: message }];
     setLines(next);
     setDraft("");
@@ -84,6 +148,14 @@ export function IntakeChat({ page = "/start" }: { page?: string }) {
     }
   };
 
+  /** No questions: straight to name and email. Saved like a request for a person, so Rafael replies himself. */
+  const skip = () => {
+    setSkipped(true);
+    setWantsHuman(true);
+    setLines([...lines, { from: "assistant", text: HUMAN_TEXT }]);
+    setStage("contact");
+  };
+
   const save = async (e: FormEvent) => {
     e.preventDefault();
     if (busy) return;
@@ -93,7 +165,7 @@ export function IntakeChat({ page = "/start" }: { page?: string }) {
       const res = await fetch("/api/intake/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ traceId, fields, wantsHuman, name, email, website, page, words: lines.filter((l) => l.from === "visitor").map((l) => l.text) }),
+        body: JSON.stringify({ traceId, fields, wantsHuman, name, email, website, page, words: [...lines.filter((l) => l.from === "visitor").map((l) => l.text), ...(note.trim() ? [note.trim()] : [])] }),
       });
       const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
       if (!res.ok) throw new Error(json.error ?? "Something went wrong. Please try again.");
@@ -110,7 +182,7 @@ export function IntakeChat({ page = "/start" }: { page?: string }) {
       <ol className="space-y-3" aria-live="polite" aria-label="Conversation">
         {lines.map((l, i) => (
           <li key={i} className={l.from === "visitor" ? "flex justify-end" : "flex justify-start"}>
-            <p className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-base ${l.from === "visitor" ? "bg-teal-tint text-fg" : "border border-line bg-sunken text-soft"}`}>
+            <p className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-base ${l.from === "visitor" ? "bg-teal-tint text-fg" : "border border-line bg-sunken text-fg"}`}>
               <span className="sr-only">{l.from === "visitor" ? "You: " : "Assistant: "}</span>
               {l.text}
             </p>
@@ -118,7 +190,7 @@ export function IntakeChat({ page = "/start" }: { page?: string }) {
         ))}
         {busy && stage === "chat" && (
           <li className="flex justify-start">
-            <p className="inline-flex items-center gap-2 rounded-2xl border border-line bg-sunken px-4 py-2.5 text-sm text-muted">
+            <p className="inline-flex items-center gap-2 rounded-2xl border border-line bg-sunken px-4 py-2.5 text-sm text-soft">
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Thinking…
             </p>
           </li>
@@ -131,11 +203,37 @@ export function IntakeChat({ page = "/start" }: { page?: string }) {
           <label htmlFor="intake-message" className="sr-only">
             Your answer
           </label>
-          <input id="intake-message" value={draft} onChange={(e) => setDraft(e.target.value)} maxLength={MAX_MESSAGE} placeholder="Type your answer" autoComplete="off" className={input} />
+          <input id="intake-message" value={draft} onChange={(e) => setDraft(e.target.value)} maxLength={MAX_MESSAGE} placeholder={listening ? "Listening…" : canListen ? "Type or speak your answer" : "Type your answer"} autoComplete="off" className={input} />
+          {canListen && (
+            <button
+              type="button"
+              onClick={talk}
+              disabled={busy}
+              aria-pressed={listening}
+              aria-label={listening ? "Stop listening" : "Answer by voice"}
+              title={listening ? "Stop listening" : "Answer by voice"}
+              className={`inline-flex min-h-12 min-w-12 items-center justify-center rounded-[7px] border-[1.5px] transition disabled:opacity-60 ${listening ? "border-accent bg-teal-tint text-accent" : "border-navy text-navy hover:bg-[#e4ebf1]"} ${focus}`}
+            >
+              {listening ? <Square className="h-4 w-4 fill-current" aria-hidden /> : <Mic className="h-5 w-5" aria-hidden />}
+            </button>
+          )}
           <button type="submit" disabled={busy || !draft.trim()} className={button} aria-label="Send">
             <Send className="h-4 w-4" aria-hidden />
           </button>
         </form>
+      )}
+      {stage === "chat" && (listening || voiceNote) && (
+        <p role="status" className="mt-2 text-sm text-soft">
+          {listening ? "Listening… speak your answer, then press send." : voiceNote}
+        </p>
+      )}
+      {stage === "chat" && (
+        <p className="mt-3 text-sm text-soft">
+          In a hurry?{" "}
+          <button type="button" onClick={skip} disabled={busy} className={`rounded text-left font-semibold text-accent underline underline-offset-2 hover:text-fg ${focus}`}>
+            Skip the questions and just leave your name and email
+          </button>
+        </p>
       )}
 
       {stage === "contact" && (
@@ -154,6 +252,14 @@ export function IntakeChat({ page = "/start" }: { page?: string }) {
               <input id="intake-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className={input} />
             </div>
           </div>
+          {skipped && (
+            <div>
+              <label htmlFor="intake-note" className="mb-1.5 block text-sm font-semibold">
+                What&apos;s stuck? <span className="font-normal text-muted">(optional)</span>
+              </label>
+              <textarea id="intake-note" rows={2} maxLength={MAX_MESSAGE} value={note} onChange={(e) => setNote(e.target.value)} className={`${input} py-3`} />
+            </div>
+          )}
           {/* Left empty by people; bots fill it in. */}
           <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
             <label htmlFor="intake-website">Website</label>
@@ -166,7 +272,7 @@ export function IntakeChat({ page = "/start" }: { page?: string }) {
           )}
           <button type="submit" disabled={busy} className={button}>
             {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
-            {busy ? "Sending…" : fit || wantsHuman ? "Send to Rafael" : "Keep me posted"}
+            {busy ? "Sending…" : "Send to Rafael"}
           </button>
         </form>
       )}
@@ -176,10 +282,10 @@ export function IntakeChat({ page = "/start" }: { page?: string }) {
           <p className="flex items-start gap-3 rounded-xl border border-down/40 bg-down/10 p-4 text-sm text-soft">
             <Check className="mt-0.5 h-5 w-5 shrink-0 text-down" aria-hidden />
             <span>
-              <strong className="text-fg">Thanks, {name.split(" ")[0]}.</strong> Rafael has your answers and will email {email}.
+              <strong className="text-fg">Thanks, {name.split(" ")[0]}.</strong> Rafael has your details and will email {email} to set up your call.
             </span>
           </p>
-          {BOOKING_URL && (fit || wantsHuman) && (
+          {BOOKING_URL && (
             <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className={button}>
               Pick a time now
             </a>
@@ -194,7 +300,7 @@ export function IntakeChat({ page = "/start" }: { page?: string }) {
       )}
 
       {stage !== "fallback" && (
-        <p className="mt-4 text-xs text-muted">
+        <p className="mt-4 text-xs text-soft">
           You&apos;re chatting with Ivy, an AI assistant, not a person. We keep this conversation for up to 90 days to improve the assistant, and use your details only to reply to you. Please don&apos;t share passwords or customer data.{" "}
           <Link href="/privacy" className="underline underline-offset-2 hover:text-fg">
             Privacy
