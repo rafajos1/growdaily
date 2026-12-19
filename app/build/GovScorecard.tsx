@@ -6,10 +6,10 @@
  */
 
 // Status colors for chart marks, checked for color-blind separation; every mark also carries a text label.
-const GOOD = "#3fb88a";
-const WARN = "#f2b54b";
-const BAD = "#e0583f";
-const NEUTRAL = "#6f829b";
+const GOOD = "#1a8f68";
+const WARN = "#b7791f";
+const BAD = "#c2452e";
+const NEUTRAL = "#5f6c7e";
 
 const FUNCTIONS = [
   { name: "Govern", what: "Policy, owners, training", score: 3, of: 7 },
@@ -52,7 +52,7 @@ function Gauge({ value }: { value: number }) {
         cy="64"
         r={r}
         fill="none"
-        stroke="var(--color-amber)"
+        stroke="var(--color-accent)"
         strokeWidth="10"
         strokeLinecap="round"
         strokeDasharray={`${(value / 100) * c} ${c}`}
@@ -102,7 +102,7 @@ function Stacked({ parts, unit }: { parts: { label: string; n: number; color: st
 export function GovScorecard() {
   return (
     <section aria-labelledby="scorecard-heading" className="pb-20">
-      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber">What you get</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">What you get</p>
       <h2 id="scorecard-heading" className="mt-2 text-3xl font-extrabold tracking-tight">
         Your AI governance, on one page
       </h2>
@@ -140,7 +140,7 @@ export function GovScorecard() {
                       <span className="block text-xs leading-snug text-muted">{f.what}</span>
                     </span>
                     <span className="h-2.5 rounded-full bg-raised">
-                      <span className="block h-full rounded-full bg-amber" style={{ width: `${v}%` }} />
+                      <span className="block h-full rounded-full bg-accent" style={{ width: `${v}%` }} />
                     </span>
                     <span className="text-right font-mono text-fg">{v}%</span>
                   </li>
@@ -173,7 +173,7 @@ export function GovScorecard() {
                     <span className="font-mono text-fg">{s.pct}%</span>
                   </div>
                   <div className="mt-1.5 h-2 rounded-full bg-raised">
-                    <div className="h-full rounded-full" style={{ width: `${s.pct}%`, background: s.pct === 100 ? GOOD : "var(--color-amber)" }} />
+                    <div className="h-full rounded-full" style={{ width: `${s.pct}%`, background: s.pct === 100 ? GOOD : "var(--color-accent)" }} />
                   </div>
                   <p className="mt-1 text-xs text-muted">{s.detail}</p>
                 </li>

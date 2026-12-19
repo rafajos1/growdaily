@@ -25,11 +25,11 @@ import {
 
 const KEY = "growdaily.governwise.v1";
 const SIGNUP_KEY = "growdaily.governwise.signup";
-const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber";
-const input = `w-full rounded-lg border border-line bg-sunken px-3 py-2.5 text-base text-fg placeholder:text-dim focus:border-amber/60 focus:outline-none`;
+const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+const input = `w-full rounded-lg border border-line bg-sunken px-3 py-2.5 text-base text-fg placeholder:text-dim focus:border-accent/60 focus:outline-none`;
 const label = "text-sm font-semibold text-soft";
-const tab = (on: boolean) => `rounded-lg px-3 py-2 text-sm font-semibold transition ${focus} ${on ? "bg-amber text-amber-ink" : "text-muted hover:text-fg"}`;
-const TIER_STYLE: Record<Tier, string> = { approved: "border-down/50 bg-down/10 text-down", limited: "border-amber/50 bg-amber/10 text-amber", "not-allowed": "border-up/50 bg-up/10 text-up" };
+const tab = (on: boolean) => `rounded-lg px-3 py-2 text-sm font-semibold transition ${focus} ${on ? "bg-accent text-accent-ink" : "text-muted hover:text-fg"}`;
+const TIER_STYLE: Record<Tier, string> = { approved: "border-down/50 bg-down/10 text-down", limited: "border-accent/50 bg-accent/10 text-accent", "not-allowed": "border-up/50 bg-up/10 text-up" };
 const TIER_ICON: Record<Tier, typeof ShieldCheck> = { approved: ShieldCheck, limited: AlertTriangle, "not-allowed": ShieldAlert };
 
 function download(name: string, text: string, type: string) {
@@ -107,7 +107,7 @@ export function GovernwiseApp() {
           </button>
         </nav>
         <div className="flex gap-3 text-sm">
-          <button type="button" onClick={loadSample} className={`font-semibold text-amber hover:underline ${focus}`}>
+          <button type="button" onClick={loadSample} className={`font-semibold text-accent hover:underline ${focus}`}>
             See an example
           </button>
           <button type="button" onClick={reset} className={`text-muted hover:text-fg ${focus}`}>
@@ -157,8 +157,8 @@ export function GovernwiseApp() {
             <legend className={label}>What kinds of information does your organization handle?</legend>
             <div className="mt-2 grid gap-2 sm:grid-cols-2">
               {DATA_KINDS.map((d) => (
-                <label key={d.id} className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-line bg-sunken px-3 py-2.5 text-sm text-soft has-[:checked]:border-amber/50">
-                  <input type="checkbox" className="mt-0.5 accent-[#f2b54b]" checked={org.data.includes(d.id)} onChange={() => toggleData(d.id)} />
+                <label key={d.id} className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-line bg-sunken px-3 py-2.5 text-sm text-soft has-[:checked]:border-accent/50">
+                  <input type="checkbox" className="mt-0.5 accent-[#0b677b]" checked={org.data.includes(d.id)} onChange={() => toggleData(d.id)} />
                   {d.label}
                 </label>
               ))}
@@ -179,7 +179,7 @@ export function GovernwiseApp() {
                         role="radio"
                         aria-checked={(org.checks[c.id] ?? "") === a}
                         onClick={() => setCheck(c.id, a)}
-                        className={`rounded-md border px-2.5 py-1 text-xs font-semibold capitalize ${focus} ${(org.checks[c.id] ?? "") === a ? "border-amber bg-amber/15 text-amber" : "border-line text-muted hover:text-fg"}`}
+                        className={`rounded-md border px-2.5 py-1 text-xs font-semibold capitalize ${focus} ${(org.checks[c.id] ?? "") === a ? "border-accent bg-accent/15 text-accent" : "border-line text-muted hover:text-fg"}`}
                       >
                         {a === "unsure" ? "Not sure" : a}
                       </button>
@@ -189,7 +189,7 @@ export function GovernwiseApp() {
               ))}
             </ul>
           </fieldset>
-          <button type="button" onClick={() => go(2)} className="justify-self-start rounded-[10px] bg-amber px-5 py-3 font-bold text-amber-ink hover:brightness-110">
+          <button type="button" onClick={() => go(2)} className="justify-self-start rounded-[7px] bg-accent px-5 py-3 font-bold text-accent-ink hover:brightness-110">
             Next: list your AI tools
           </button>
         </div>
@@ -201,11 +201,11 @@ export function GovernwiseApp() {
           {unused.length > 0 && (
             <div className="flex flex-wrap gap-2">
               {unused.map((n) => (
-                <button key={n} type="button" onClick={() => setTools((ts) => [...ts, newTool(n)])} className={`inline-flex items-center gap-1 rounded-full border border-line bg-raised px-3 py-1.5 text-sm text-soft hover:border-amber/50 hover:text-fg ${focus}`}>
+                <button key={n} type="button" onClick={() => setTools((ts) => [...ts, newTool(n)])} className={`inline-flex items-center gap-1 rounded-full border border-line bg-raised px-3 py-1.5 text-sm text-soft hover:border-accent/50 hover:text-fg ${focus}`}>
                   <Plus className="h-3.5 w-3.5" aria-hidden /> {n}
                 </button>
               ))}
-              <button type="button" onClick={() => setTools((ts) => [...ts, newTool("")])} className={`inline-flex items-center gap-1 rounded-full border border-amber/50 px-3 py-1.5 text-sm font-semibold text-amber ${focus}`}>
+              <button type="button" onClick={() => setTools((ts) => [...ts, newTool("")])} className={`inline-flex items-center gap-1 rounded-full border border-accent/50 px-3 py-1.5 text-sm font-semibold text-accent ${focus}`}>
                 <Plus className="h-3.5 w-3.5" aria-hidden /> Another tool
               </button>
             </div>
@@ -272,10 +272,10 @@ export function GovernwiseApp() {
                   </div>
                   <div className="grid content-end gap-2 text-sm text-soft">
                     <label className="flex items-center gap-2">
-                      <input type="checkbox" className="accent-[#f2b54b]" checked={t.aboutPeople} onChange={(e) => patch(t.id, { aboutPeople: e.target.checked })} /> Helps decide things about people (hiring, eligibility, care)
+                      <input type="checkbox" className="accent-[#0b677b]" checked={t.aboutPeople} onChange={(e) => patch(t.id, { aboutPeople: e.target.checked })} /> Helps decide things about people (hiring, eligibility, care)
                     </label>
                     <label className="flex items-center gap-2">
-                      <input type="checkbox" className="accent-[#f2b54b]" checked={t.publicFacing} onChange={(e) => patch(t.id, { publicFacing: e.target.checked })} /> Customers, members or the public see its output directly
+                      <input type="checkbox" className="accent-[#0b677b]" checked={t.publicFacing} onChange={(e) => patch(t.id, { publicFacing: e.target.checked })} /> Customers, members or the public see its output directly
                     </label>
                   </div>
                 </div>
@@ -287,7 +287,7 @@ export function GovernwiseApp() {
               </div>
             );
           })}
-          <button type="button" onClick={() => go(3)} disabled={!tools.length} className="justify-self-start rounded-[10px] bg-amber px-5 py-3 font-bold text-amber-ink hover:brightness-110 disabled:opacity-50">
+          <button type="button" onClick={() => go(3)} disabled={!tools.length} className="justify-self-start rounded-[7px] bg-accent px-5 py-3 font-bold text-accent-ink hover:brightness-110 disabled:opacity-50">
             Next: see your kit
           </button>
         </div>
@@ -317,13 +317,13 @@ export function GovernwiseApp() {
               ))}
             </div>
             <div className="flex flex-wrap gap-2 text-sm">
-              <button type="button" onClick={() => download(`${slug(org.name)}-ai-policy.md`, policy, "text/markdown")} className={`inline-flex items-center gap-1.5 rounded-lg border border-line bg-raised px-3 py-2 font-semibold text-fg hover:bg-[#24364f] ${focus}`}>
+              <button type="button" onClick={() => download(`${slug(org.name)}-ai-policy.md`, policy, "text/markdown")} className={`inline-flex items-center gap-1.5 rounded-lg border border-line bg-raised px-3 py-2 font-semibold text-fg hover:bg-raised-hover ${focus}`}>
                 <Download className="h-4 w-4" aria-hidden /> Policy
               </button>
-              <button type="button" onClick={() => download(`${slug(org.name)}-ai-register.csv`, registerCsv(tools), "text/csv")} className={`inline-flex items-center gap-1.5 rounded-lg border border-line bg-raised px-3 py-2 font-semibold text-fg hover:bg-[#24364f] ${focus}`}>
+              <button type="button" onClick={() => download(`${slug(org.name)}-ai-register.csv`, registerCsv(tools), "text/csv")} className={`inline-flex items-center gap-1.5 rounded-lg border border-line bg-raised px-3 py-2 font-semibold text-fg hover:bg-raised-hover ${focus}`}>
                 <Download className="h-4 w-4" aria-hidden /> Register
               </button>
-              <button type="button" onClick={() => window.print()} className={`inline-flex items-center gap-1.5 rounded-lg border border-line bg-raised px-3 py-2 font-semibold text-fg hover:bg-[#24364f] ${focus}`}>
+              <button type="button" onClick={() => window.print()} className={`inline-flex items-center gap-1.5 rounded-lg border border-line bg-raised px-3 py-2 font-semibold text-fg hover:bg-raised-hover ${focus}`}>
                 <Printer className="h-4 w-4" aria-hidden /> Print
               </button>
             </div>
@@ -350,7 +350,7 @@ export function GovernwiseApp() {
                 <ol className="mt-3 grid gap-2">
                   {summary.actions.map((a, i) => (
                     <li key={a} className="flex gap-3 rounded-lg border border-line bg-sunken p-3 text-soft">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber/15 font-mono text-xs font-bold text-amber">{i + 1}</span>
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent/15 font-mono text-xs font-bold text-accent">{i + 1}</span>
                       {a}
                     </li>
                   ))}
@@ -359,7 +359,7 @@ export function GovernwiseApp() {
               {summary.dataNotes.length > 0 && (
                 <div>
                   <h3 className="text-lg font-bold">About the information you handle</h3>
-                  <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-muted marker:text-amber">
+                  <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-muted marker:text-accent">
                     {summary.dataNotes.map((n) => (
                       <li key={n}>{n}</li>
                     ))}
@@ -452,7 +452,7 @@ function SignupGate({ org, toolCount, onDone }: { org: Org; toolCount: number; o
   return (
     <form onSubmit={submit} className="grid gap-5 p-5 sm:p-8 lg:grid-cols-[1fr_1.2fr]">
       <div>
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-amber">One step to your kit</p>
+        <p className="font-mono text-xs uppercase tracking-[0.14em] text-accent">One step to your kit</p>
         <h3 className="mt-2 text-2xl font-extrabold tracking-tight">Get your free AI governance kit</h3>
         <p className="mt-2 text-muted">
           {toolCount ? `Your ${toolCount} AI tool${toolCount === 1 ? " is" : "s are"} rated and ready.` : "Your kit is ready."} Sign up to see your leadership summary, AI register and draft AI policy, and download them.
@@ -484,7 +484,7 @@ function SignupGate({ org, toolCount, onDone }: { org: Org; toolCount: number; o
             {error}
           </p>
         )}
-        <button type="submit" disabled={busy} className="justify-self-start rounded-[10px] bg-amber px-5 py-3 font-bold text-amber-ink hover:brightness-110 disabled:opacity-60">
+        <button type="submit" disabled={busy} className="justify-self-start rounded-[7px] bg-accent px-5 py-3 font-bold text-accent-ink hover:brightness-110 disabled:opacity-60">
           {busy ? "Signing you up…" : "Get my free kit"}
         </button>
       </div>

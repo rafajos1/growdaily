@@ -12,7 +12,7 @@ function Text({ text }: { text: string }) {
         if (part.t === "i") return <em key={i}>{part.v}</em>;
         if (part.t === "a")
           return (
-            <Link key={i} href={part.href} className="font-semibold text-amber underline-offset-2 hover:underline">
+            <Link key={i} href={part.href} className="font-semibold text-accent underline-offset-2 hover:underline">
               {part.v}
             </Link>
           );
@@ -48,7 +48,7 @@ export function GuideBody({ blocks }: { blocks: GuideBlock[] }) {
             );
           case "ul":
             return (
-              <ul key={i} className="list-disc space-y-2 pl-5 marker:text-amber">
+              <ul key={i} className="list-disc space-y-2 pl-5 marker:text-accent">
                 {b.items.map((it) => (
                   <li key={it}>
                     <Text text={it} />
@@ -58,7 +58,7 @@ export function GuideBody({ blocks }: { blocks: GuideBlock[] }) {
             );
           case "ol":
             return (
-              <ol key={i} className="list-decimal space-y-2 pl-5 marker:font-semibold marker:text-amber">
+              <ol key={i} className="list-decimal space-y-2 pl-5 marker:font-semibold marker:text-accent">
                 {b.items.map((it) => (
                   <li key={it}>
                     <Text text={it} />
@@ -71,7 +71,7 @@ export function GuideBody({ blocks }: { blocks: GuideBlock[] }) {
               <ul key={i} className="space-y-2">
                 {b.items.map((it) => (
                   <li key={it} className="flex gap-3">
-                    <CheckSquare className="mt-1 h-4 w-4 shrink-0 text-amber" aria-hidden />
+                    <CheckSquare className="mt-1 h-4 w-4 shrink-0 text-accent" aria-hidden />
                     <Text text={it} />
                   </li>
                 ))}

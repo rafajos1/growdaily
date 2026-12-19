@@ -38,7 +38,7 @@ export function NextUp({ current, className = "" }: { current: AppSlug; classNam
             const isDone = finished.includes(s);
             return (
               <li key={s} title={`${a.name}${isDone ? ": done today" : ""}`} className="flex h-5 w-5 items-center justify-center rounded-full border" style={{ borderColor: a.color, background: isDone ? a.color : "transparent" }}>
-                {isDone && <Check className="h-3 w-3 text-[#0d1520]" strokeWidth={3.5} aria-hidden />}
+                {isDone && <Check className="h-3 w-3 text-white" strokeWidth={3.5} aria-hidden />}
               </li>
             );
           })}
@@ -50,7 +50,7 @@ export function NextUp({ current, className = "" }: { current: AppSlug; classNam
 
       {all ? (
         <p className="mt-2 flex items-center gap-2 text-sm text-muted">
-          <Moon className="h-4 w-4 text-amber" aria-hidden /> Everything&apos;s done for today. See you tomorrow.
+          <Moon className="h-4 w-4 text-accent" aria-hidden /> Everything&apos;s done for today. See you tomorrow.
         </p>
       ) : (
         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -60,7 +60,7 @@ export function NextUp({ current, className = "" }: { current: AppSlug; classNam
             return (
               <li key={s}>
                 {/* A full page load: Spendwise is a static page outside the Next.js router. */}
-                <a href={a.href} className="group flex items-center gap-3 rounded-xl border border-line bg-sunken p-3.5 transition hover:border-[#35507a]">
+                <a href={a.href} className="group flex items-center gap-3 rounded-xl border border-line bg-sunken p-3.5 transition hover:border-[#9fb0c2]">
                   <span className="h-9 w-1.5 shrink-0 rounded-full" style={{ background: a.color }} aria-hidden />
                   <span className="min-w-0 flex-1">
                     <span className="block text-sm font-bold">{a.name}</span>
@@ -97,7 +97,7 @@ export function YourDay() {
             return (
               <li key={s} title={`${x.name}${isDone ? ": done today" : ""}`}>
                 <a href={x.href} aria-label={`${x.name}${isDone ? ", done today" : ""}`} className="flex h-6 w-6 items-center justify-center rounded-full border" style={{ borderColor: x.color, background: isDone ? x.color : "transparent" }}>
-                  {isDone && <Check className="h-3.5 w-3.5 text-[#0d1520]" strokeWidth={3.5} aria-hidden />}
+                  {isDone && <Check className="h-3.5 w-3.5 text-white" strokeWidth={3.5} aria-hidden />}
                 </a>
               </li>
             );

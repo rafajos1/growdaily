@@ -3,7 +3,8 @@
  * stand on its own: where things stand, the visitor's own words, what the
  * assistant did, and what to do next. Code fills every fact.
  */
-import { WORKSHOP } from "./config";
+import { usd } from "../offers";
+import { RETAINERS } from "./config";
 import { label, recommendedAction, type Contact, type Fields } from "./flow";
 
 const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -20,23 +21,26 @@ export interface Lead {
 
 export function buildLeadEmail(lead: Lead) {
   const { contact, fields: f, fit, wantsHuman } = lead;
-  const verdict = wantsHuman ? "asked for a person" : fit ? "good fit" : "not ready yet";
-  const subject = oneLine(`New workshop lead (${verdict}): ${f.orgType ?? "Organization"} (${contact.name})`, 150);
+  const governance = f.need === "governance";
+  const verdict = governance ? "AI governance question" : wantsHuman ? "asked for a person" : fit ? "good fit" : "not ready yet";
+  const subject = oneLine(`New delivery lead (${verdict}): ${f.orgType ?? "Organization"} (${contact.name})`, 150);
   const state: [string, string][] = [
     ["Organization", f.orgType ?? "Not answered"],
     ["Role", f.role ?? "Not answered"],
-    ["AI today", label(f.aiStage)],
-    ["Main worry", f.worryNote ? `${label(f.worry)}: ${f.worryNote}` : label(f.worry)],
-    ["Team size", f.teamSize ?? "Not answered"],
-    ["Leader in the room", f.leaderInRoom === undefined ? "Not answered" : f.leaderInRoom ? "Yes" : "No"],
+    ["Trying to ship", label(f.need)],
+    ["What's stuck", f.blockerNote ? `${label(f.blocker)}: ${f.blockerNote}` : label(f.blocker)],
+    ["People on it", f.teamSize ?? "Not answered"],
+    ["Decides on outside help", f.decisionMaker === undefined ? "Not answered" : f.decisionMaker ? "Yes" : "No"],
     ["Timing", label(f.timing)],
   ];
-  const done = wantsHuman
-    ? "The assistant stopped asking questions when they asked for a person."
-    : fit
-      ? `The assistant told them the ${WORKSHOP.name} costs $${WORKSHOP.priceUsd.toLocaleString("en-US")} and offered a free 20-minute call.`
-      : "The assistant pointed them to the Learn guides and did not offer the workshop.";
-  const next = recommendedAction(fit, wantsHuman);
+  const done = governance
+    ? "The assistant stopped the delivery questions when they asked about AI policy or governance, and said you would reply personally."
+    : wantsHuman
+      ? "The assistant stopped asking questions when they asked for a person."
+      : fit
+        ? `The assistant told them the two ways you work (${RETAINERS.map((r) => `${r.name.toLowerCase()} from ${usd(r.fromUsd)} ${r.unit}`).join(", ")}) and offered a free 20-minute call.`
+        : "The assistant pointed them to the Learn guides and did not quote a price.";
+  const next = recommendedAction(fit, wantsHuman, f.need);
 
   const text = [
     `${contact.name} <${contact.email}> finished the intake chat.`,

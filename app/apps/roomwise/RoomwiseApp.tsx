@@ -155,12 +155,12 @@ export function RoomwiseApp({ intro }: { intro?: ReactNode } = {}) {
         <div className="flex items-center gap-1 sm:gap-3">
           <HomeLink />
           <span className="flex items-center gap-2.5 text-lg font-extrabold tracking-tight sm:text-xl">
-            <span className="h-3 w-3 rounded-full shadow-[0_0_0_4px_rgba(79,199,184,0.15)]" style={{ background: ACCENT }} aria-hidden />
+            <span className="h-3 w-3 rounded-full shadow-[0_0_0_4px_rgba(11,103,123,0.15)]" style={{ background: ACCENT }} aria-hidden />
             Roomwise
           </span>
         </div>
         <div className="ml-auto flex items-center gap-2">
-          <nav aria-label="Roomwise" className="flex gap-1 rounded-[10px] border border-line bg-panel p-1">
+          <nav aria-label="Roomwise" className="flex gap-1 rounded-[7px] border border-line bg-panel p-1">
             {(
               [
                 ["day", "Schedule"],
@@ -194,7 +194,7 @@ export function RoomwiseApp({ intro }: { intro?: ReactNode } = {}) {
           </p>
         )}
         {examples && (
-          <div className="flex flex-col gap-3 rounded-xl border border-[#4fc7b8]/40 bg-[#4fc7b8]/10 p-4 text-sm text-soft sm:flex-row sm:items-center">
+          <div className="flex flex-col gap-3 rounded-xl border border-[#0b677b]/40 bg-[#0b677b]/10 p-4 text-sm text-soft sm:flex-row sm:items-center">
             <Info className="h-5 w-5 shrink-0" style={{ color: ACCENT }} aria-hidden />
             <p className="flex-1">
               This is an <strong className="text-fg">example church building</strong> with a month of bookings, so you can see how Roomwise works.
@@ -256,7 +256,7 @@ export function RoomwiseApp({ intro }: { intro?: ReactNode } = {}) {
       </main>
 
       {data.rooms.length > 0 && (
-        <button type="button" onClick={() => newBooking()} aria-label="Book a room" className="fixed bottom-[calc(20px+env(safe-area-inset-bottom))] right-[max(20px,env(safe-area-inset-right))] z-40 flex h-14 w-14 items-center justify-center rounded-2xl text-[#05221f] shadow-lg shadow-black/40 sm:hidden" style={{ background: ACCENT }}>
+        <button type="button" onClick={() => newBooking()} aria-label="Book a room" className="fixed bottom-[calc(20px+env(safe-area-inset-bottom))] right-[max(20px,env(safe-area-inset-right))] z-40 flex h-14 w-14 items-center justify-center rounded-2xl text-white shadow-lg shadow-black/40 sm:hidden" style={{ background: ACCENT }}>
           <Plus className="h-6 w-6" aria-hidden />
         </button>
       )}
@@ -304,7 +304,7 @@ function DayView({ data, date, today, pending, onDate, onBook, onEdit, onConfirm
   return (
     <>
       {pending.length > 0 && (
-        <section className="rounded-2xl border border-amber/40 bg-amber/[0.07] p-4 sm:p-5" aria-labelledby="pending-heading">
+        <section className="rounded-2xl border border-accent/40 bg-accent/[0.07] p-4 sm:p-5" aria-labelledby="pending-heading">
           <h2 id="pending-heading" className="text-base font-bold">
             {pending.length} {pending.length === 1 ? "request" : "requests"} to confirm
           </h2>
@@ -349,13 +349,13 @@ function DayView({ data, date, today, pending, onDate, onBook, onEdit, onConfirm
           <label className="sr-only" htmlFor="day-date">
             Go to date
           </label>
-          <input id="day-date" type="date" value={date} onChange={(e) => e.target.value && onDate(e.target.value)} className="rounded-[10px] border border-line bg-sunken px-2 py-1.5 text-sm text-fg" />
+          <input id="day-date" type="date" value={date} onChange={(e) => e.target.value && onDate(e.target.value)} className="rounded-[7px] border border-line bg-sunken px-2 py-1.5 text-sm text-fg" />
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
           <label htmlFor="map-time" className="text-muted">
             Map shows
           </label>
-          <select id="map-time" value={time} onChange={(e) => setTime(e.target.value)} className="rounded-[10px] border border-line bg-sunken px-2 py-1.5 text-fg">
+          <select id="map-time" value={time} onChange={(e) => setTime(e.target.value)} className="rounded-[7px] border border-line bg-sunken px-2 py-1.5 text-fg">
             {TIMES.map((t) => (
               <option key={t} value={t}>
                 {clock(t)}
@@ -370,7 +370,7 @@ function DayView({ data, date, today, pending, onDate, onBook, onEdit, onConfirm
               <span className="h-2.5 w-2.5 rounded-sm bg-up/60" aria-hidden /> Booked
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-sm border border-dashed border-amber" aria-hidden /> Pending
+              <span className="h-2.5 w-2.5 rounded-sm border border-dashed border-accent" aria-hidden /> Pending
             </span>
           </span>
         </div>
@@ -395,7 +395,7 @@ function DayView({ data, date, today, pending, onDate, onBook, onEdit, onConfirm
               {day.filter((b) => b.roomId === sel.id).map((b) => (
                 <li key={b.id} className="text-soft">
                   {clock(b.start)}–{clock(b.end)} · {b.title}
-                  {b.status === "pending" && <span className="text-amber"> (pending)</span>}
+                  {b.status === "pending" && <span className="text-accent"> (pending)</span>}
                 </li>
               ))}
               {!day.some((b) => b.roomId === sel.id) && <li className="text-muted">Free all day.</li>}
@@ -433,7 +433,7 @@ function DayView({ data, date, today, pending, onDate, onBook, onEdit, onConfirm
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-semibold">
                       {b.title}
-                      {b.status === "pending" && <span className="ml-2 rounded-full bg-amber/15 px-2 py-0.5 font-mono text-[11px] text-amber">Pending</span>}
+                      {b.status === "pending" && <span className="ml-2 rounded-full bg-accent/15 px-2 py-0.5 font-mono text-[11px] text-accent">Pending</span>}
                     </span>
                     <span className="block truncate text-xs text-muted">
                       {room?.name}
@@ -509,7 +509,7 @@ function FindView({ data, today, onBook }: { data: RoomData; today: string; onBo
 
   return (
     <>
-      <section className="rounded-2xl border border-[#4fc7b8]/40 bg-[#4fc7b8]/[0.07] p-5 sm:p-6" aria-labelledby="ask-heading">
+      <section className="rounded-2xl border border-[#0b677b]/40 bg-[#0b677b]/[0.07] p-5 sm:p-6" aria-labelledby="ask-heading">
         <h2 id="ask-heading" className="flex items-center gap-2 text-base font-bold">
           <Sparkles className="h-4 w-4" style={{ color: ACCENT }} aria-hidden /> Ask for a room
         </h2>
@@ -577,7 +577,7 @@ function FindView({ data, today, onBook }: { data: RoomData; today: string; onBo
               {features.map((f) => {
                 const on = need.features.some((x) => x.toLowerCase() === f.toLowerCase());
                 return (
-                  <button key={f} type="button" aria-pressed={on} onClick={() => setNeed({ ...need, features: on ? need.features.filter((x) => x.toLowerCase() !== f.toLowerCase()) : [...need.features, f] })} className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${on ? "border-[#4fc7b8] bg-[#4fc7b8]/15 text-fg" : "border-line text-soft hover:border-[#4fc7b8]/50"}`}>
+                  <button key={f} type="button" aria-pressed={on} onClick={() => setNeed({ ...need, features: on ? need.features.filter((x) => x.toLowerCase() !== f.toLowerCase()) : [...need.features, f] })} className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${on ? "border-[#0b677b] bg-[#0b677b]/15 text-fg" : "border-line text-soft hover:border-[#0b677b]/50"}`}>
                     {f}
                   </button>
                 );
@@ -611,7 +611,7 @@ function FindView({ data, today, onBook }: { data: RoomData; today: string; onBo
                       </span>
                       <span className={`block text-xs ${free ? "text-down" : "text-up"}`}>
                         {free ? (need.weeks > 1 ? `Free all ${need.weeks} weeks` : "Free") : `Taken on ${m.busyDates.length} of ${need.weeks}: ${m.busyDates.slice(0, 3).map(shortDay).join(", ")}${m.busyDates.length > 3 ? "…" : ""}`}
-                        {m.missing.length > 0 && <span className="text-amber"> · no {m.missing.join(", ")}</span>}
+                        {m.missing.length > 0 && <span className="text-accent"> · no {m.missing.join(", ")}</span>}
                       </span>
                     </span>
                     {free && (

@@ -30,7 +30,7 @@ const CTA: Record<Service, { title: string; text: string; href: string; label: s
   "ai-training": { title: "Want your team trained on this?", text: "Hands-on AI training for your staff or volunteers, live or on Zoom, using your own real work.", href: "/build/ai-training", label: "About AI training" },
   "ai-consulting": { title: "Want help choosing where to start?", text: "We'll find where AI saves your team the most time and give you a clear, one-page plan.", href: "/build/ai-consulting", label: "About AI consulting" },
   "church-assistant": { title: "Want this for your church?", text: "We'll set it up with your sermons, beliefs and church information, with your pastors deciding what goes in. Start with a free 20-minute call.", href: "/build/church-ai-assistant", label: "See the church AI assistant" },
-  "guided-build": { title: "Want a guide while you build?", text: "Book a free 20-minute call. We'll shape your idea together, and you can add paid working sessions if you'd like help along the way.", href: "/build#idea", label: "Book a free call" },
+  "guided-build": { title: "Want a guide while you build?", text: "Book a free 20-minute call. We'll shape your idea together, and you can add paid working sessions if you'd like help along the way.", href: "/start", label: "Book a free call" },
   build: { title: "Want this built for you?", text: "We build focused AI assistants and agents for your organization, quoted up front, and you own them.", href: "/build#idea", label: "Ask for a quote" },
 };
 
@@ -51,7 +51,7 @@ function Rich({ text }: { text: string }) {
         const m = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
         if (!m) return part;
         const [, label, href] = m;
-        const cls = "font-semibold text-amber underline-offset-2 hover:underline";
+        const cls = "font-semibold text-accent underline-offset-2 hover:underline";
         // App pages get plain links: some apps are static pages outside the Next router.
         if (href.startsWith("/apps/")) {
           return (
@@ -83,7 +83,7 @@ function BlockView({ block }: { block: Block }) {
     );
   if ("list" in block)
     return (
-      <ul className="list-disc space-y-2 pl-5 marker:text-amber">
+      <ul className="list-disc space-y-2 pl-5 marker:text-accent">
         {block.list.map((item) => (
           <li key={item}>
             <Rich text={item} />
@@ -96,7 +96,7 @@ function BlockView({ block }: { block: Block }) {
       <ol className="space-y-4">
         {block.steps.map((step, i) => (
           <li key={step.title} className="flex gap-4">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber/15 font-mono text-sm font-bold text-amber" aria-hidden>
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent/15 font-mono text-sm font-bold text-accent" aria-hidden>
               {i + 1}
             </span>
             <span>
@@ -109,8 +109,8 @@ function BlockView({ block }: { block: Block }) {
     );
   if ("callout" in block)
     return (
-      <p className="flex gap-3 rounded-xl border border-amber/30 bg-amber/[0.06] p-4">
-        <Lightbulb className="mt-1 h-4 w-4 shrink-0 text-amber" aria-hidden />
+      <p className="flex gap-3 rounded-xl border border-accent/30 bg-accent/[0.06] p-4">
+        <Lightbulb className="mt-1 h-4 w-4 shrink-0 text-accent" aria-hidden />
         <span>
           <Rich text={block.callout} />
         </span>
@@ -126,7 +126,7 @@ function BlockView({ block }: { block: Block }) {
           <thead className="bg-panel">
             <tr>
               {block.table.head.map((h) => (
-                <th key={h} scope="col" className="px-4 py-3 font-mono text-xs font-bold uppercase tracking-[0.1em] text-amber">
+                <th key={h} scope="col" className="px-4 py-3 font-mono text-xs font-bold uppercase tracking-[0.1em] text-accent">
                   {h}
                 </th>
               ))}
@@ -232,8 +232,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             · Updated <time dateTime={g.updated}>{longDate(g.updated)}</time> · {minutes} min read
           </p>
 
-          <div className="mt-8 rounded-2xl border border-amber/30 bg-amber/[0.06] p-5 sm:p-6">
-            <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-amber">The short answer</p>
+          <div className="mt-8 rounded-2xl border border-accent/30 bg-accent/[0.06] p-5 sm:p-6">
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-accent">The short answer</p>
             <p className="mt-2 text-lg leading-relaxed text-fg">{g.shortAnswer}</p>
           </div>
 
@@ -246,13 +246,13 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             <ol className="mt-3 space-y-1.5 text-sm">
               {g.sections.map((s) => (
                 <li key={s.heading}>
-                  <a href={`#${anchor(s.heading)}`} className="text-soft hover:text-amber">
+                  <a href={`#${anchor(s.heading)}`} className="text-soft hover:text-accent">
                     {s.heading}
                   </a>
                 </li>
               ))}
               <li>
-                <a href="#faq" className="text-soft hover:text-amber">
+                <a href="#faq" className="text-soft hover:text-accent">
                   Common questions
                 </a>
               </li>
@@ -286,7 +286,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         </article>
 
         {g.tool ? (
-          <aside className="mt-12 rounded-2xl border border-amber/30 bg-amber/[0.05] p-6">
+          <aside className="mt-12 rounded-2xl border border-accent/30 bg-accent/[0.05] p-6">
             <p className="text-lg font-extrabold">Try {g.tool.name}, free</p>
             <p className="mt-1 text-soft">{g.tool.pitch}</p>
             {/* A plain link: some apps are static pages outside the Next router. */}
@@ -320,7 +320,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               const r = guideBySlug(slug)!;
               return (
                 <li key={slug}>
-                  <Link href={`/learn/${slug}`} className="block h-full rounded-xl border border-line p-4 transition hover:border-amber/50">
+                  <Link href={`/learn/${slug}`} className="block h-full rounded-xl border border-line p-4 transition hover:border-accent/50">
                     <span className="font-semibold text-fg">{r.title}</span>
                   </Link>
                 </li>

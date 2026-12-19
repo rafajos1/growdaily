@@ -172,7 +172,7 @@ export function PilotwiseApp({ intro }: { intro?: ReactNode } = {}) {
             <section className="pt-2">
               <p className={eyebrow}>Free AI pilot planner</p>
               <p className="mt-2 max-w-[24ch] text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] [text-wrap:balance] sm:text-5xl">
-                Get your AI pilot <span className="text-amber">into production</span>.
+                Get your AI pilot <span className="text-accent">into production</span>.
               </p>
               <p className="mt-4 max-w-[60ch] text-lg text-soft">Most AI pilots never deliver measurable value. Describe yours in a sentence and see what to fix before you build.</p>
             </section>
@@ -181,8 +181,8 @@ export function PilotwiseApp({ intro }: { intro?: ReactNode } = {}) {
         ) : (
           <>
             {examples && (
-              <div className="flex flex-col gap-3 rounded-xl border border-amber/40 bg-amber/10 p-4 text-sm text-soft sm:flex-row sm:items-center">
-                <Info className="h-5 w-5 shrink-0 text-amber" aria-hidden />
+              <div className="flex flex-col gap-3 rounded-xl border border-accent/40 bg-accent/10 p-4 text-sm text-soft sm:flex-row sm:items-center">
+                <Info className="h-5 w-5 shrink-0 text-accent" aria-hidden />
                 <p className="flex-1">
                   Here&apos;s an <strong className="text-fg">example pilot</strong>, halfway through, so you can see how Pilotwise works.
                 </p>
@@ -219,11 +219,11 @@ export function PilotwiseApp({ intro }: { intro?: ReactNode } = {}) {
                 const g = gateStatus(p.plan);
                 return (
                   <li key={p.id}>
-                    <button type="button" onClick={() => open(p.id)} className={`${panel} flex h-full w-full flex-col p-5 text-left transition hover:border-[#35507a]`}>
+                    <button type="button" onClick={() => open(p.id)} className={`${panel} flex h-full w-full flex-col p-5 text-left transition hover:border-[#9fb0c2]`}>
                       <span className="flex items-center gap-2 text-sm">
-                        <Rocket className="h-4 w-4 text-amber" aria-hidden />
+                        <Rocket className="h-4 w-4 text-accent" aria-hidden />
                         <span className="font-mono text-xs text-muted">Readiness {score}</span>
-                        <span className="text-xs" style={{ color: v.tone === "good" ? "#53cfa0" : v.tone === "warn" ? "#f2b54b" : "#f2846b" }}>
+                        <span className="text-xs" style={{ color: v.tone === "good" ? "#0b7350" : v.tone === "warn" ? "#8a5a00" : "#b23a26" }}>
                           {v.label}
                         </span>
                       </span>

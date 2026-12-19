@@ -44,7 +44,7 @@ export default function Page() {
         <section className="pb-10 pt-8 lg:pt-12 print:hidden">
           <p className={eyebrow}>Governwise · free AI governance kit</p>
           <h1 className="mt-4 max-w-[20ch] text-5xl font-extrabold leading-[1.04] tracking-[-0.035em] [text-wrap:balance] sm:text-6xl">
-            Know which AI tools your team uses, and <span className="text-amber">set the rules</span>.
+            Know which AI tools your team uses, and <span className="text-accent">set the rules</span>.
           </h1>
           <p className="mt-6 max-w-[60ch] text-lg text-soft">
             Your people are already using AI, often on free personal accounts. In about 15 minutes, list your tools and get an AI register, a ready-to-adopt AI policy and a one-page summary for your leaders. Free with a quick sign-up, and your tool list stays private.
@@ -55,7 +55,7 @@ export default function Page() {
           <ul className="grid gap-4 md:grid-cols-3">
             {OUTPUTS.map(({ Icon, title, text }) => (
               <li key={title} className="rounded-2xl border border-line bg-panel p-5">
-                <Icon className="h-5 w-5 text-amber" aria-hidden />
+                <Icon className="h-5 w-5 text-accent" aria-hidden />
                 <h2 className="mt-3 text-lg font-bold">{title}</h2>
                 <p className="mt-1 text-sm text-muted">{text}</p>
               </li>
@@ -68,7 +68,7 @@ export default function Page() {
         </section>
 
         <section className="pb-20 print:hidden">
-          <div className="rounded-2xl border border-amber/30 bg-amber/[0.05] p-6 sm:p-10">
+          <div className="rounded-2xl border border-accent/30 bg-accent/[0.05] p-6 sm:p-10">
             <p className={eyebrow}>Want help putting it in place?</p>
             <h2 className="mt-2 text-3xl font-extrabold tracking-tight">AI governance, done with you</h2>
             <p className="mt-2 max-w-[60ch] text-muted">We review your tools with your team, tailor the policy to your work and your data, train your people, and brief your leadership or board. Practical, plain-English and sized for your organization.</p>

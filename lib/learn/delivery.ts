@@ -63,9 +63,9 @@ const LIFECYCLE_FLOW = `flowchart TD
   G3 -- "Yes" --> M["7 · Monitor<br/>outputs, usage, cost"]
   M -- "Drifting" --> D
   M -- "Value drops" --> R(["8 · Retire<br/>switch off, update the register"])
-  classDef gate fill:#f2b54b,stroke:#f6c56d,color:#1b1408,font-weight:bold
-  classDef live fill:#1f4a3a,stroke:#3f8f6e,color:#e8eef5
-  classDef stop fill:#3a1f24,stroke:#8f3f4a,color:#e8eef5
+  classDef gate fill:#e3f4f7,stroke:#19a7c2,color:#0f1b2d,font-weight:bold
+  classDef live fill:#d9f0e6,stroke:#1a8f68,color:#0f1b2d
+  classDef stop fill:#f8dcd6,stroke:#c2452e,color:#0f1b2d
   class G1,G2,G3 gate
   class M live
   class S,R stop`;

@@ -6,10 +6,10 @@ export const AUTHOR = {
   path: "/about",
   schema: {
     "@type": "Person",
-    name: "Rafael",
+    name: "Rafael Abreu",
     url: `${SITE_URL}/about`,
     jobTitle: "Founder, GrowDaily",
-    description: "Helps businesses and nonprofits govern and use AI with confidence. Former pastor of 14 years, with extensive experience leading complex data platform projects, including enterprise AI.",
-    knowsAbout: ["AI governance", "AI policy", "Artificial intelligence", "Generative AI", "Data platforms", "Analytics", "Agile delivery", "Technology and faith"],
+    description: "Fractional AI and agile delivery leader. Former Director of Technical Delivery, SAFe 6 certified, with extensive experience leading complex data platform and enterprise AI programs. Former pastor of 14 years.",
+    knowsAbout: ["Agile delivery", "Scaled Agile Framework (SAFe)", "AI delivery", "AI agents", "Program management", "Data platforms", "AI governance", "Generative AI", "Technology and faith"],
   },
 } as const;

@@ -7,8 +7,8 @@ import { MAX_QUESTION, STARTERS, type ChurchAnswer } from "../../../lib/church-d
 import { CHURCH_NAME, LIBRARY } from "../../../lib/church-demo/library";
 import { btnPrimary, btnSecondary, eyebrow } from "../../build/parts";
 
-const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber";
-const chip = `rounded-full border border-line px-3 py-1.5 text-left text-sm text-soft transition hover:border-amber/50 hover:text-fg disabled:opacity-60 ${focus}`;
+const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+const chip = `rounded-full border border-line px-3 py-1.5 text-left text-sm text-soft transition hover:border-accent/50 hover:text-fg disabled:opacity-60 ${focus}`;
 const shortDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 
 export function ChurchAssistantDemo() {
@@ -48,15 +48,15 @@ export function ChurchAssistantDemo() {
   return (
     <main className="mx-auto max-w-3xl pb-20">
       <section className="pt-6 sm:pt-10">
-        <p className="inline-flex items-center gap-2 rounded-full border border-amber/40 bg-amber/10 px-3 py-1 font-mono text-xs text-amber">
+        <p className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 font-mono text-xs text-accent">
           <Church className="h-3.5 w-3.5" aria-hidden /> Church assistant demo
         </p>
         <h1 className="mt-5 text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] [text-wrap:balance] sm:text-5xl">
-          Ask <span className="text-amber">{CHURCH_NAME}</span> anything.
+          Ask <span className="text-accent">{CHURCH_NAME}</span> anything.
         </h1>
         <p className="mt-4 max-w-[56ch] text-lg text-soft">Every answer comes only from this church&apos;s own sermons and pages, with the source shown. If it isn&apos;t in the library, it won&apos;t guess.</p>
 
-        <form onSubmit={submit} className="mt-7 rounded-2xl border border-amber/30 bg-panel p-3 shadow-xl shadow-black/30 sm:p-4">
+        <form onSubmit={submit} className="mt-7 rounded-2xl border border-accent/30 bg-panel p-3 shadow-xl shadow-black/30 sm:p-4">
           <label htmlFor="church-q" className="sr-only">
             Your question
           </label>
@@ -97,7 +97,7 @@ export function ChurchAssistantDemo() {
         </div>
 
         <div role="note" className="mt-5 flex gap-3 rounded-xl border border-line bg-panel p-4 text-sm text-muted">
-          <Lock className="mt-0.5 h-4 w-4 shrink-0 text-amber" aria-hidden />
+          <Lock className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
           <p>
             <strong className="text-fg">What happens to your question:</strong> it&apos;s sent to Anthropic&apos;s Claude to write the answer. GrowDaily doesn&apos;t save your questions or the answers, and there&apos;s no sign-in. This is a demo, so please don&apos;t type prayer requests or personal details. More in our{" "}
             <Link href="/privacy#ai-features" className="underline underline-offset-2 hover:text-fg">
@@ -113,7 +113,7 @@ export function ChurchAssistantDemo() {
           <section className="rounded-2xl border border-line bg-panel p-6" aria-busy="true" aria-label="Searching the church's library">
             <p className="text-lg font-bold">{pending}</p>
             <p className="mt-2 flex items-center gap-2 text-sm text-muted">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-amber" aria-hidden /> Searching the church&apos;s library…
+              <span className="h-2 w-2 animate-pulse rounded-full bg-accent" aria-hidden /> Searching the church&apos;s library…
             </p>
             <div className="mt-4 space-y-2.5">
               {[92, 84, 70].map((w) => (
@@ -148,7 +148,7 @@ export function ChurchAssistantDemo() {
           ].map(([t, d]) => (
             <li key={t} className="rounded-xl border border-line bg-panel p-4">
               <p className="flex items-center gap-2 font-semibold">
-                <ShieldCheck className="h-4 w-4 text-amber" aria-hidden /> {t}
+                <ShieldCheck className="h-4 w-4 text-accent" aria-hidden /> {t}
               </p>
               <p className="mt-1 text-muted">{d}</p>
             </li>
@@ -159,7 +159,7 @@ export function ChurchAssistantDemo() {
       <details className="group mt-5 rounded-2xl border border-line bg-panel">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-5 [&::-webkit-details-marker]:hidden">
           <span className="flex items-center gap-2 font-bold">
-            <BookOpen className="h-4 w-4 text-amber" aria-hidden /> See everything it can answer from ({LIBRARY.length} documents)
+            <BookOpen className="h-4 w-4 text-accent" aria-hidden /> See everything it can answer from ({LIBRARY.length} documents)
           </span>
           <ChevronDown className="h-5 w-5 shrink-0 text-muted transition group-open:rotate-180" aria-hidden />
         </summary>
@@ -209,14 +209,14 @@ function AnswerCard({ answer: a }: { answer: ChurchAnswer }) {
         </div>
       )}
       <div className="relative p-6 sm:p-7">
-        <div className={`pointer-events-none absolute inset-y-0 left-0 w-1 ${a.found ? "bg-amber" : "bg-line"}`} aria-hidden />
+        <div className={`pointer-events-none absolute inset-y-0 left-0 w-1 ${a.found ? "bg-accent" : "bg-line"}`} aria-hidden />
         <h2 className="text-xl font-extrabold tracking-tight sm:text-2xl">{a.question}</h2>
         <p className={`mt-4 text-[16px] leading-relaxed ${a.found ? "text-soft" : "text-muted"}`}>{a.answer}</p>
       </div>
       {a.found ? (
         <div className="border-t border-hairline p-6 sm:px-7">
           <h3 className="flex items-center gap-2 text-sm font-bold">
-            <Quote className="h-4 w-4 text-amber" aria-hidden /> Where this comes from
+            <Quote className="h-4 w-4 text-accent" aria-hidden /> Where this comes from
           </h3>
           <ul className="mt-3 space-y-3">
             {a.citations.map((c) => (

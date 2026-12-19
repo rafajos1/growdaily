@@ -17,20 +17,20 @@ import { NextUp } from "../../components/NextUp";
 import { useFaith } from "../../components/useFaith";
 import { ENERGY_LABELS, MOOD_LABELS, TAGS, type Entry, type Tag } from "../../../lib/moodwise/types";
 
-const ACCENT = "#b48cf2";
+const ACCENT = "#0b677b";
 const STORAGE_KEY = "moodwise:v1";
 const EXAMPLES_KEY = "moodwise:examples";
 const INSIGHT_KEY = "moodwise:insight";
 const FACES: LucideIcon[] = [Frown, Annoyed, Meh, Smile, Laugh];
-const MOOD_COLORS = ["#f2846b", "#e8a35c", "#8a9bb2", "#a98ae6", "#cdb2f7"];
-const HEAT = ["#3b2347", "#4d2f66", "#6a4794", "#9171cf", "#cdb2f7"];
+const MOOD_COLORS = ["#b23a26", "#a8611a", "#556273", "#3f7f93", "#0b677b"];
+const HEAT = ["#e1e8ef", "#bcdbe3", "#7fbccb", "#2f8da3", "#0b677b"];
 const TAG_LABEL: Record<Tag, string> = { exercise: "Exercise", outdoors: "Outdoors", friends: "Friends", "work stress": "Work stress", caffeine: "Caffeine", alcohol: "Alcohol", "late screens": "Late screens" };
 const DAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
-const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b48cf2]";
+const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b677b]";
 const btn = {
-  primary: `inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#b48cf2] px-4 py-2.5 text-sm font-bold text-[#1d0b33] transition hover:brightness-110 disabled:opacity-60 ${focus}`,
-  secondary: `inline-flex items-center justify-center gap-2 rounded-[10px] border border-line bg-raised px-4 py-2.5 text-sm font-semibold text-fg transition hover:bg-[#24364f] disabled:opacity-60 ${focus}`,
+  primary: `inline-flex items-center justify-center gap-2 rounded-[7px] bg-[#0b677b] px-4 py-2.5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60 ${focus}`,
+  secondary: `inline-flex items-center justify-center gap-2 rounded-[7px] border border-line bg-raised px-4 py-2.5 text-sm font-semibold text-fg transition hover:bg-raised-hover disabled:opacity-60 ${focus}`,
   ghost: `inline-flex items-center justify-center rounded-lg p-2 text-muted transition hover:bg-raised hover:text-fg ${focus}`,
 };
 const panel = "rounded-2xl border border-line bg-panel";
@@ -116,12 +116,12 @@ export function MoodwiseApp({ intro }: { intro?: ReactNode } = {}) {
         <div className="flex items-center gap-1 sm:gap-3">
           <HomeLink />
           <span className="flex items-center gap-2.5 text-lg font-extrabold tracking-tight sm:text-xl">
-            <span className="h-3 w-3 rounded-full shadow-[0_0_0_4px_rgba(180,140,242,0.15)]" style={{ background: ACCENT }} aria-hidden />
+            <span className="h-3 w-3 rounded-full shadow-[0_0_0_4px_rgba(11,103,123,0.15)]" style={{ background: ACCENT }} aria-hidden />
             Moodwise
           </span>
         </div>
         <div className="ml-auto flex items-center gap-2">
-          <nav aria-label="Moodwise" className="flex gap-1 rounded-[10px] border border-line bg-panel p-1">
+          <nav aria-label="Moodwise" className="flex gap-1 rounded-[7px] border border-line bg-panel p-1">
             {(["today", "insights"] as const).map((t) => (
               <button key={t} type="button" aria-current={tab === t ? "page" : undefined} onClick={() => switchTab(t)} className={`rounded-[7px] px-3 py-1.5 text-sm font-semibold capitalize transition ${tab === t ? "bg-raised text-fg" : "text-muted hover:text-fg"}`}>
                 {t}
@@ -154,7 +154,7 @@ export function MoodwiseApp({ intro }: { intro?: ReactNode } = {}) {
           </section>
         )}
         {examples && (
-          <div className="flex flex-col gap-3 rounded-xl border border-[#b48cf2]/40 bg-[#b48cf2]/10 p-4 text-sm text-soft sm:flex-row sm:items-center">
+          <div className="flex flex-col gap-3 rounded-xl border border-[#0b677b]/40 bg-[#0b677b]/10 p-4 text-sm text-soft sm:flex-row sm:items-center">
             <Info className="h-5 w-5 shrink-0" style={{ color: ACCENT }} aria-hidden />
             <p className="flex-1">These are <strong className="text-fg">example check-ins</strong> from five weeks, so you can see what Moodwise finds. Your real ones stay on this device.</p>
             <div className="flex gap-2">
@@ -188,16 +188,16 @@ export function MoodwiseApp({ intro }: { intro?: ReactNode } = {}) {
         )}
         {ready && (
           <section className={`${panel} mx-auto flex max-w-2xl items-center gap-4 p-4 sm:p-5 ${tab === "insights" ? "lg:max-w-none" : ""}`}>
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber/15 text-amber">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent">
               <Church className="h-5 w-5" aria-hidden />
             </span>
             <div className="min-w-0 flex-1">
               <p id="faith-label" className="text-sm font-semibold">Faith</p>
               <p className="mt-0.5 text-xs text-muted">
                 Adds a short evening reflection to your check-in, an old Christian practice for noticing God in your day. Questions welcome.{" "}
-                <Link href="/faith/ask" className="font-semibold text-amber underline-offset-2 hover:underline">Ask a question</Link>
+                <Link href="/faith/ask" className="font-semibold text-accent underline-offset-2 hover:underline">Ask a question</Link>
                 {" · "}
-                <Link href="/faith" className="text-amber underline-offset-2 hover:underline">More about Faith</Link>
+                <Link href="/faith" className="text-accent underline-offset-2 hover:underline">More about Faith</Link>
               </p>
             </div>
             <FaithSwitch on={faith} onChange={changeFaith} labelledBy="faith-label" />
@@ -229,7 +229,7 @@ function Scale({ label, value, onChange, labels, faces }: { label: string; value
               type="button"
               aria-pressed={on}
               onClick={() => onChange(v)}
-              className={`flex flex-col items-center gap-1.5 rounded-xl border px-1 py-3 text-xs font-semibold transition ${on ? "border-[#b48cf2] bg-[#b48cf2]/15 text-fg" : "border-line bg-sunken text-muted hover:border-[#2c4060]"}`}
+              className={`flex flex-col items-center gap-1.5 rounded-xl border px-1 py-3 text-xs font-semibold transition ${on ? "border-[#0b677b] bg-[#0b677b]/15 text-fg" : "border-line bg-sunken text-muted hover:border-[#9fb0c2]"}`}
             >
               {faces ? <Face className="h-7 w-7" style={{ color: on ? MOOD_COLORS[i] : undefined }} aria-hidden /> : <span className="font-mono text-lg" style={{ color: on ? ACCENT : undefined }}>{v}</span>}
               {l}
@@ -285,7 +285,7 @@ function CheckIn({ initial, today, faith, onSave, onCancel }: { initial?: Entry;
           {TAGS.map((t) => {
             const on = tags.includes(t);
             return (
-              <button key={t} type="button" aria-pressed={on} onClick={() => setTags(on ? tags.filter((x) => x !== t) : [...tags, t])} className={`rounded-full border px-3 py-1.5 text-sm font-semibold transition ${on ? "border-[#b48cf2] bg-[#b48cf2]/15 text-fg" : "border-line text-soft hover:border-[#2c4060]"}`}>
+              <button key={t} type="button" aria-pressed={on} onClick={() => setTags(on ? tags.filter((x) => x !== t) : [...tags, t])} className={`rounded-full border px-3 py-1.5 text-sm font-semibold transition ${on ? "border-[#0b677b] bg-[#0b677b]/15 text-fg" : "border-line text-soft hover:border-[#9fb0c2]"}`}>
                 {TAG_LABEL[t]}
               </button>
             );
@@ -294,21 +294,21 @@ function CheckIn({ initial, today, faith, onSave, onCancel }: { initial?: Entry;
       </fieldset>
       <div>
         <label htmlFor="note" className="mb-2 block text-sm font-semibold text-soft">One line about today <span className="font-normal text-muted">(optional, stays on this device)</span></label>
-        <input id="note" value={note} onChange={(e) => setNote(e.target.value)} maxLength={200} placeholder="e.g. Long walk with Sam, felt lighter after" className="block w-full rounded-[10px] border border-line bg-sunken px-3 py-2.5 text-sm text-fg placeholder:text-dim focus:border-[#b48cf2] focus:outline-none focus:ring-2 focus:ring-[#b48cf2]/30" />
+        <input id="note" value={note} onChange={(e) => setNote(e.target.value)} maxLength={200} placeholder="e.g. Long walk with Sam, felt lighter after" className="block w-full rounded-[7px] border border-line bg-sunken px-3 py-2.5 text-sm text-fg placeholder:text-dim focus:border-[#0b677b] focus:outline-none focus:ring-2 focus:ring-[#0b677b]/30" />
       </div>
       {faith && (
-        <fieldset className="rounded-xl border border-amber/30 bg-amber/[0.06] p-4 sm:p-5">
+        <fieldset className="rounded-xl border border-accent/30 bg-accent/[0.06] p-4 sm:p-5">
           <legend className="sr-only">Look back with God</legend>
           <p className="flex items-center gap-2 text-sm font-bold text-fg" aria-hidden>
-            <Church className="h-4 w-4 text-amber" /> Look back with God <span className="font-normal text-muted">(optional)</span>
+            <Church className="h-4 w-4 text-accent" /> Look back with God <span className="font-normal text-muted">(optional)</span>
           </p>
           <p className="mt-1 text-sm text-muted">
             Christians have prayed this way for 500 years. It&apos;s called the Examen: notice where good showed up, name what was hard, and hand both to God. You don&apos;t need the right words.
           </p>
           <label htmlFor="gift" className="mb-1.5 mt-4 block text-sm font-semibold text-soft">Where did you notice something good today?</label>
-          <input id="gift" value={gift} onChange={(e) => setGift(e.target.value)} maxLength={200} placeholder="e.g. A kind word from a coworker" className="block w-full rounded-[10px] border border-line bg-sunken px-3 py-2.5 text-sm text-fg placeholder:text-dim focus:border-amber focus:outline-none focus:ring-2 focus:ring-amber/30" />
+          <input id="gift" value={gift} onChange={(e) => setGift(e.target.value)} maxLength={200} placeholder="e.g. A kind word from a coworker" className="block w-full rounded-[7px] border border-line bg-sunken px-3 py-2.5 text-sm text-fg placeholder:text-dim focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30" />
           <label htmlFor="heavy" className="mb-1.5 mt-3 block text-sm font-semibold text-soft">What felt heavy, or pulled you away from peace?</label>
-          <input id="heavy" value={heavy} onChange={(e) => setHeavy(e.target.value)} maxLength={200} placeholder="e.g. Worrying about money all afternoon" className="block w-full rounded-[10px] border border-line bg-sunken px-3 py-2.5 text-sm text-fg placeholder:text-dim focus:border-amber focus:outline-none focus:ring-2 focus:ring-amber/30" />
+          <input id="heavy" value={heavy} onChange={(e) => setHeavy(e.target.value)} maxLength={200} placeholder="e.g. Worrying about money all afternoon" className="block w-full rounded-[7px] border border-line bg-sunken px-3 py-2.5 text-sm text-fg placeholder:text-dim focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30" />
           <p className="mt-2 font-mono text-[11px] text-dim">Stays on this device. Never sent anywhere, including to AI.</p>
         </fieldset>
       )}
@@ -326,9 +326,9 @@ function Tonight({ entry, today, onEdit }: { entry: Entry; today: string; onEdit
   const reflected = Boolean(entry.gift || entry.heavy);
   return (
     <section className={`${panel} relative overflow-hidden p-5 sm:p-7`} aria-labelledby="tonight-heading">
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-amber" aria-hidden />
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-accent" aria-hidden />
       <p id="tonight-heading" className={`${eyebrow} flex items-center gap-1.5`}>
-        <Church className="h-3.5 w-3.5 text-amber" aria-hidden /> Look back with God
+        <Church className="h-3.5 w-3.5 text-accent" aria-hidden /> Look back with God
       </p>
       {reflected ? (
         <dl className="mt-3 space-y-3">
@@ -353,11 +353,11 @@ function Tonight({ entry, today, onEdit }: { entry: Entry; today: string; onEdit
       )}
       {isHardDay(entry) && (
         <figure className="mt-5 rounded-xl border border-line bg-sunken p-4">
-          <p className="flex items-center gap-1.5 text-xs font-semibold text-muted"><BookOpen className="h-3.5 w-3.5 text-amber" aria-hidden /> For a hard day</p>
+          <p className="flex items-center gap-1.5 text-xs font-semibold text-muted"><BookOpen className="h-3.5 w-3.5 text-accent" aria-hidden /> For a hard day</p>
           <p className="mt-2 text-[17px] leading-relaxed text-fg">{comfort.text}</p>
           <figcaption className="mt-2 font-mono text-xs text-muted">
             Inspired by {comfort.ref} ·{" "}
-            <a href={passageUrl(comfort)} target="_blank" rel="noopener noreferrer" className="text-amber underline-offset-2 hover:underline">Read it</a>
+            <a href={passageUrl(comfort)} target="_blank" rel="noopener noreferrer" className="text-accent underline-offset-2 hover:underline">Read it</a>
           </figcaption>
         </figure>
       )}
@@ -390,9 +390,9 @@ function TodayDone({ entry, entries, today, faith, onEdit }: { entry: Entry; ent
           <button type="button" onClick={onEdit} className={btn.ghost} aria-label="Edit today's check-in"><Pencil className="h-4 w-4" /></button>
         </div>
         {entry.tags.length > 0 && (
-          <ul className="mt-4 flex flex-wrap gap-1.5">{entry.tags.map((t) => <li key={t} className="rounded-full bg-[#b48cf2]/15 px-2.5 py-1 text-xs font-semibold text-[#d8c4fa]">{TAG_LABEL[t]}</li>)}</ul>
+          <ul className="mt-4 flex flex-wrap gap-1.5">{entry.tags.map((t) => <li key={t} className="rounded-full bg-[#0b677b]/15 px-2.5 py-1 text-xs font-semibold text-accent">{TAG_LABEL[t]}</li>)}</ul>
         )}
-        {entry.note && <p className="mt-4 border-l-2 border-[#b48cf2]/50 pl-3 text-soft">{entry.note}</p>}
+        {entry.note && <p className="mt-4 border-l-2 border-[#0b677b]/50 pl-3 text-soft">{entry.note}</p>}
       </section>
       {faith && <Tonight entry={entry} today={today} onEdit={onEdit} />}
       <NextUp current="moodwise" />
@@ -407,7 +407,7 @@ function TodayDone({ entry, entries, today, faith, onEdit }: { entry: Entry; ent
             const F = e ? FACES[e.mood - 1] : null;
             return (
               <li key={d} className="flex flex-col items-center gap-1.5" aria-label={`${DAY_SHORT[weekday(d)]}: ${e ? MOOD_LABELS[e.mood - 1] : "no check-in"}`}>
-                <span className="flex aspect-square w-full max-w-[52px] items-center justify-center rounded-xl" style={e ? { background: `${MOOD_COLORS[e.mood - 1]}22`, color: MOOD_COLORS[e.mood - 1] } : { border: "1px dashed #22324a" }}>
+                <span className="flex aspect-square w-full max-w-[52px] items-center justify-center rounded-xl" style={e ? { background: `${MOOD_COLORS[e.mood - 1]}22`, color: MOOD_COLORS[e.mood - 1] } : { border: "1px dashed #d5dde6" }}>
                   {F && <F className="h-6 w-6" aria-hidden />}
                 </span>
                 <span className={`font-mono text-[11px] ${d === today ? "text-fg" : "text-dim"}`}>{DAY_SHORT[weekday(d)]}</span>
@@ -461,7 +461,7 @@ function Insights({ entries, today, faith }: { entries: Entry[]; today: string; 
               if (d > today) return <span key={d} />;
               const e = entries.find((x) => x.date === d);
               return (
-                <span key={d} title={`${d}: ${e ? MOOD_LABELS[e.mood - 1] : "no check-in"}`} className={`flex aspect-square items-center justify-center rounded-lg font-mono text-[11px] ${d === today ? "outline outline-1 outline-offset-1 outline-[#b48cf2]" : ""}`} style={e ? { background: HEAT[e.mood - 1], color: e.mood === 5 ? "#1d0b33" : "#e8eef5" } : { border: "1px dashed #22324a", color: "#4b5d75" }}>
+                <span key={d} title={`${d}: ${e ? MOOD_LABELS[e.mood - 1] : "no check-in"}`} className={`flex aspect-square items-center justify-center rounded-lg font-mono text-[11px] ${d === today ? "outline outline-1 outline-offset-1 outline-[#0b677b]" : ""}`} style={e ? { background: HEAT[e.mood - 1], color: e.mood === 5 ? "#1d0b33" : "#0f1b2d" } : { border: "1px dashed #d5dde6", color: "#4b5d75" }}>
                   {Number(d.slice(8))}
                 </span>
               );
@@ -490,11 +490,11 @@ function Insights({ entries, today, faith }: { entries: Entry[]; today: string; 
                   <li key={t.tag}>
                     <div className="flex items-center justify-between text-sm">
                       <span className="font-semibold">{TAG_LABEL[t.tag]}</span>
-                      <span className={`font-mono ${pos ? "text-[#cdb2f7]" : "text-up"}`}>{pos ? "+" : ""}{t.diff.toFixed(1)}</span>
+                      <span className={`font-mono ${pos ? "text-accent" : "text-up"}`}>{pos ? "+" : ""}{t.diff.toFixed(1)}</span>
                     </div>
                     <div className="relative mt-1.5 h-2 rounded-full bg-raised">
                       <span className="absolute inset-y-0 left-1/2 w-px bg-line" aria-hidden />
-                      <span className="absolute inset-y-0 rounded-full" style={{ background: pos ? ACCENT : "#f2846b", width: `${width}%`, left: pos ? "50%" : `${50 - width}%` }} />
+                      <span className="absolute inset-y-0 rounded-full" style={{ background: pos ? ACCENT : "#b23a26", width: `${width}%`, left: pos ? "50%" : `${50 - width}%` }} />
                     </div>
                     <p className="mt-1 font-mono text-[11px] text-dim">{t.withMood} with · {t.withoutMood} without · {t.days} days</p>
                   </li>
@@ -511,7 +511,7 @@ function Insights({ entries, today, faith }: { entries: Entry[]; today: string; 
             {sleep.map((b) => (
               <div key={b.label} className="flex flex-1 flex-col items-center gap-1.5">
                 <span className="font-mono text-xs text-soft">{b.mood === null ? "–" : b.mood.toFixed(1)}</span>
-                <div className="w-full rounded-md" style={{ height: `${b.mood === null ? 4 : (b.mood / 5) * 110}px`, background: b.mood === null ? "#22324a" : HEAT[Math.round(b.mood) - 1] }} />
+                <div className="w-full rounded-md" style={{ height: `${b.mood === null ? 4 : (b.mood / 5) * 110}px`, background: b.mood === null ? "#d5dde6" : HEAT[Math.round(b.mood) - 1] }} />
                 <span className="text-center font-mono text-[11px] text-muted">{b.label}</span>
                 <span className="font-mono text-[10px] text-dim">{b.days}d</span>
               </div>
@@ -522,7 +522,7 @@ function Insights({ entries, today, faith }: { entries: Entry[]; today: string; 
 
       {gifts.length > 0 && (
         <section className={`${panel} p-5 sm:p-6`}>
-          <h2 className="flex items-center gap-2 text-base font-bold"><Church className="h-4 w-4 text-amber" aria-hidden /> Good things you noticed</h2>
+          <h2 className="flex items-center gap-2 text-base font-bold"><Church className="h-4 w-4 text-accent" aria-hidden /> Good things you noticed</h2>
           <p className="mt-1 text-sm text-muted">From your evening reflections. Looking back on these is part of the practice.</p>
           <ul className="mt-4 divide-y divide-hairline">
             {gifts.map((g) => (

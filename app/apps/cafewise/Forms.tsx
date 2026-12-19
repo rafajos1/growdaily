@@ -321,7 +321,7 @@ export function WasteForm({ items, initialItemId, onSubmit, onCancel }: { items:
         <legend className={label}>Why</legend>
         <div className="mt-1.5 flex flex-wrap gap-2">
           {REASONS.map((r) => (
-            <button key={r.id} type="button" aria-pressed={reason === r.id} onClick={() => setReason(r.id)} className={`rounded-full border px-3 py-1.5 text-sm font-semibold transition ${reason === r.id ? "border-[#d9965b] bg-[#d9965b]/15 text-fg" : "border-line text-soft hover:border-[#d9965b]/50"}`}>
+            <button key={r.id} type="button" aria-pressed={reason === r.id} onClick={() => setReason(r.id)} className={`rounded-full border px-3 py-1.5 text-sm font-semibold transition ${reason === r.id ? "border-[#0b677b] bg-[#0b677b]/15 text-fg" : "border-line text-soft hover:border-[#0b677b]/50"}`}>
               {r.label}
             </button>
           ))}

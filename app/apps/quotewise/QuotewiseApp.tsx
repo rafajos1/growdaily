@@ -21,7 +21,7 @@ type Filter = "all" | "quote" | "invoice" | "unpaid";
 
 const STATUS: Record<Status, { label: string; cls: string }> = {
   draft: { label: "Draft", cls: "bg-muted/15 text-muted" },
-  sent: { label: "Sent", cls: "bg-[#8fb3ff]/15 text-[#8fb3ff]" },
+  sent: { label: "Sent", cls: "bg-[#0b677b]/15 text-[#0b677b]" },
   accepted: { label: "Accepted", cls: "bg-down/15 text-down" },
   declined: { label: "Declined", cls: "bg-up/15 text-up" },
   paid: { label: "Paid", cls: "bg-down/15 text-down" },
@@ -134,12 +134,12 @@ export function QuotewiseApp({ intro }: { intro?: ReactNode } = {}) {
         <div className="flex items-center gap-1 sm:gap-3">
           <HomeLink />
           <span className="flex items-center gap-2.5 text-lg font-extrabold tracking-tight sm:text-xl">
-            <span className="h-3 w-3 rounded-full shadow-[0_0_0_4px_rgba(143,179,255,0.15)]" style={{ background: ACCENT }} aria-hidden />
+            <span className="h-3 w-3 rounded-full shadow-[0_0_0_4px_rgba(11,103,123,0.15)]" style={{ background: ACCENT }} aria-hidden />
             Quotewise
           </span>
         </div>
         <div className="ml-auto flex items-center gap-2">
-          <nav aria-label="Quotewise" className="flex gap-1 rounded-[10px] border border-line bg-panel p-1">
+          <nav aria-label="Quotewise" className="flex gap-1 rounded-[7px] border border-line bg-panel p-1">
             {(
               [
                 ["docs", "Quotes"],
@@ -172,7 +172,7 @@ export function QuotewiseApp({ intro }: { intro?: ReactNode } = {}) {
           </p>
         )}
         {examples && !open && (
-          <div className="flex flex-col gap-3 rounded-xl border border-[#8fb3ff]/40 bg-[#8fb3ff]/10 p-4 text-sm text-soft sm:flex-row sm:items-center">
+          <div className="flex flex-col gap-3 rounded-xl border border-[#0b677b]/40 bg-[#0b677b]/10 p-4 text-sm text-soft sm:flex-row sm:items-center">
             <Info className="h-5 w-5 shrink-0" style={{ color: ACCENT }} aria-hidden />
             <p className="flex-1">
               This is an <strong className="text-fg">example handyman business</strong> with a quote and an invoice, so you can see how Quotewise works.
@@ -220,7 +220,7 @@ export function QuotewiseApp({ intro }: { intro?: ReactNode } = {}) {
         ) : (
           <>
             {(!data.profile.business || !data.profile.rate) && (
-              <button type="button" onClick={() => switchTab("business")} className={`${panel} flex w-full items-center gap-3 p-4 text-left text-sm hover:border-[#35507a]`}>
+              <button type="button" onClick={() => switchTab("business")} className={`${panel} flex w-full items-center gap-3 p-4 text-left text-sm hover:border-[#9fb0c2]`}>
                 <Info className="h-5 w-5 shrink-0" style={{ color: ACCENT }} aria-hidden />
                 <span className="flex-1 text-soft">
                   <strong className="text-fg">Add your business name and hourly rate.</strong> They go on every quote, and the AI uses your rate for labor.
@@ -239,7 +239,7 @@ export function QuotewiseApp({ intro }: { intro?: ReactNode } = {}) {
             </section>
             {data.docs.length === 0 ? (
               <div className={`${panel} flex flex-col items-center px-6 py-16 text-center`}>
-                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#8fb3ff]/15" style={{ color: ACCENT }}>
+                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0b677b]/15" style={{ color: ACCENT }}>
                   <FileText className="h-7 w-7" aria-hidden />
                 </span>
                 <h2 className="mt-4 text-lg font-bold">Make your first quote</h2>
@@ -259,7 +259,7 @@ export function QuotewiseApp({ intro }: { intro?: ReactNode } = {}) {
                       ["unpaid", "Unpaid"],
                     ] as const
                   ).map(([id, name]) => (
-                    <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)} className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${filter === id ? "border-[#8fb3ff] bg-[#8fb3ff]/15 text-fg" : "border-line text-soft hover:border-[#8fb3ff]/50"}`}>
+                    <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)} className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${filter === id ? "border-[#0b677b] bg-[#0b677b]/15 text-fg" : "border-line text-soft hover:border-[#0b677b]/50"}`}>
                       {name}
                     </button>
                   ))}
@@ -302,7 +302,7 @@ export function QuotewiseApp({ intro }: { intro?: ReactNode } = {}) {
       </main>
 
       {!open && tab === "docs" && (
-        <button type="button" onClick={create} aria-label="New quote" className="fixed bottom-[calc(20px+env(safe-area-inset-bottom))] right-[max(20px,env(safe-area-inset-right))] z-40 flex h-14 w-14 items-center justify-center rounded-2xl text-[#0b1730] shadow-lg shadow-black/40 sm:hidden" style={{ background: ACCENT }}>
+        <button type="button" onClick={create} aria-label="New quote" className="fixed bottom-[calc(20px+env(safe-area-inset-bottom))] right-[max(20px,env(safe-area-inset-right))] z-40 flex h-14 w-14 items-center justify-center rounded-2xl text-white shadow-lg shadow-black/40 sm:hidden" style={{ background: ACCENT }}>
           <Plus className="h-6 w-6" aria-hidden />
         </button>
       )}
@@ -413,7 +413,7 @@ function Editor({ doc, profile, onBack, onChange, onInvoice, onDelete, onToast }
         <label className="sr-only" htmlFor="doc-status">
           Status
         </label>
-        <select id="doc-status" value={doc.status} onChange={(e) => onChange({ status: e.target.value as Status })} className="rounded-[10px] border border-line bg-sunken px-2 py-1.5 text-sm text-fg">
+        <select id="doc-status" value={doc.status} onChange={(e) => onChange({ status: e.target.value as Status })} className="rounded-[7px] border border-line bg-sunken px-2 py-1.5 text-sm text-fg">
           {statuses.map((s) => (
             <option key={s} value={s}>
               {STATUS[s].label}
@@ -628,7 +628,7 @@ function AiDraft({ profile, onDraft }: { profile: Profile; onDraft: (d: { title:
   };
 
   return (
-    <section className="rounded-2xl border border-[#8fb3ff]/40 bg-[#8fb3ff]/[0.07] p-5 sm:p-6" aria-labelledby="ai-heading">
+    <section className="rounded-2xl border border-[#0b677b]/40 bg-[#0b677b]/[0.07] p-5 sm:p-6" aria-labelledby="ai-heading">
       <h2 id="ai-heading" className="flex items-center gap-2 text-base font-bold">
         <Sparkles className="h-4 w-4" style={{ color: ACCENT }} aria-hidden /> Draft line items with AI
       </h2>

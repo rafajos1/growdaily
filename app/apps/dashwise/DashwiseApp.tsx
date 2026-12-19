@@ -14,7 +14,7 @@ const BAD = "var(--color-up)";
 
 const panel = "min-w-0 rounded-2xl border border-line bg-panel p-4 sm:p-5";
 const label = "text-xs font-semibold uppercase tracking-wider text-muted";
-const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber";
+const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 /** The width of an element in CSS pixels, so charts draw at their real size and text stays readable on phones. */
 function useWidth<T extends HTMLElement>() {
@@ -403,7 +403,7 @@ function Ask() {
     if (q.trim()) void ask(q.trim());
   };
   return (
-    <div className={`${panel} border-[#3a4f2a]`}>
+    <div className={`${panel} border-line`}>
       <h2 className="flex items-center gap-2 font-bold">
         <Sparkles className="h-4 w-4" style={{ color: ACCENT }} aria-hidden /> Ask this data
       </h2>
@@ -418,9 +418,9 @@ function Ask() {
           onChange={(e) => setQ(e.target.value)}
           maxLength={300}
           placeholder="e.g. Which day should we bake fewer croissants?"
-          className={`min-h-11 flex-1 rounded-[10px] border border-line bg-sunken px-3.5 text-base text-fg placeholder:text-dim ${focus}`}
+          className={`min-h-11 flex-1 rounded-[7px] border border-line bg-sunken px-3.5 text-base text-fg placeholder:text-dim ${focus}`}
         />
-        <button type="submit" disabled={busy || !q.trim()} className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] px-4 text-sm font-bold text-[#17220a] disabled:opacity-60 ${focus}`} style={{ background: ACCENT }}>
+        <button type="submit" disabled={busy || !q.trim()} className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-[7px] px-4 text-sm font-bold text-white disabled:opacity-60 ${focus}`} style={{ background: ACCENT }}>
           {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Sparkles className="h-4 w-4" aria-hidden />}
           {busy ? "Thinking…" : "Ask"}
         </button>
@@ -435,7 +435,7 @@ function Ask() {
               setQ(s);
               void ask(s);
             }}
-            className={`rounded-full border border-line px-3 py-1.5 text-xs font-semibold text-soft hover:border-[#4b6b33] hover:text-fg disabled:opacity-60 ${focus}`}
+            className={`rounded-full border border-line px-3 py-1.5 text-xs font-semibold text-soft hover:border-[#9fb0c2] hover:text-fg disabled:opacity-60 ${focus}`}
           >
             {s}
           </button>
@@ -474,7 +474,7 @@ export function DashwiseApp({ intro }: { intro?: ReactNode }) {
       <header className="mt-6">
         <p className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-[0.14em]" style={{ color: ACCENT }}>
           Dashwise
-          <span className="rounded-full px-2 py-0.5 text-[10px] font-bold normal-case tracking-normal text-[#17220a]" style={{ background: ACCENT }}>
+          <span className="rounded-full px-2 py-0.5 text-[10px] font-bold normal-case tracking-normal text-white" style={{ background: ACCENT }}>
             New · Beta
           </span>
         </p>

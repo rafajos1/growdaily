@@ -1,152 +1,272 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, ClipboardCheck } from "lucide-react";
-import { SPRINT_PRICE } from "./build/content";
-import { DashPreview } from "./components/DashPreview";
-import { LogoMark } from "./components/LogoMark";
+import { RETAINERS, usd } from "../lib/offers";
+import { SiteFooter, SiteHeader, START } from "./build/parts";
 
-const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber";
-const btnPrimary = `inline-flex items-center justify-center gap-2 rounded-[10px] bg-amber px-5 py-3 text-sm font-bold text-amber-ink transition hover:bg-amber-hover ${focus}`;
-const CALL = "/build#idea";
-const SPRINT = "/build/spreadsheet-to-dashboard-sprint";
-/** The teardown call books through the sprint page's form, so the right option is already picked. */
-const TEARDOWN = `${SPRINT}#idea`;
+const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+const btn = `inline-flex items-center justify-center rounded-[7px] bg-navy font-semibold text-white transition hover:bg-navy-hover ${focus}`;
+const ghost = `inline-flex items-center justify-center rounded-[7px] border-[1.5px] border-navy font-semibold text-navy transition hover:bg-[#e4ebf1] ${focus}`;
+const gutter = "px-[max(5vw,16px)]";
+const wrap = "mx-auto max-w-[1240px]";
+const h2 = "text-[clamp(30px,3.4vw,44px)] font-bold leading-[1.08]";
 
-/** The sprint in four one-line promises; the full scope and day-by-day plan live on its own page. */
-const SPRINT_POINTS = [
-  "Your key numbers and trend charts, compared with last week",
-  "A \"what changed this week\" summary and plain-English questions",
-  "Private details removed first, plus a 1-page AI and data rulebook",
-  "Done in 5 business days, with about an hour of your time",
+const FRAMEWORK = [
+  {
+    title: "1. Strategic alignment & AI governance",
+    text: "Agree what ships first, who owns it and the few guardrails your AI really needs. No 40-page policy.",
+    icon: (
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0f1b2d" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
+        <circle cx="12" cy="5" r="2.2" />
+        <circle cx="5" cy="18" r="2.2" />
+        <circle cx="19" cy="18" r="2.2" />
+        <path d="M12 7.5v4M5 15.5v-2h14v2M12 11.5v2" />
+      </svg>
+    ),
+  },
+  {
+    title: "2. Scaled agile & release execution",
+    text: "Two-week sprints, one owner for each piece, a clean Jira or Azure DevOps board and a one-page Friday status for you.",
+    icon: (
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0f1b2d" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <path d="M17 8a6 6 0 1 0 1 6" />
+        <path d="M18 4v4h-4" />
+        <path d="M13 19h7M17 16l3 3-3 3" />
+      </svg>
+    ),
+  },
+  {
+    title: "3. AI-augmented delivery & metrics",
+    text: "Agents that help groom the backlog and flag risk early, plus a few numbers that show whether the launch is on track.",
+    icon: (
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0f1b2d" strokeWidth="1.6" strokeLinejoin="round" aria-hidden>
+        <rect x="6" y="6" width="12" height="12" rx="2" />
+        <path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" />
+        <text x="12" y="14.3" fontSize="6" fontFamily="inherit" fontWeight="700" fill="#0f1b2d" stroke="none" textAnchor="middle">
+          AI
+        </text>
+      </svg>
+    ),
+  },
 ];
 
-/**
- * The home page has one job: get a visitor to try the demo or book the free call.
- * Five blocks only: hero, the Dashwise sample, the sprint, a short founder note and the call.
- * The apps, the three steps, the governance scorecard and the free guides live on /build,
- * /build/ai-governance and /learn.
- */
+const FAMILIAR = [
+  "Your AI pilot worked in the demo and never reached real users.",
+  "The launch date keeps moving and nobody can say why.",
+  "Scope grows every week. The budget doesn't.",
+  "Your developers are busy, but no one owns the finish line.",
+  "Your vendor and your team point at each other when things slip.",
+  "You're the founder, and you've become the project manager by default.",
+];
+
+const COMPARE: { row: string; me: string; hire: string; agency: string }[] = [
+  { row: "Cost", me: "From $6,000 a month", hire: "About $206K a year in base pay, plus benefits", agency: "Often $150 to $300 an hour" },
+  { row: "Commitment", me: "Month to month", hire: "Permanent headcount", agency: "Fixed contract" },
+  { row: "Who leads", me: "A director who has run multi-million-dollar programs", hire: "Whoever you can recruit", agency: "Often a junior PM on their side" },
+  { row: "Your team after", me: "Runs it themselves", hire: "Depends on that one person", agency: "Often stays dependent on them" },
+];
+
+const PROOF = [
+  { stat: "1 to 14", text: "Agile pods scaled on a major healthcare system's data mesh and Databricks modernization at Blueprint Technologies." },
+  { stat: "1 to 6", text: "Delivery pods grown as Director of Technical Delivery at a leading clean energy company." },
+  { stat: "4 to ~30", text: "Users of Optimus, the Azure DevOps agile agent on MCP that I built." },
+];
+
+/** The home page, built from the December 2026 homepage mockup: fractional AI and agile delivery leadership. */
 export function HomePage() {
   return (
-    <div className="px-[max(16px,env(safe-area-inset-left))]">
-      <header className="mx-auto flex h-16 max-w-6xl items-center justify-between sm:h-20">
-        <Link href="/" className="flex items-center gap-2.5 text-xl font-extrabold tracking-tight">
-          <LogoMark className="h-8 w-8" />
-          GrowDaily
-        </Link>
-        <nav className="flex items-center text-sm font-semibold text-muted sm:gap-1">
-          <Link href="/build" className="rounded-lg px-2 py-2 hover:text-fg sm:px-3">Services</Link>
-          <Link href="/apps/governwise" className="rounded-lg px-2 py-2 hover:text-fg sm:px-3">AI kit</Link>
-          <Link href="/learn" className="hidden rounded-lg px-3 py-2 hover:text-fg sm:block">Learn</Link>
-          <Link href="/about" className="hidden rounded-lg px-3 py-2 hover:text-fg md:block">About</Link>
-          <Link href={CALL} className="ml-1 rounded-lg bg-amber/15 px-2.5 py-2 text-amber hover:bg-amber/25 sm:px-3">Free call</Link>
-        </nav>
-      </header>
+    <div className="text-[17px] leading-[1.55]">
+      <SiteHeader home />
 
-      <main className="mx-auto max-w-6xl">
-        <section className="pb-10 pt-4 sm:pb-20 sm:pt-10 lg:pt-20">
-          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-3 py-1 font-mono text-xs text-muted">
-            <span className="h-1.5 w-1.5 rounded-full bg-down" aria-hidden />
-            AI for businesses and nonprofits, with guardrails
-          </p>
-          <h1 className="mt-4 max-w-[18ch] text-4xl font-extrabold leading-[1.04] tracking-[-0.035em] [text-wrap:balance] sm:mt-6 sm:text-6xl lg:text-7xl">
-            Get answers from your numbers. <span className="text-amber">Without leaking your data.</span>
-          </h1>
-          <p className="mt-4 max-w-[58ch] text-base text-soft sm:mt-6 sm:text-xl">
-            Ask your spreadsheets questions in plain English and see what changed this week, without pasting private data into free AI tools. Set up in 5 business days by someone who spent years leading Databricks and data projects for large companies.
-          </p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 sm:mt-8">
-            <Link href={TEARDOWN} className={btnPrimary}>
-              Book a free CSV teardown <ArrowRight className="h-4 w-4" aria-hidden />
-            </Link>
-            <Link href="/apps/dashwise" className={`rounded text-sm font-semibold text-amber hover:underline ${focus}`}>
-              Or try the live demo
-            </Link>
+      <main>
+        <section id="top" className={`${gutter} py-[clamp(36px,5vw,72px)]`}>
+          <div className={`${wrap} flex flex-wrap items-center gap-10`}>
+            <div className="flex flex-[1_1_440px] flex-col gap-6">
+              <h1 className="text-[clamp(44px,5.6vw,68px)] font-extrabold leading-[1.08]">
+                Scale Agile.
+                <br />
+                Accelerate AI.
+                <br />
+                Fractionally.
+              </h1>
+              <p className="max-w-[30em] text-xl text-soft">Embed executive SAFe and AI delivery leadership without the full-time overhead.</p>
+              <div className="flex flex-wrap gap-3.5">
+                <a href="#framework" className={`${btn} min-h-[52px] px-[22px]`}>
+                  Explore the framework
+                </a>
+                <Link href={START} className={`${ghost} min-h-[52px] px-[22px]`}>
+                  Schedule an intro
+                </Link>
+              </div>
+              <p className="text-sm text-muted">Rafael Abreu · Director of Technical Delivery · SAFe 6 Enterprise Leadership · Microsoft 365 Copilot and Claude</p>
+            </div>
+            <div className="mx-auto max-w-[480px] flex-[1_1_340px]">
+              <svg viewBox="0 0 400 440" className="block h-auto w-full" role="img" aria-label="Three stacked layers: Strategy and Governance on top, Scaled Agile Execution in the middle, AI Delivery Engine at the base">
+                <g stroke="#19a7c2" strokeWidth="1.5" strokeLinejoin="round">
+                  <polygon points="40,330 200,410 200,428 40,348" fill="#0a1422" />
+                  <polygon points="200,410 360,330 360,348 200,428" fill="#13223a" />
+                  <polygon points="200,250 360,330 200,410 40,330" fill="#0f1b2d" />
+                  <polygon points="60,230 200,300 200,318 60,248" fill="#148da5" />
+                  <polygon points="200,300 340,230 340,248 200,318" fill="#19a7c2" />
+                  <polygon points="200,160 340,230 200,300 60,230" fill="#5d6c82" />
+                  <polygon points="90,130 200,185 200,201 90,146" fill="#2a384f" />
+                  <polygon points="200,185 310,130 310,146 200,201" fill="#344460" />
+                  <polygon points="200,75 310,130 200,185 90,130" fill="#3b4b66" />
+                </g>
+                <g fill="#fff" fontSize="17" fontWeight="600" textAnchor="middle">
+                  <text x="200" y="125">Strategy &amp;</text>
+                  <text x="200" y="146">Governance</text>
+                  <text x="200" y="226">Scaled Agile</text>
+                  <text x="200" y="247">Execution</text>
+                  <text x="200" y="353">AI Delivery</text>
+                  <text x="200" y="374">Engine</text>
+                </g>
+              </svg>
+            </div>
           </div>
-          <p className="mt-3 text-sm text-muted">Free, 20 minutes, and no sales pitch. We look at one of your exports together, using a sample or anonymized file, not real customer or donor records.</p>
         </section>
 
-        <DashPreview />
-
-        <section id="sprint" aria-labelledby="sprint-heading" className="scroll-mt-8 pb-10 sm:pb-20">
-          <div className="rounded-2xl border border-amber/40 bg-panel p-5 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted">Start here</p>
-              <span className="rounded-full bg-amber/15 px-2.5 py-0.5 font-mono text-xs font-bold text-amber">${SPRINT_PRICE.flat} flat</span>
+        <section id="framework" aria-labelledby="framework-heading" className={`${gutter} scroll-mt-6 pb-[clamp(48px,6vw,88px)] pt-[clamp(28px,4vw,56px)]`}>
+          <div className={wrap}>
+            <h2 id="framework-heading" className="text-[clamp(28px,3vw,38px)] font-bold leading-[1.08]">
+              Leadership framework
+            </h2>
+            <div className="mt-7 grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-6">
+              {FRAMEWORK.map((f) => (
+                <div key={f.title} className="flex flex-col gap-3.5">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-[7px] bg-raised">{f.icon}</div>
+                  <div className="flex-1 rounded-[7px] border border-line bg-panel p-[22px]">
+                    <h3 className="text-xl font-semibold leading-[1.15]">{f.title}</h3>
+                    <p className="mt-2.5 text-base text-soft">{f.text}</p>
+                  </div>
+                </div>
+              ))}
             </div>
-            <h2 id="sprint-heading" className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">Spreadsheet-to-Dashboard Sprint</h2>
-            <p className="mt-2 max-w-[60ch] text-soft">Stop spending hours every week turning spreadsheets into a report. We turn the exports you already pull into your own AI dashboard.</p>
-            <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
-              {SPRINT_POINTS.map((x) => (
-                <li key={x} className="flex gap-2.5 text-sm text-soft">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-amber" aria-hidden />
+          </div>
+        </section>
+
+        <section aria-labelledby="familiar-heading" className={`${gutter} bg-navy py-[clamp(40px,6vw,88px)] text-[#e6edf3]`}>
+          <div className={`${wrap} flex flex-wrap gap-10`}>
+            <div className="flex-[1_1_300px]">
+              <h2 id="familiar-heading" className={`${h2} text-white`}>
+                Sound familiar?
+              </h2>
+              <p className="mt-4 max-w-[24em] text-navy-soft">None of this means your team is weak. It means nobody owns getting it shipped. That&apos;s what I fix.</p>
+            </div>
+            <ul className="grid flex-[2_1_520px] grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-x-9">
+              {FAMILIAR.map((x) => (
+                <li key={x} className="border-t border-navy-line py-4">
                   {x}
                 </li>
               ))}
             </ul>
-            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-              <Link href={SPRINT} className={btnPrimary}>
-                See the sprint <ArrowRight className="h-4 w-4" aria-hidden />
-              </Link>
-              <span className="text-sm text-muted">
-                The full ${SPRINT_PRICE.flat} counts toward AI governance if you book within {SPRINT_PRICE.creditDays} days.
-              </span>
+          </div>
+        </section>
+
+        <section id="retainers" aria-labelledby="retainers-heading" className={`${gutter} scroll-mt-6 py-[clamp(40px,6vw,88px)]`}>
+          <div className={wrap}>
+            <h2 id="retainers-heading" className={h2}>
+              Two ways to work together
+            </h2>
+            <div className="mt-8 grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-6">
+              {RETAINERS.map((r) => (
+                <div key={r.id} className="flex flex-col gap-3.5 rounded-xl border border-line bg-panel p-8">
+                  <h3 className="text-[26px] font-bold leading-[1.1]">{r.name}</h3>
+                  <p className="text-[15px] font-semibold text-accent">{r.terms}</p>
+                  <p className="text-soft">{r.text}</p>
+                  <p className="mt-auto pt-2 text-3xl font-extrabold">
+                    From {usd(r.fromUsd)} <span className="text-[15px] font-normal text-muted">{r.unit}</span>
+                  </p>
+                  <Link href={START} className={`${btn} min-h-[52px] px-5 text-center`}>
+                    Book consultation
+                  </Link>
+                </div>
+              ))}
             </div>
           </div>
-          <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-            <Link href="/apps/governwise" className={`inline-flex items-center gap-1.5 rounded font-semibold text-soft hover:text-fg hover:underline ${focus}`}>
-              <ClipboardCheck className="h-4 w-4 text-amber" aria-hidden /> The safety layer: build your free AI governance kit
-            </Link>
-            <Link href="/build#work" className={`inline-flex items-center gap-1.5 rounded font-semibold text-soft hover:text-fg hover:underline ${focus}`}>
-              More apps we&apos;ve built <ArrowRight className="h-4 w-4" aria-hidden />
-            </Link>
-            <Link href="/start" className={`inline-flex items-center gap-1.5 rounded font-semibold text-soft hover:text-fg hover:underline ${focus}`}>
-              Chat with Ivy: see if our AI governance workshop fits your team <ArrowRight className="h-4 w-4" aria-hidden />
-            </Link>
+        </section>
+
+        <section aria-labelledby="compare-heading" className={`${gutter} pb-[clamp(48px,6vw,88px)]`}>
+          <div className={wrap}>
+            <h2 id="compare-heading" className={`${h2} max-w-[18em]`}>
+              Why fractional beats a hire or an agency
+            </h2>
+            <div className="mt-7 overflow-x-auto rounded-xl border border-line bg-panel" tabIndex={0} role="region" aria-labelledby="compare-heading">
+              <table className="w-full min-w-[620px] border-separate border-spacing-0 text-left text-base [&_td]:border-b [&_td]:border-line [&_td]:px-3 [&_td]:py-3.5 [&_td]:align-top [&_th]:border-b [&_th]:border-line [&_th]:px-3 [&_th]:py-3.5 [&_th]:align-top [&_tr:last-child_td]:border-b-0 [&_tr:last-child_th]:border-b-0">
+                <thead>
+                  <tr>
+                    <td className="w-[22%]" />
+                    <th scope="col" className="w-[26%] bg-navy font-bold text-white">
+                      Fractional (me)
+                    </th>
+                    <th scope="col" className="w-[26%] font-bold">
+                      Full-time hire
+                    </th>
+                    <th scope="col" className="w-[26%] font-bold">
+                      Agency
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {COMPARE.map((c) => (
+                    <tr key={c.row}>
+                      <th scope="row" className="font-medium text-muted">
+                        {c.row}
+                      </th>
+                      <td className="bg-teal-tint font-semibold">{c.me}</td>
+                      <td>{c.hire}</td>
+                      <td>{c.agency}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </section>
 
-        <section aria-labelledby="me-heading" className="pb-10 sm:pb-20">
-          <div className="max-w-3xl">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted">Hi, I&apos;m Rafael</p>
-            <h2 id="me-heading" className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">Big-company data work, sized for you</h2>
-            <p className="mt-3 text-base leading-relaxed text-soft sm:text-lg">
-              I&apos;ve been in technology leadership since 2003, and for about six years I&apos;ve led AI and cloud data platform work for large organizations, including Databricks modernization for a healthcare client whose program grew from 1 to 14 agile teams. Now I bring that same care with private data to businesses, nonprofits and churches.
-            </p>
-            <Link href="/about" className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-amber hover:underline">
-              More about me <ArrowRight className="h-4 w-4" aria-hidden />
-            </Link>
+        <section id="about" aria-labelledby="about-heading" className={`${gutter} scroll-mt-6 bg-navy py-[clamp(40px,6vw,88px)] text-[#e6edf3]`}>
+          <div className={`${wrap} flex flex-wrap items-start gap-10`}>
+            <Image
+              src="/rafael-abreu-portrait.jpg"
+              alt="Rafael Abreu, founder of GrowDaily"
+              width={1000}
+              height={1500}
+              sizes="300px"
+              className="aspect-[4/5] w-[300px] max-w-full flex-[0_1_300px] rounded-xl bg-[#22324b] object-cover object-[50%_22%]"
+            />
+            <div className="flex-[1_1_480px]">
+              <h2 id="about-heading" className={`${h2} max-w-[16em] text-white`}>
+                I&apos;ve done this at scale. Now I do it for you.
+              </h2>
+              <div className="mt-8 grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-7">
+                {PROOF.map((p) => (
+                  <div key={p.stat}>
+                    <p className="text-[46px] font-extrabold leading-none text-teal-bright">{p.stat}</p>
+                    <p className="mt-2.5 text-base text-navy-soft">{p.text}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-7 text-base font-semibold text-white">SAFe 6 certified (Enterprise Leadership) · Trained on Microsoft 365 Copilot, Claude and Databricks GenAI · AI agents taken from pilot to production at enterprise scale</p>
+              <p className="mt-5 max-w-[44em] text-navy-soft">Technology leader since 2000. I&apos;ve worked with CEOs, CTOs and CIOs on multi-million-dollar programs. Bilingual in English and Spanish.</p>
+            </div>
           </div>
         </section>
 
-        <section className="pb-16 sm:pb-24">
-          <div className="rounded-2xl border border-amber/30 bg-amber/[0.05] p-5 sm:p-10">
-            <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">See your numbers in a dashboard, free</h2>
-            <p className="mt-2 max-w-[56ch] text-muted">A free 20-minute look at one of your exports, with no sales pitch. Bring a sample or anonymized spreadsheet and we&apos;ll show you what it could answer, and tell you honestly whether the sprint fits.</p>
-            <Link href={TEARDOWN} className={`${btnPrimary} mt-6`}>
-              Book a free CSV teardown <ArrowRight className="h-4 w-4" aria-hidden />
+        <section id="book" aria-labelledby="book-heading" className={`${gutter} py-[clamp(48px,7vw,104px)] text-center`}>
+          <h2 id="book-heading" className="mx-auto max-w-[16em] text-[clamp(30px,4vw,48px)] font-extrabold leading-[1.08]">
+            Tell me what&apos;s stuck. You&apos;ll know quickly if I can help.
+          </h2>
+          <div className="mt-7 flex flex-wrap justify-center gap-3.5">
+            <Link href={START} className={`${btn} min-h-14 px-7`}>
+              Book a free 20-minute call
             </Link>
           </div>
+          <p className="mt-3.5 text-sm text-muted">A few quick questions with Ivy, my intake assistant, then I reply to find a time. No pitch deck, no pressure.</p>
         </section>
       </main>
 
-      <footer className="mx-auto max-w-6xl border-t border-hairline py-8 text-sm text-muted">
-        <nav aria-label="More from GrowDaily" className="flex flex-wrap gap-x-6 gap-y-2">
-          <Link href={SPRINT} className="hover:text-fg">Spreadsheet-to-Dashboard Sprint</Link>
-          <Link href="/apps/governwise" className="hover:text-fg">Free AI governance kit</Link>
-          <Link href="/build/ai-governance" className="hover:text-fg">AI governance</Link>
-          <Link href="/build#work" className="hover:text-fg">Our apps</Link>
-          <Link href="/learn" className="hover:text-fg">Free guides</Link>
-          <Link href="/build" className="hover:text-fg">Services</Link>
-          <Link href="/build/businesses" className="hover:text-fg">For businesses</Link>
-          <Link href="/build/nonprofits" className="hover:text-fg">For nonprofits</Link>
-          <Link href="/build/churches" className="hover:text-fg">For churches</Link>
-          <Link href="/faith" className="hover:text-fg">Faith</Link>
-          <Link href="/about" className="hover:text-fg">About</Link>
-          <a href="mailto:hello@growdaily.ai" className="hover:text-fg">Contact: hello@growdaily.ai</a>
-          <Link href="/privacy" className="hover:text-fg">Privacy</Link>
-        </nav>
-        <p className="mt-4 font-mono text-xs text-dim">© {new Date().getFullYear()} GrowDaily</p>
-      </footer>
+      <div className={gutter}>
+        <SiteFooter home />
+      </div>
     </div>
   );
 }

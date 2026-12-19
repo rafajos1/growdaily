@@ -185,12 +185,12 @@ export function CafewiseApp({ intro }: { intro?: ReactNode } = {}) {
         <div className="flex items-center gap-1 sm:gap-3">
           <HomeLink />
           <span className="flex items-center gap-2.5 text-lg font-extrabold tracking-tight sm:text-xl">
-            <span className="h-3 w-3 rounded-full shadow-[0_0_0_4px_rgba(217,150,91,0.15)]" style={{ background: ACCENT }} aria-hidden />
+            <span className="h-3 w-3 rounded-full shadow-[0_0_0_4px_rgba(11,103,123,0.15)]" style={{ background: ACCENT }} aria-hidden />
             Cafewise
           </span>
         </div>
         <div className="ml-auto flex items-center gap-2">
-          <nav aria-label="Cafewise" className="flex gap-1 rounded-[10px] border border-line bg-panel p-1">
+          <nav aria-label="Cafewise" className="flex gap-1 rounded-[7px] border border-line bg-panel p-1">
             {TABS.map((t) => (
               <button
                 key={t.id}
@@ -224,7 +224,7 @@ export function CafewiseApp({ intro }: { intro?: ReactNode } = {}) {
           </p>
         )}
         {examples && (
-          <div className="flex flex-col gap-3 rounded-xl border border-[#d9965b]/40 bg-[#d9965b]/10 p-4 text-sm text-soft sm:flex-row sm:items-center">
+          <div className="flex flex-col gap-3 rounded-xl border border-[#0b677b]/40 bg-[#0b677b]/10 p-4 text-sm text-soft sm:flex-row sm:items-center">
             <Info className="h-5 w-5 shrink-0" style={{ color: ACCENT }} aria-hidden />
             <p className="flex-1">
               This is an <strong className="text-fg">example café</strong> with three weeks of counts, deliveries and waste, so you can see how Cafewise works. Prices are illustrative.
@@ -251,7 +251,7 @@ export function CafewiseApp({ intro }: { intro?: ReactNode } = {}) {
           <div className={`${panel} h-64 animate-pulse`} aria-busy="true" aria-label="Loading" />
         ) : data.items.length === 0 ? (
           <div className={`${panel} flex flex-col items-center px-6 py-16 text-center`}>
-            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#d9965b]/15" style={{ color: ACCENT }}>
+            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0b677b]/15" style={{ color: ACCENT }}>
               <Coffee className="h-7 w-7" aria-hidden />
             </span>
             <h2 className="mt-4 text-lg font-bold">Add what you keep in stock</h2>
@@ -285,7 +285,7 @@ export function CafewiseApp({ intro }: { intro?: ReactNode } = {}) {
         type="button"
         onClick={add}
         aria-label={tab === "drinks" ? "New drink" : "New item"}
-        className="fixed bottom-[calc(20px+env(safe-area-inset-bottom))] right-[max(20px,env(safe-area-inset-right))] z-40 flex h-14 w-14 items-center justify-center rounded-2xl text-[#2a1606] shadow-lg shadow-black/40 sm:hidden"
+        className="fixed bottom-[calc(20px+env(safe-area-inset-bottom))] right-[max(20px,env(safe-area-inset-right))] z-40 flex h-14 w-14 items-center justify-center rounded-2xl text-white shadow-lg shadow-black/40 sm:hidden"
         style={{ background: ACCENT }}
       >
         <Plus className="h-6 w-6" aria-hidden />
@@ -441,7 +441,7 @@ function CountInput({ id, value, onCommit }: { id: string; value: number; onComm
     <input
       id={id}
       inputMode="decimal"
-      className="h-10 w-16 rounded-[10px] border border-line bg-sunken text-center font-mono text-base text-fg"
+      className="h-10 w-16 rounded-[7px] border border-line bg-sunken text-center font-mono text-base text-fg"
       value={text}
       onChange={(e) => setText(e.target.value)}
       onBlur={commit}
@@ -617,7 +617,7 @@ function DrinksView({ data, onEdit, onAdd, onTarget }: { data: CafeData; onEdit:
         </p>
         <label className="flex items-center gap-2 text-sm font-semibold">
           Target
-          <select value={data.targetCost} onChange={(e) => onTarget(Number(e.target.value))} className="rounded-[10px] border border-line bg-sunken px-2 py-1.5 text-fg">
+          <select value={data.targetCost} onChange={(e) => onTarget(Number(e.target.value))} className="rounded-[7px] border border-line bg-sunken px-2 py-1.5 text-fg">
             {TARGETS.map((t) => (
               <option key={t} value={t}>
                 {Math.round(t * 100)}%

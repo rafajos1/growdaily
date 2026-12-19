@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, MessageSquare, Sparkles, Table } from "lucide-react";
 import { buildDays, CAFE_NAME, insights, money, pct, weekTotals } from "../../lib/dashwise/data";
 
-const ACCENT = "#a3d35c";
+const ACCENT = "#0b677b";
 const BAR = "#bd8526";
 
 /** Home page band: a static preview of the Dashwise sample dashboard, drawn from the same fictional data. */
@@ -28,7 +28,7 @@ export function DashPreview() {
         <div>
           <p className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-[0.14em]" style={{ color: ACCENT }}>
             AI dashboards
-            <span className="rounded-full px-2 py-0.5 text-[10px] font-bold normal-case tracking-normal text-[#17220a]" style={{ background: ACCENT }}>
+            <span className="rounded-full px-2 py-0.5 text-[10px] font-bold normal-case tracking-normal text-white" style={{ background: ACCENT }}>
               New · Beta
             </span>
           </p>
@@ -49,7 +49,7 @@ export function DashPreview() {
           <div className="mt-7 hidden flex-wrap items-center gap-x-5 gap-y-3 sm:flex">
             <Link
               href="/apps/dashwise"
-              className="inline-flex items-center gap-2 rounded-[10px] px-5 py-3 text-sm font-bold text-[#17220a] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber"
+              className="inline-flex items-center gap-2 rounded-[7px] px-5 py-3 text-sm font-bold text-white transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               style={{ background: ACCENT }}
             >
               Try the live demo <ArrowRight className="h-4 w-4" aria-hidden />
@@ -63,7 +63,7 @@ export function DashPreview() {
         <Link
           href="/apps/dashwise"
           aria-label={`Open the Dashwise demo: ${CAFE_NAME}, sample data`}
-          className="group block min-w-0 rounded-2xl border border-line bg-sunken p-4 transition hover:border-[#4b6b33] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber sm:p-5"
+          className="group block min-w-0 rounded-2xl border border-line bg-sunken p-4 transition hover:border-[#9fb0c2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:p-5"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-sm font-bold">{CAFE_NAME}: this week</p>

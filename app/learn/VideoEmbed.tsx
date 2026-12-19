@@ -9,7 +9,7 @@ import { Play } from "lucide-react";
  */
 export function VideoEmbed({ id, title, creator, channelUrl, note }: { id: string; title: string; creator: string; channelUrl: string; note?: string }) {
   const [playing, setPlaying] = useState(false);
-  const creditLink = "font-semibold text-amber underline-offset-2 hover:underline";
+  const creditLink = "font-semibold text-accent underline-offset-2 hover:underline";
   return (
     <figure className="overflow-hidden rounded-2xl border border-line bg-panel">
       <div className="relative aspect-video w-full bg-sunken">
@@ -27,7 +27,7 @@ export function VideoEmbed({ id, title, creator, channelUrl, note }: { id: strin
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" className="h-full w-full object-cover opacity-80 transition group-hover:opacity-100" loading="lazy" />
             <span className="absolute inset-0 flex items-center justify-center">
-              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-amber text-amber-ink shadow-xl shadow-black/40 transition group-hover:scale-105">
+              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-accent text-accent-ink shadow-xl shadow-black/40 transition group-hover:scale-105">
                 <Play className="ml-1 h-7 w-7" aria-hidden />
               </span>
             </span>

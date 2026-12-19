@@ -11,14 +11,14 @@ export const metadata: Metadata = pageMetadata({
   title: "Moodwise: Free Private Mood Tracker · GrowDaily",
   description: about.description,
   path: about.path,
-  image: ogImage("Moodwise", "Free Private Mood Tracker", "#b48cf2"),
+  image: ogImage("Moodwise", "Free Private Mood Tracker", "#0b677b"),
 });
 
 export default function Page() {
   return (
     <>
       <MoodwiseApp intro={<ProblemLine content={about} />} />
-      <AppAbout content={about} accent="#b48cf2" />
+      <AppAbout content={about} accent="#0b677b" />
     </>
   );
 }

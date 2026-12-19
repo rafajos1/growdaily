@@ -65,7 +65,7 @@ export function FloorPlan({ rooms, mode, statusFor, selectedId, onSelect, onChan
     >
       <defs>
         <pattern id="grid" width={U} height={U} patternUnits="userSpaceOnUse">
-          <path d={`M ${U} 0 L 0 0 0 ${U}`} fill="none" stroke="#1b293b" strokeWidth="0.5" />
+          <path d={`M ${U} 0 L 0 0 0 ${U}`} fill="none" stroke="#dfe6ed" strokeWidth="0.5" />
         </pattern>
       </defs>
       <rect width={GRID_W * U} height={GRID_H * U} fill="url(#grid)" />
@@ -73,7 +73,7 @@ export function FloorPlan({ rooms, mode, statusFor, selectedId, onSelect, onChan
         const room = live && live.id === original.id ? live : original;
         const st = statusFor?.(room);
         const selected = room.id === selectedId;
-        const fill = st?.state === "busy" ? "#f2846b" : st?.state === "pending" ? "#f2b54b" : room.color;
+        const fill = st?.state === "busy" ? "#c2452e" : st?.state === "pending" ? "#b7791f" : room.color;
         const fillOpacity = st ? (st.state === "free" ? 0.12 : 0.35) : 0.22;
         const x = room.x * U;
         const y = room.y * U;
@@ -89,20 +89,20 @@ export function FloorPlan({ rooms, mode, statusFor, selectedId, onSelect, onChan
             aria-label={`${room.name}, seats ${room.capacity}${st ? `, ${st.label}` : ""}${mode === "edit" ? ". Arrow keys move it, Shift and arrow keys resize it." : ""}`}
             onPointerDown={(e) => begin(e, original, "move")}
             onKeyDown={(e) => key(e, original)}
-            className="cursor-pointer outline-none [&:focus-visible>rect:first-child]:stroke-[#e8eef5]"
+            className="cursor-pointer outline-none [&:focus-visible>rect:first-child]:stroke-[#0f1b2d]"
             style={mode === "edit" ? { cursor: drag ? "grabbing" : "grab" } : undefined}
           >
-            <rect x={x + 0.6} y={y + 0.6} width={w - 1.2} height={h - 1.2} rx="2" fill={fill} fillOpacity={fillOpacity} stroke={selected ? "#e8eef5" : st?.state === "busy" ? "#f2846b" : st?.state === "pending" ? "#f2b54b" : room.color} strokeWidth={selected ? 1.4 : 0.8} strokeDasharray={st?.state === "pending" ? "3 2" : undefined} />
-            <text x={x + w / 2} y={y + h / 2 - (h > 26 ? fontSize * 0.4 : -fontSize * 0.35)} textAnchor="middle" fontSize={fontSize} fontWeight="700" fill="#e8eef5" fontFamily="var(--font-manrope), sans-serif" pointerEvents="none">
+            <rect x={x + 0.6} y={y + 0.6} width={w - 1.2} height={h - 1.2} rx="2" fill={fill} fillOpacity={fillOpacity} stroke={selected ? "#0f1b2d" : st?.state === "busy" ? "#c2452e" : st?.state === "pending" ? "#b7791f" : room.color} strokeWidth={selected ? 1.4 : 0.8} strokeDasharray={st?.state === "pending" ? "3 2" : undefined} />
+            <text x={x + w / 2} y={y + h / 2 - (h > 26 ? fontSize * 0.4 : -fontSize * 0.35)} textAnchor="middle" fontSize={fontSize} fontWeight="700" fill="#0f1b2d" fontFamily="var(--font-inter), sans-serif" pointerEvents="none">
               {room.name}
             </text>
             {h > 26 && (
-              <text x={x + w / 2} y={y + h / 2 + fontSize * 1.1} textAnchor="middle" fontSize={Math.max(3.2, fontSize * 0.75)} fill={st?.state === "busy" ? "#f9b8a8" : st?.state === "pending" ? "#f6c56d" : "#8a9bb2"} fontFamily="var(--font-manrope), sans-serif" pointerEvents="none">
+              <text x={x + w / 2} y={y + h / 2 + fontSize * 1.1} textAnchor="middle" fontSize={Math.max(3.2, fontSize * 0.75)} fill={st?.state === "busy" ? "#9c2f1d" : st?.state === "pending" ? "#7a4f00" : "#556273"} fontFamily="var(--font-inter), sans-serif" pointerEvents="none">
                 {st ? st.label : `${room.capacity} seats`}
               </text>
             )}
             {mode === "edit" && selected && (
-              <rect x={x + w - 5} y={y + h - 5} width={5} height={5} rx="1" fill="#e8eef5" style={{ cursor: "nwse-resize" }} onPointerDown={(e) => begin(e, original, "resize")} aria-hidden />
+              <rect x={x + w - 5} y={y + h - 5} width={5} height={5} rx="1" fill="#0f1b2d" style={{ cursor: "nwse-resize" }} onPointerDown={(e) => begin(e, original, "resize")} aria-hidden />
             )}
           </g>
         );

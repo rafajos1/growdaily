@@ -2,17 +2,18 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import { faqSchema, ogImage, pageMetadata, SITE_URL } from "../../lib/seo";
+import { RETAINERS } from "../../lib/offers";
 import { JsonLd } from "../components/JsonLd";
 import { AUDIENCES, BUILD_FAQS, CASES, SERVICES } from "./content";
-import { BuildFooter, BuildHeader, btnPrimary, btnSecondary, CaseCard, eyebrow, Faqs, HowItWorks, IdeaSection, ServicesSection } from "./parts";
+import { BuildFooter, BuildHeader, btnPrimary, btnSecondary, CaseCard, eyebrow, Faqs, HowItWorks, IdeaSection, ServicesSection, START } from "./parts";
 
-const DESCRIPTION = "AI governance for businesses and nonprofits: find the AI tools in use, set clear rules and train your team, then put AI to work with workshops and guided builds.";
+const DESCRIPTION = "Fractional AI and agile delivery leadership: a senior delivery lead on a monthly retainer, or an interim lead to get one stalled AI or software launch shipped. Plus fixed-scope sprints, workshops and builds.";
 
 export const metadata: Metadata = pageMetadata({
-  title: "AI Governance, Training & AI Apps · GrowDaily",
+  title: "Services: Fractional AI & Agile Delivery Leadership · GrowDaily",
   description: DESCRIPTION,
   path: "/build",
-  image: ogImage("Get answers from your numbers. Keep your data safe.", "Answers from your data · AI governance · Workshops · Custom apps"),
+  image: ogImage("Senior delivery leadership, part time.", "Fractional delivery lead · Interim launch lead · Fixed-scope work"),
 });
 
 const serviceSchema = {
@@ -21,12 +22,15 @@ const serviceSchema = {
   name: "GrowDaily",
   url: `${SITE_URL}/build`,
   description: DESCRIPTION,
-  serviceType: ["AI governance", "Guided AI app building", "AI training", "AI consulting", "AI app development", "AI app maintenance"],
-  knowsAbout: ["AI governance", "AI policy", "Shadow AI", "AI training for teams", "AI consulting", "AI app development", "AI chatbots for websites", "AI tools for nonprofits", "Custom web apps"],
+  serviceType: ["Fractional delivery leadership", "Interim program leadership", "Agile coaching", "AI delivery", "AI training", "AI consulting", "AI app development", "AI governance"],
+  knowsAbout: ["Agile delivery", "Scaled Agile Framework (SAFe)", "AI pilots to production", "AI agents", "Program management", "AI training for teams", "AI consulting", "AI app development", "AI governance"],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Services",
-    itemListElement: SERVICES.map((sv) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: sv.name, description: sv.tagline, ...(sv.href ? { url: `${SITE_URL}${sv.href}` } : {}) } })),
+    itemListElement: [
+      ...RETAINERS.map((r) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: r.name, description: r.text } })),
+      ...SERVICES.map((sv) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: sv.name, description: sv.tagline, ...(sv.href ? { url: `${SITE_URL}${sv.href}` } : {}) } })),
+    ],
   },
 };
 
@@ -37,20 +41,18 @@ export default function BuildPage() {
       <JsonLd data={faqSchema(BUILD_FAQS)} />
       <BuildHeader />
       <main className="mx-auto max-w-6xl">
-        <section className="pb-20 pt-10 lg:pt-16">
-          <p className={eyebrow}>Answers from your data · AI governance · workshops · custom apps</p>
-          <h1 className="mt-4 max-w-[20ch] text-5xl font-extrabold leading-[1.04] tracking-[-0.035em] [text-wrap:balance] sm:text-6xl">
-            Get answers from your numbers. <span className="text-amber">Keep your data safe.</span>
-          </h1>
-          <p className="mt-6 max-w-[54ch] text-lg text-soft">
-            We help businesses and nonprofits get plain-English answers from the spreadsheets and reports they already have, with simple guardrails: what stays in house, which tools are approved and when a person checks the answer. Then we help you put AI to work: hands-on workshops, guided builds or apps built for you. Every app on GrowDaily was built this way.
+        <section className="pb-16 pt-10 lg:pt-16">
+          <p className={eyebrow}>Services</p>
+          <h1 className="mt-3 max-w-[18ch] text-5xl font-extrabold leading-[1.06] [text-wrap:balance] sm:text-6xl">Senior delivery leadership, part time.</h1>
+          <p className="mt-6 max-w-[56ch] text-lg text-soft">
+            I join your team as its fractional AI and agile delivery lead: a steady sprint and roadmap rhythm, one owner for each piece, engineers and vendors unblocked, and the few AI guardrails you really need. Month to month, or for one launch.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#idea" className={btnPrimary}>
+            <Link href={START} className={btnPrimary}>
               Book a free 20-minute call <ArrowRight className="h-4 w-4" aria-hidden />
-            </a>
-            <a href="#work" className={btnSecondary}>
-              See our work
+            </Link>
+            <a href="#services" className={btnSecondary}>
+              See how I work
             </a>
           </div>
         </section>
@@ -64,11 +66,11 @@ export default function BuildPage() {
           </h2>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {AUDIENCES.map((a) => (
-              <Link key={a.slug} href={`/build/${a.slug}`} className="group rounded-2xl border border-line bg-panel p-6 transition hover:border-[#35507a]">
+              <Link key={a.slug} href={`/build/${a.slug}`} className="group rounded-2xl border border-line bg-panel p-6 transition hover:border-[#9fb0c2]">
                 <h3 className="text-lg font-bold">{a.label}</h3>
                 <p className="mt-1.5 text-sm text-muted">{a.short}</p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-amber group-hover:underline">
-                  AI governance for {a.label.toLowerCase()} <ArrowRight className="h-4 w-4" aria-hidden />
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent group-hover:underline">
+                  How I help {a.label.toLowerCase()} <ArrowRight className="h-4 w-4" aria-hidden />
                 </span>
               </Link>
             ))}
@@ -78,7 +80,7 @@ export default function BuildPage() {
         <section id="work" aria-labelledby="work-heading" className="scroll-mt-8 pb-20">
           <p className={eyebrow}>Our work</p>
           <h2 id="work-heading" className="mt-2 text-3xl font-extrabold tracking-tight">
-            AI apps you can try right now
+            AI apps I&apos;ve shipped that you can try right now
           </h2>
           <p className="mt-2 max-w-[60ch] text-muted">Each one does one job well, works on any phone, and is free to use. Here&apos;s the problem each solves, and what the same idea could do for you.</p>
           <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -95,9 +97,9 @@ export default function BuildPage() {
               Rafael, founder of GrowDaily
             </h2>
             <p className="mt-2 max-w-[62ch] text-muted">
-              Extensive experience leading complex data platform projects, including enterprise AI, and training in Microsoft Enterprise AI Governance. Now helping businesses and nonprofits of every size use AI with confidence.
+              A director who has run multi-million-dollar programs: 1 to 14 agile pods on a major healthcare system&apos;s Databricks modernization, 1 to 6 delivery pods at a leading clean energy company, and enterprise AI agents taken from pilot to production.
             </p>
-            <Link href="/about" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-amber hover:underline">
+            <Link href="/about" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
               More about me <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           </div>

@@ -26,7 +26,7 @@ const FOUNDER = {
     lead: "I've spent years taking data and AI products from idea to production for large organizations in healthcare, energy and entertainment, most recently launching enterprise AI agents and leading the change work that got people to actually use them.",
     close: "Before technology, I spent 14 years leading people through change in churches and nonprofits. So whether you run a business or a mission, I'll meet you where you are: practical guardrails, plain language, and a plan your team will follow.",
     quote: "A policy nobody follows protects no one. My job is to make doing AI right the easy path.",
-    cta: "Book a governance conversation",
+    cta: "Ask about AI governance",
   },
   sprint: {
     heading: "Data work from someone who has done it at scale",
@@ -124,14 +124,14 @@ export function ServicePageView({ page: p }: { page: ServicePage }) {
               Five days, about an hour of your time
             </h2>
             <details className="group mt-6">
-              <summary className="inline-flex cursor-pointer list-none items-center gap-2 rounded-[10px] border border-line bg-panel px-4 py-3 text-sm font-semibold text-amber [&::-webkit-details-marker]:hidden">
+              <summary className="inline-flex cursor-pointer list-none items-center gap-2 rounded-[7px] border border-line bg-panel px-4 py-3 text-sm font-semibold text-accent [&::-webkit-details-marker]:hidden">
                 <span className="group-open:hidden">See the day-by-day plan</span>
                 <span className="hidden group-open:inline">Hide the day-by-day plan</span>
               </summary>
             <ol className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
               {p.plan.map((d) => (
                 <li key={d.day} className="flex flex-col rounded-2xl border border-line bg-panel p-5">
-                  <span className="font-mono text-sm text-amber">{d.day}</span>
+                  <span className="font-mono text-sm text-accent">{d.day}</span>
                   <h3 className="mt-2 font-bold">{d.title}</h3>
                   <p className="mt-1.5 flex-1 text-sm text-muted">{d.text}</p>
                   <p className="mt-3 border-t border-hairline pt-3 text-sm text-soft">
@@ -167,9 +167,9 @@ export function ServicePageView({ page: p }: { page: ServicePage }) {
             <h2 id="price-heading" className="mt-2 text-3xl font-extrabold tracking-tight">
               One clear price
             </h2>
-            <div className="mt-8 grid gap-6 rounded-2xl border border-amber/30 bg-amber/[0.05] p-6 sm:p-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
+            <div className="mt-8 grid gap-6 rounded-2xl border border-accent/30 bg-accent/[0.05] p-6 sm:p-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
               <div>
-                <p className="text-sm font-semibold text-amber">{p.price.pilotLabel}</p>
+                <p className="text-sm font-semibold text-accent">{p.price.pilotLabel}</p>
                 <p className="mt-2 flex items-baseline gap-3">
                   <span className="text-5xl font-extrabold tracking-tight">${p.price.pilot.toLocaleString("en-US")}</span>
                   {p.price.regular && (
@@ -187,7 +187,7 @@ export function ServicePageView({ page: p }: { page: ServicePage }) {
               <ul className="space-y-3 text-sm text-soft">
                 {p.price.terms.map((t) => (
                   <li key={t} className="flex gap-2.5">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-amber" aria-hidden />
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
                     {t}
                   </li>
                 ))}
@@ -228,7 +228,7 @@ export function ServicePageView({ page: p }: { page: ServicePage }) {
                 { title: "Assign clear owners", text: "Who writes the policy, who builds the systems, and who keeps watching after launch." },
               ].map((x, i) => (
                 <li key={x.title} className="rounded-2xl border border-line bg-panel p-6">
-                  <span className="font-mono text-sm text-amber">0{i + 1}</span>
+                  <span className="font-mono text-sm text-accent">0{i + 1}</span>
                   <h3 className="mt-2 text-lg font-bold">{x.title}</h3>
                   <p className="mt-1.5 text-sm text-muted">{x.text}</p>
                 </li>
@@ -241,11 +241,12 @@ export function ServicePageView({ page: p }: { page: ServicePage }) {
           <section aria-labelledby="founder-heading" className="pb-12 sm:pb-20">
             <div className="grid items-center gap-8 rounded-2xl border border-line bg-panel p-6 sm:p-10 md:grid-cols-[220px_minmax(0,1fr)] md:gap-12">
               <Image
-                src="/rafael-abreu.jpg"
+                src="/rafael-abreu-portrait.jpg"
                 alt="Rafael Abreu, founder of GrowDaily"
-                width={220}
-                height={220}
-                className="h-40 w-40 rounded-2xl object-cover object-[center_35%] md:h-[220px] md:w-[220px]"
+                width={1000}
+                height={1500}
+                sizes="220px"
+                className="aspect-[4/5] w-40 rounded-xl bg-raised object-cover object-[50%_22%] md:w-[220px]"
               />
               <div>
                 <p className={eyebrow}>Who you&apos;ll work with</p>
@@ -256,13 +257,13 @@ export function ServicePageView({ page: p }: { page: ServicePage }) {
                 <ul className="mt-4 max-w-[62ch] space-y-2 text-soft">
                   {PROOF.map((x) => (
                     <li key={x} className="flex gap-2.5">
-                      <Check className="mt-1 h-4 w-4 shrink-0 text-amber" aria-hidden />
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-accent" aria-hidden />
                       {x}
                     </li>
                   ))}
                 </ul>
                 <p className="mt-3 max-w-[62ch] text-soft">{founder.close}</p>
-                <blockquote className="mt-6 border-l-2 border-amber pl-4 text-lg italic text-fg">{founder.quote}</blockquote>
+                <blockquote className="mt-6 border-l-2 border-accent pl-4 text-lg italic text-fg">{founder.quote}</blockquote>
                 <p className="mt-6 font-bold">Rafael Abreu</p>
                 <p className="text-sm text-muted">Founder, GrowDaily</p>
                 <a href="#idea" className={`${btnPrimary} mt-6`}>
@@ -288,7 +289,7 @@ export function ServicePageView({ page: p }: { page: ServicePage }) {
           </section>
         )}
 
-        {!focused && <ServicesSection heading="And when you're ready for more" />}
+        {!focused && <ServicesSection heading="More ways to work together" />}
         {!focused && <HowItWorks />}
         <Faqs faqs={p.faqs} collapsible />
         <IdeaSection defaultInterest={p.interest} page={path} />

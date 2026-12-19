@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { pageMetadata } from "../../lib/seo";
 import { BuildFooter, BuildHeader, eyebrow } from "../build/parts";
 
-const UPDATED = "2026-12-01";
+const UPDATED = "2026-12-19";
 const CONTACT = "hello@growdaily.ai";
 
 export const metadata: Metadata = pageMetadata({
@@ -24,13 +24,13 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 }
 
 const mail = (
-  <a href={`mailto:${CONTACT}`} className="font-semibold text-amber underline-offset-2 hover:underline">
+  <a href={`mailto:${CONTACT}`} className="font-semibold text-accent underline-offset-2 hover:underline">
     {CONTACT}
   </a>
 );
 
 const ext = (href: string, label: string) => (
-  <a href={href} target="_blank" rel="noopener noreferrer" className="font-semibold text-amber underline-offset-2 hover:underline">
+  <a href={href} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline-offset-2 hover:underline">
     {label}
   </a>
 );
@@ -43,15 +43,15 @@ export default function PrivacyPage() {
         <p className={`${eyebrow} pt-8`}>Privacy</p>
         <h1 className="mt-3 text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-5xl">Privacy policy</h1>
         <p className="mt-4 text-sm text-muted">
-          Last updated <time dateTime={UPDATED}>December 1, 2026</time>
+          Last updated <time dateTime={UPDATED}>December 19, 2026</time>
         </p>
 
-        <div className="mt-8 rounded-2xl border border-amber/30 bg-amber/[0.06] p-5 sm:p-6">
-          <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-amber">The short version</p>
-          <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-fg marker:text-amber">
+        <div className="mt-8 rounded-2xl border border-accent/30 bg-accent/[0.06] p-5 sm:p-6">
+          <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-accent">The short version</p>
+          <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-fg marker:text-accent">
             <li>You don&apos;t need an account. What you enter in our apps is saved in your own browser, on your device.</li>
             <li>When you use an AI feature, only what that feature needs is sent to be answered, and we don&apos;t keep it.</li>
-            <li>We store your details only if you ask for a quote, use the workshop intake chat or choose &quot;Save my progress&quot;.</li>
+            <li>We store your details only if you ask for a quote, use the intake chat or choose &quot;Save my progress&quot;.</li>
             <li>We use Google Analytics and Vercel Web Analytics to see how the site is used. We don&apos;t sell your information or show ads.</li>
           </ul>
         </div>
@@ -70,7 +70,7 @@ export default function PrivacyPage() {
 
         <Section title="AI features">
           <p>When you choose to use an AI feature, our server sends only what that feature needs to Anthropic&apos;s Claude API and returns the answer to you:</p>
-          <ul className="list-disc space-y-2 pl-5 marker:text-amber">
+          <ul className="list-disc space-y-2 pl-5 marker:text-accent">
             <li>Ask: the question you type.</li>
             <li>Church assistant demo: the question you type, with the sample church&apos;s library.</li>
             <li>Habitwise weekly review: a summary of your habits and check-offs.</li>
@@ -85,7 +85,7 @@ export default function PrivacyPage() {
             <li>Quote form: the idea you describe, if you ask for an AI sketch.</li>
           </ul>
           <p>
-            We don&apos;t save these requests or answers on our servers, apart from quote requests and the workshop intake chat (both below). Anthropic processes them under its commercial terms, which say it does not train its models on this data. See {ext("https://www.anthropic.com/legal/privacy", "Anthropic's privacy policy")}.
+            We don&apos;t save these requests or answers on our servers, apart from quote requests and the intake chat (both below). Anthropic processes them under its commercial terms, which say it does not train its models on this data. See {ext("https://www.anthropic.com/legal/privacy", "Anthropic's privacy policy")}.
           </p>
           <p>Please don&apos;t include sensitive personal details, like health information or other people&apos;s names, in what you send to AI features.</p>
         </Section>
@@ -102,9 +102,9 @@ export default function PrivacyPage() {
           </p>
         </Section>
 
-        <Section title="Workshop intake chat">
+        <Section title="Intake chat">
           <p>
-            The chat on our &quot;Is the workshop right for your team?&quot; page is an AI assistant, not a person. It asks about your organization, how your team uses AI, what worries you, your team size and your timing. Anthropic processes each message so the assistant can read your answers. Please don&apos;t type passwords, customer records or other confidential information into it.
+            The chat on our &quot;Tell me what&apos;s stuck&quot; page (growdaily.ai/start) is an AI assistant called Ivy, not a person. It asks about your organization and role, what you&apos;re trying to get shipped, what&apos;s getting in the way, how many people are working on it, whether you decide on outside help, and your timing. Anthropic processes each message so the assistant can read your answers. Please don&apos;t type passwords, customer records or other confidential information into it.
           </p>
           <p>
             We save each message and the assistant&apos;s reply in our database (Supabase) for up to 90 days, so we can check the assistant is behaving and fix it when it isn&apos;t. If you leave your name and email at the end, we save them with your answers and email them to ourselves (through Resend) so Rafael can reply. We use them only to respond and to discuss working together, and we don&apos;t add you to a mailing list.

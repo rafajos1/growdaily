@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { ArrowRight, BookOpen, Check, MessageCircleQuestion, Quote, ShieldCheck } from "lucide-react";
 import { faqSchema, ogImage, pageMetadata, SITE_URL } from "../../../lib/seo";
 import { JsonLd } from "../../components/JsonLd";
-import { BuildFooter, BuildHeader, btnPrimary, btnSecondary, eyebrow, Faqs, IdeaSection } from "../parts";
+import { BuildFooter, BuildHeader, btnPrimary, btnSecondary, eyebrow, Faqs, IdeaSection, START } from "../parts";
 
 const PATH = "/build/church-ai-assistant";
 const DESCRIPTION =
@@ -68,7 +68,7 @@ export default function Page() {
         <section className="pb-16 pt-10 lg:pt-16">
           <p className={eyebrow}>For churches &amp; ministries</p>
           <h1 className="mt-4 max-w-[20ch] text-5xl font-extrabold leading-[1.04] tracking-[-0.035em] [text-wrap:balance] sm:text-6xl">
-            A church AI assistant that speaks only from <span className="text-amber">your teaching</span>.
+            A church AI assistant that speaks only from <span className="text-accent">your teaching</span>.
           </h1>
           <p className="mt-6 max-w-[58ch] text-lg text-soft">
             People have questions at midnight: about Sunday, about baptism, about what your church believes, about last week&apos;s sermon. This assistant answers them from your own sermons and church information, shows where each answer came from, and hands everything else to a real person.
@@ -77,9 +77,9 @@ export default function Page() {
             <Link href="/demo/church-assistant" className={btnPrimary}>
               Try the live demo <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
-            <a href="#idea" className={btnSecondary}>
+            <Link href={START} className={btnSecondary}>
               Book a free 20-minute call
-            </a>
+            </Link>
           </div>
         </section>
 
@@ -90,7 +90,7 @@ export default function Page() {
           <div className="grid gap-4 md:grid-cols-3">
             {PROMISES.map(({ Icon, title, text }) => (
               <div key={title} className="rounded-2xl border border-line bg-panel p-6">
-                <Icon className="h-5 w-5 text-amber" aria-hidden />
+                <Icon className="h-5 w-5 text-accent" aria-hidden />
                 <h3 className="mt-3 text-lg font-bold">{title}</h3>
                 <p className="mt-1.5 text-sm text-muted">{text}</p>
               </div>
@@ -114,7 +114,7 @@ export default function Page() {
               "Where can I serve?",
             ].map((q) => (
               <li key={q} className="flex items-center gap-2 rounded-full border border-line bg-panel px-4 py-2 text-sm text-soft">
-                <MessageCircleQuestion className="h-4 w-4 shrink-0 text-amber" aria-hidden /> {q}
+                <MessageCircleQuestion className="h-4 w-4 shrink-0 text-accent" aria-hidden /> {q}
               </li>
             ))}
           </ul>
@@ -128,7 +128,7 @@ export default function Page() {
           <ol className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((s, i) => (
               <li key={s.title} className="rounded-2xl border border-line bg-panel p-6">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-amber/15 font-mono text-sm font-bold text-amber">{i + 1}</span>
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent/15 font-mono text-sm font-bold text-accent">{i + 1}</span>
                 <h3 className="mt-4 text-lg font-bold">{s.title}</h3>
                 <p className="mt-1.5 text-sm text-muted">{s.text}</p>
               </li>
@@ -146,7 +146,7 @@ export default function Page() {
               <ul className="mt-5 space-y-2.5 text-sm text-soft">
                 {INCLUDED.map((x) => (
                   <li key={x} className="flex gap-2.5">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-amber" aria-hidden /> {x}
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden /> {x}
                   </li>
                 ))}
               </ul>
@@ -154,7 +154,7 @@ export default function Page() {
             <div>
               <p className={eyebrow}>Two ways to get it</p>
               <div className="mt-4 space-y-3">
-                <div className="rounded-xl border border-amber/40 bg-amber/[0.05] p-5">
+                <div className="rounded-xl border border-accent/40 bg-accent/[0.05] p-5">
                   <h3 className="font-bold">We set it up for you</h3>
                   <p className="mt-1 text-sm text-muted">We do the setup, testing and launch with your pastors, then keep it current with optional monthly care.</p>
                 </div>
@@ -162,7 +162,7 @@ export default function Page() {
                   <h3 className="font-bold">Your team builds it, with a guide</h3>
                   <p className="mt-1 text-sm text-muted">
                     Follow our{" "}
-                    <Link href="/learn/church-ai-assistant-from-your-own-content" className="font-semibold text-amber underline-offset-2 hover:underline">
+                    <Link href="/learn/church-ai-assistant-from-your-own-content" className="font-semibold text-accent underline-offset-2 hover:underline">
                       free step-by-step guide
                     </Link>
                     , with paid working sessions when you want help.
@@ -183,7 +183,7 @@ export default function Page() {
             <p className="mt-2 max-w-[62ch] text-muted">
               I served as a pastor for 14 years, so I know what it means to guard what your church teaches and to care for the people asking. I also have extensive experience leading complex data platform projects, including enterprise AI, and I build every tool on GrowDaily myself.
             </p>
-            <Link href="/about" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-amber hover:underline">
+            <Link href="/about" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
               More about me <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           </div>

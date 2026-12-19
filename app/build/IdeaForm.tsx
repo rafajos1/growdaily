@@ -6,8 +6,8 @@ import { Check, Loader2, Sparkles } from "lucide-react";
 import { BOOKING_URL } from "../../lib/build/contact";
 import { INTERESTS, ORG_TYPES, wantsSketch, type IdeaSketch, type Interest, type OrgType } from "../../lib/build/idea";
 
-const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber";
-const input = `block min-h-12 w-full rounded-[10px] border border-line bg-sunken px-3.5 text-base text-fg placeholder:text-dim ${focus}`;
+const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+const input = `block min-h-12 w-full rounded-[7px] border border-line bg-sunken px-3.5 text-base text-fg placeholder:text-dim ${focus}`;
 
 export const INTEREST_EVENT = "growdaily:build-interest";
 
@@ -22,8 +22,8 @@ const PROMPTS: Record<Interest, { label: string; placeholder: string }> = {
   "Not sure yet": { label: "What would you like help with?", placeholder: "e.g. We keep hearing about AI and want to know where it could actually help us." },
 };
 
-/** "Book a free call": sends an inquiry, and for app ideas shows an AI sketch of a small first version. */
-export function IdeaForm({ defaultOrg = "Business", defaultInterest = "AI governance", page }: { defaultOrg?: OrgType; defaultInterest?: Interest; page: string }) {
+/** "Ask for a quote": sends an inquiry, and for app ideas shows an AI sketch of a small first version. */
+export function IdeaForm({ defaultOrg = "Business", defaultInterest = "Not sure yet", page }: { defaultOrg?: OrgType; defaultInterest?: Interest; page: string }) {
   const [orgType, setOrgType] = useState<OrgType>(defaultOrg);
   const [interest, setInterest] = useState<Interest>(defaultInterest);
   const [idea, setIdea] = useState("");
@@ -68,17 +68,17 @@ export function IdeaForm({ defaultOrg = "Business", defaultInterest = "AI govern
         <p className="flex items-start gap-3 rounded-xl border border-down/40 bg-down/10 p-4 text-sm text-soft">
           <Check className="mt-0.5 h-5 w-5 shrink-0 text-down" aria-hidden />
           <span>
-            <strong className="text-fg">Thanks, {name.split(" ")[0]}.</strong> We&apos;ve got your request and will email {email} to set up a free 20-minute call.
+            <strong className="text-fg">Thanks, {name.split(" ")[0]}.</strong> I&apos;ve got your request and will reply to {email}.
           </span>
         </p>
         {BOOKING_URL && (
-          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-12 items-center justify-center rounded-[10px] bg-amber px-5 font-bold text-[#2a1c05] hover:brightness-110 ${focus}`}>
+          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-12 items-center justify-center rounded-[7px] bg-navy px-5 font-semibold text-white hover:bg-navy-hover ${focus}`}>
             Pick a time now
           </a>
         )}
         {s && (
           <div className="rounded-2xl border border-line bg-sunken p-5 sm:p-6">
-            <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-amber">
+            <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-accent">
               <Sparkles className="h-4 w-4" aria-hidden /> A first sketch of your app
             </p>
             <h3 className="mt-3 text-2xl font-extrabold tracking-tight">{s.name}</h3>
@@ -86,7 +86,7 @@ export function IdeaForm({ defaultOrg = "Business", defaultInterest = "AI govern
             <ul className="mt-4 space-y-2 text-sm text-soft">
               {s.features.map((f) => (
                 <li key={f} className="flex gap-2">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-amber" aria-hidden />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
                   {f}
                 </li>
               ))}
@@ -114,7 +114,7 @@ export function IdeaForm({ defaultOrg = "Business", defaultInterest = "AI govern
         <legend className="mb-2 text-sm font-semibold">What are you looking for?</legend>
         <div className="flex flex-wrap gap-2">
           {INTERESTS.map((t) => (
-            <label key={t} className={`cursor-pointer rounded-full border px-3.5 py-2 text-sm font-semibold transition has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-amber ${interest === t ? "border-amber bg-amber/15 text-fg" : "border-line text-muted hover:text-fg"}`}>
+            <label key={t} className={`cursor-pointer rounded-full border px-3.5 py-2 text-sm font-semibold transition has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent ${interest === t ? "border-accent bg-accent/15 text-fg" : "border-line text-muted hover:text-fg"}`}>
               <input type="radio" name="interest" value={t} checked={interest === t} onChange={() => setInterest(t)} className="sr-only" />
               {t}
             </label>
@@ -125,7 +125,7 @@ export function IdeaForm({ defaultOrg = "Business", defaultInterest = "AI govern
         <legend className="mb-2 text-sm font-semibold">For a…</legend>
         <div className="flex flex-wrap gap-2">
           {ORG_TYPES.map((t) => (
-            <label key={t} className={`cursor-pointer rounded-full border px-3.5 py-2 text-sm font-semibold transition has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-amber ${orgType === t ? "border-amber bg-amber/15 text-fg" : "border-line text-muted hover:text-fg"}`}>
+            <label key={t} className={`cursor-pointer rounded-full border px-3.5 py-2 text-sm font-semibold transition has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent ${orgType === t ? "border-accent bg-accent/15 text-fg" : "border-line text-muted hover:text-fg"}`}>
               <input type="radio" name="orgType" value={t} checked={orgType === t} onChange={() => setOrgType(t)} className="sr-only" />
               {t}
             </label>
@@ -171,12 +171,12 @@ export function IdeaForm({ defaultOrg = "Business", defaultInterest = "AI govern
           {error}
         </p>
       )}
-      <button type="submit" disabled={busy} className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-amber px-5 text-base font-bold text-[#2a1c05] transition hover:brightness-110 disabled:opacity-60 sm:w-auto ${focus}`}>
+      <button type="submit" disabled={busy} className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[7px] bg-navy px-5 text-base font-semibold text-white transition hover:bg-navy-hover disabled:opacity-60 sm:w-auto ${focus}`}>
         {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : wantsSketch(interest) ? <Sparkles className="h-4 w-4" aria-hidden /> : null}
-        {busy ? (wantsSketch(interest) ? "Sketching your idea…" : "Sending…") : wantsSketch(interest) ? "Request my free call and see a sketch" : "Request my free call"}
+        {busy ? (wantsSketch(interest) ? "Sketching your idea…" : "Sending…") : wantsSketch(interest) ? "Send my request and see a sketch" : "Send my request"}
       </button>
       <p className="text-xs text-muted">
-        The first 20-minute call is free, with no obligation. We only use your details to reply to you.{" "}
+        No obligation. We only use your details to reply to you.{" "}
         <Link href="/privacy" className="underline underline-offset-2 hover:text-fg">
           Privacy
         </Link>

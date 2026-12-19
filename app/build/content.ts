@@ -9,11 +9,9 @@ export interface Service {
   includes: string[];
   /** A page with more detail, when there is one. */
   href?: string;
-  /** Shown full width, first: the main offer. */
-  featured?: boolean;
 }
 
-/** Each service leads naturally to the next: learn, plan, build, look after it. */
+/** Fixed-scope work, offered alongside the two retainers in lib/offers.ts. */
 export const SERVICES: Service[] = [
   {
     name: "Spreadsheet-to-Dashboard Sprint",
@@ -21,27 +19,6 @@ export const SERVICES: Service[] = [
     tagline: "Stop spending hours every week turning spreadsheets into a report. In 5 business days we turn the exports you already pull into a dashboard of your own numbers that answers questions in plain English, with private details removed first.",
     includes: ["Your key numbers, trend charts and a \"what changed this week\" summary", "Plain-English questions, a tested weekly update and a 1-page AI and data rulebook", "$950 flat, credited toward full AI governance"],
     href: "/build/spreadsheet-to-dashboard-sprint",
-    featured: true,
-  },
-  {
-    name: "AI governance",
-    interest: "AI governance",
-    tagline: "Know which AI tools your people use and set clear rules, so your team can use AI on your own data with confidence and your leaders can see you're in control.",
-    includes: ["An AI register of every tool in use, each rated with reasons", "A tailored AI policy and a short team training", "A simple test for your Claude agent, run before and after changes", "A one-page leadership or board briefing"],
-    href: "/build/ai-governance",
-  },
-  {
-    name: "Guided build",
-    interest: "Guided build",
-    tagline: "Build your own AI tool with Rafael guiding you from idea to something that works, the safe way. No coding experience needed.",
-    includes: ["A free 20-minute first call to shape the idea", "Paid working sessions, priced up front", "You own the tool and understand how it works"],
-  },
-  {
-    name: "Build workshop",
-    interest: "AI training",
-    tagline: "A hands-on workshop where your team builds its first AI app, on a real problem, with the rules to keep it safe.",
-    includes: ["Half a day, live or on Zoom", "Everyone leaves with a working first version", "Pilot price $750 for our first three teams (regular $2,000)"],
-    href: "/build/ai-training",
   },
   {
     name: "AI plan",
@@ -51,10 +28,30 @@ export const SERVICES: Service[] = [
     href: "/build/ai-consulting",
   },
   {
+    name: "Build workshop",
+    interest: "AI training",
+    tagline: "A hands-on workshop where your team builds its first AI app, on a real problem, with the rules to keep it safe.",
+    includes: ["Half a day, live or on Zoom", "Everyone leaves with a working first version", "Pilot price $750 for our first three teams (regular $2,000)"],
+    href: "/build/ai-training",
+  },
+  {
+    name: "Guided build",
+    interest: "Guided build",
+    tagline: "Build your own AI tool with Rafael guiding you from idea to something that works, the safe way. No coding experience needed.",
+    includes: ["A free 20-minute first call to shape the idea", "Paid working sessions, priced up front", "You own the tool and understand how it works"],
+  },
+  {
     name: "Custom AI app",
     interest: "Build an app",
     tagline: "A small, focused app or website assistant built around how you work. You own it.",
     includes: ["A fixed quote before work starts", "A small first version to try with real people", "Guardrails written with you"],
+  },
+  {
+    name: "AI governance",
+    interest: "AI governance",
+    tagline: "Know which AI tools your people use and set clear rules, so your team can use AI on your own data with confidence and your leaders can see you're in control.",
+    includes: ["An AI register of every tool in use, each rated with reasons", "A tailored AI policy and a short team training", "A simple test for your Claude agent, run before and after changes", "A one-page leadership or board briefing"],
+    href: "/build/ai-governance",
   },
   {
     name: "Care plan",
@@ -185,9 +182,9 @@ export const CASES: CaseStudy[] = [
 ];
 
 export const PROCESS = [
-  { title: "A free 20-minute call", text: "Tell us what you need. We'll say honestly whether AI is a good fit, and if it isn't, we'll tell you." },
-  { title: "A clear quote", text: "Every service is quoted up front for what you actually need. No hourly surprises." },
-  { title: "Launch, learn, improve", text: "You try it with real people, we improve it together, and you own what we build." },
+  { title: "A free 20-minute call", text: "Tell me what's stuck. I'll say honestly whether I can help, and if I can't, I'll tell you." },
+  { title: "A clear price", text: "Retainers are month to month, and fixed-scope work is quoted up front. No hourly surprises." },
+  { title: "Ship it, then hand it back", text: "A steady rhythm, one owner for each piece and a one-page Friday status, until your team runs it themselves." },
 ];
 
 export const PRINCIPLES = [
@@ -199,8 +196,10 @@ export const PRINCIPLES = [
 ];
 
 export const BUILD_FAQS = [
+  { q: "What does a fractional delivery lead do?", a: "A senior delivery leader, part time. I run the weekly sprint and roadmap rhythm, unblock your engineers and vendors, keep the backlog honest and send you a one-page status every Friday. It's about 40 hours a month, month to month." },
+  { q: "When does an interim launch lead make more sense?", a: "When one AI or software initiative has stalled. I come in for 60 to 90 days, set up the team's rhythm and AI guardrails, get it over the finish line and hand it back with a clear way to keep it running." },
   { q: "What kinds of AI apps do you build?", a: "Small, focused web apps and website assistants: tools that answer questions in your voice, turn messy requests into next steps, recommend the right product or service, or give people a short personal summary. Every app in GrowDaily is an example you can try." },
-  { q: "How much does it cost?", a: "The first 20-minute call is free. The Spreadsheet-to-Dashboard Sprint is a fixed $950 first step: your own AI dashboard in 5 business days. After that, guided build sessions, training, AI plans, apps and care plans are billed, with the price agreed up front based on what you actually need. First versions of apps are deliberately small so they're affordable and quick to try." },
+  { q: "How much does it cost?", a: "The first 20-minute call is free. A fractional delivery lead starts at $6,000 a month, and an interim launch lead for one project starts at $18,000. Fixed-scope work is priced up front: the Spreadsheet-to-Dashboard Sprint is $950 flat, and guided builds, training, AI plans, apps and care plans are quoted for what you actually need." },
   { q: "Do you offer AI training for teams?", a: "Yes. Hands-on workshops, live or on Zoom, that teach your team to use AI tools well and safely on their own real work, plus a simple AI policy." },
   { q: "Can you look after an app once it's built?", a: "Yes. A care plan covers hosting, monitoring, updates, small changes and a monthly check-in, for a simple monthly fee." },
   { q: "Who owns the app?", a: "You do. We hand over the code and the accounts it runs on, so you're never locked in." },
@@ -230,11 +229,11 @@ export const AUDIENCES: Audience[] = [
   {
     slug: "businesses",
     label: "Businesses",
-    short: "Know which AI tools your team uses, set clear rules and train your people, then build the tools that help.",
-    title: "AI Governance for Businesses: AI Policy & Training · GrowDaily",
-    description: "AI governance for businesses of any size: find the AI tools your team uses, rate each one, adopt a tailored AI policy and train your people. Plus custom AI tools when you're ready.",
-    h1: "AI governance for your business",
-    intro: "Your team is already using AI, often on free personal accounts, with customer and company information. We help you see which tools are in use, set clear rules and train your people, so AI saves time without putting your customers or your business at risk. When you're ready to build, we do that too.",
+    short: "Get stalled AI and software work shipped with a senior delivery lead, part time, and the few guardrails that keep your data safe.",
+    title: "Fractional AI & Agile Delivery Leadership for Businesses · GrowDaily",
+    description: "Fractional AI and agile delivery leadership for businesses: a senior delivery lead, part time, to get stalled AI and software work shipped, with clear AI rules and team training built in.",
+    h1: "Get your AI and software work shipped",
+    intro: "Your developers are busy, the launch date keeps moving and the AI pilot never reached real users. I join your team part time as its senior delivery lead: one owner for each piece, a steady sprint rhythm and the few AI rules you really need, so the work ships and your customer data stays safe.",
     ideas: [
       { title: "A website assistant that knows your business", text: "Answers customer questions from your own hours, services, policies and pricing, and hands off to you for anything else." },
       { title: "Quote and estimate builder", text: "Customers describe the job in their own words; the app asks follow-ups and drafts an estimate for you to approve." },
@@ -253,11 +252,11 @@ export const AUDIENCES: Audience[] = [
   {
     slug: "nonprofits",
     label: "Nonprofits",
-    short: "Protect donor, client and volunteer information with clear AI rules, team training and a board briefing.",
-    title: "AI Governance for Nonprofits: AI Policy & Training · GrowDaily",
-    description: "AI governance for nonprofits: find the AI tools staff and volunteers use, adopt a clear AI policy, train your team and brief your board. Plus careful AI tools that give time back.",
-    h1: "AI governance for nonprofits",
-    intro: "Your team holds information people trust you with: donor, client and volunteer records. We help you see which AI tools staff and volunteers use, set clear rules, train your team and brief your board, so AI gives time back without putting the people you serve at risk.",
+    short: "Technology and AI projects led to the finish, with clear rules that protect donor, client and volunteer information.",
+    title: "AI & Technology Delivery Leadership for Nonprofits · GrowDaily",
+    description: "Part-time delivery leadership for nonprofit AI and technology projects: clear owners, a plan your board can follow, and AI rules that protect donor, client and volunteer information.",
+    h1: "AI and technology projects that actually finish",
+    intro: "Nobody on a nonprofit team has spare hours to run a technology project. I lead it part time: clear owners, a simple plan your board can follow and a one-page status every week. Your team holds donor, client and volunteer records people trust you with, so clear AI rules are part of the work, not an extra.",
     ideas: [
       { title: "Volunteer and FAQ assistant", text: "Answers \"When is the next shift? What do I bring?\" from your own information, any time of day." },
       { title: "Intake and referral helper", text: "Helps people describe what they need and points them to the right program or partner nearby, like Find a church does." },
@@ -276,11 +275,11 @@ export const AUDIENCES: Audience[] = [
   {
     slug: "churches",
     label: "Churches & ministries",
-    short: "A clear church AI policy, trained staff and volunteers, and AI tools that speak only from your teaching.",
-    title: "AI Governance & AI Policy for Churches · GrowDaily",
-    description: "AI governance for churches and ministries: find the AI tools staff and volunteers use, adopt a clear church AI policy and train your team. Plus an AI assistant that answers only from your teaching.",
-    h1: "AI governance for your church",
-    intro: "Churches hold some of the most sensitive information there is: pastoral care notes, prayer requests and giving records. We help you see which AI tools staff and volunteers use, adopt a clear church AI policy and train your team, so AI serves your people without putting their trust at risk.",
+    short: "AI tools that speak only from your teaching, led from idea to launch, with a clear church AI policy on the way.",
+    title: "AI for Churches, Led With Care · GrowDaily",
+    description: "AI for churches and ministries, led from idea to launch by a former pastor: an AI assistant that answers only from your teaching, a clear church AI policy and a trained team.",
+    h1: "AI for your church, led with care",
+    intro: "I help you choose what to build, lead it to launch and train your team to run it. Churches hold some of the most sensitive information there is: pastoral care notes, prayer requests and giving records. So a clear church AI policy comes with the work, and AI serves your people without putting their trust at risk.",
     ideas: [
       { title: "A church AI assistant", text: "Answers questions only from your sermons, statement of faith and church information, with a source for every answer. Your pastors decide what goes in." },
       { title: "Plan-your-visit helper", text: "Answers \"What should I wear? Is there something for my kids?\" and helps a newcomer plan their first Sunday." },
