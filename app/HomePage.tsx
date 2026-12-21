@@ -71,7 +71,7 @@ const PROOF = [
   { stat: "4 to ~30", text: "Users of Optimus, the Azure DevOps agile agent on MCP that I built." },
 ];
 
-/** The home page, built from the December 2026 homepage mockup: fractional AI and agile delivery leadership. */
+/** The home page, built from the December 2026 homepage mockup. Pain first: hero, "Sound familiar?", offers, comparison, then how I work and track record. */
 export function HomePage() {
   return (
     <div className="text-[17px] leading-[1.55]">
@@ -82,13 +82,11 @@ export function HomePage() {
           <div className={`${wrap} flex flex-wrap items-center gap-10`}>
             <div className="flex flex-[1_1_440px] flex-col gap-6">
               <h1 className="text-[clamp(44px,5.6vw,68px)] font-extrabold leading-[1.08]">
-                Scale Agile.
+                Your AI or software project is stuck.
                 <br />
-                Accelerate AI.
-                <br />
-                Fractionally.
+                I&apos;ll get it launched.
               </h1>
-              <p className="max-w-[30em] text-xl text-soft">Embed executive SAFe and AI delivery leadership without the full-time overhead.</p>
+              <p className="max-w-[30em] text-xl text-soft">Senior delivery leadership, part-time, with practical guardrails, for a fraction of a full-time hire.</p>
               <div className="flex flex-wrap gap-3.5">
                 <Link href={START} className={`${btn} min-h-[52px] px-[22px]`}>
                   Schedule an intro
@@ -125,25 +123,6 @@ export function HomePage() {
           </div>
         </section>
 
-        <section id="framework" aria-labelledby="framework-heading" className={`${gutter} scroll-mt-6 pb-[clamp(48px,6vw,88px)] pt-[clamp(28px,4vw,56px)]`}>
-          <div className={wrap}>
-            <h2 id="framework-heading" className="text-[clamp(28px,3vw,38px)] font-bold leading-[1.08]">
-              Leadership framework
-            </h2>
-            <div className="mt-7 grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-6">
-              {FRAMEWORK.map((f) => (
-                <div key={f.title} className="flex flex-col gap-3.5">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-[7px] bg-raised">{f.icon}</div>
-                  <div className="flex-1 rounded-[7px] border border-line bg-panel p-[22px]">
-                    <h3 className="text-xl font-semibold leading-[1.15]">{f.title}</h3>
-                    <p className="mt-2.5 text-base text-soft">{f.text}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         <section aria-labelledby="familiar-heading" className={`${gutter} bg-navy py-[clamp(40px,6vw,88px)] text-[#e6edf3]`}>
           <div className={`${wrap} flex flex-wrap gap-10`}>
             <div className="flex-[1_1_300px]">
@@ -167,6 +146,7 @@ export function HomePage() {
             <h2 id="retainers-heading" className={h2}>
               Two ways to work together
             </h2>
+            <p className="mt-4 max-w-[38em] text-soft">&ldquo;Fractional&rdquo; means a part-time senior leader, month to month. You get the experience without the full-time hire.</p>
             <div className="mt-8 grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-6">
               {RETAINERS.map((r) => (
                 <div key={r.id} className="flex flex-col gap-3.5 rounded-xl border border-line bg-panel p-8">
@@ -219,6 +199,25 @@ export function HomePage() {
                   ))}
                 </tbody>
               </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="framework" aria-labelledby="framework-heading" className={`${gutter} scroll-mt-6 pb-[clamp(48px,6vw,88px)] pt-[clamp(28px,4vw,56px)]`}>
+          <div className={wrap}>
+            <h2 id="framework-heading" className="text-[clamp(28px,3vw,38px)] font-bold leading-[1.08]">
+              How I work
+            </h2>
+            <div className="mt-7 grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-6">
+              {FRAMEWORK.map((f) => (
+                <div key={f.title} className="flex flex-col gap-3.5">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-[7px] bg-raised">{f.icon}</div>
+                  <div className="flex-1 rounded-[7px] border border-line bg-panel p-[22px]">
+                    <h3 className="text-xl font-semibold leading-[1.15]">{f.title}</h3>
+                    <p className="mt-2.5 text-base text-soft">{f.text}</p>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </section>

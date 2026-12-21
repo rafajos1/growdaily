@@ -25,7 +25,7 @@ const bleed = "-mx-[max(16px,env(safe-area-inset-left))] px-[max(16px,env(safe-a
 /** The site header: one row at every width. On a phone the links fold into a menu; on the home page they include the framework section. */
 export function SiteHeader({ home = false }: { home?: boolean }) {
   const item = `rounded px-1 py-2 text-fg no-underline hover:text-accent ${focus}`;
-  const links = [...(home ? [{ href: "#framework", label: "Framework" }] : []), { href: "/build", label: "Services" }, { href: "/learn", label: "Learn" }, { href: "/about", label: "About" }];
+  const links = [...(home ? [{ href: "#framework", label: "How I work" }] : []), { href: "/build", label: "Services" }, { href: "/learn", label: "Learn" }, { href: "/about", label: "About" }];
   return (
     <div className={`${home ? "px-[max(5vw,16px)]" : bleed} relative border-b border-line bg-[#f7f9fb]`}>
       <header className={`mx-auto flex items-center gap-x-2.5 py-3 sm:gap-x-6 sm:py-3.5 ${home ? "max-w-[1240px]" : "max-w-6xl"}`}>
