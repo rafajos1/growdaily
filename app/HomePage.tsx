@@ -59,7 +59,7 @@ const FAMILIAR = [
 ];
 
 const COMPARE: { row: string; me: string; hire: string; agency: string }[] = [
-  { row: "Cost", me: "From $6,000 a month", hire: "About $206K a year in base pay, plus benefits", agency: "Often $150 to $300 an hour" },
+  { row: "Cost", me: "From $8,500 a month", hire: "About $206K a year in base pay, plus benefits", agency: "Often $150 to $300 an hour" },
   { row: "Commitment", me: "Month to month", hire: "Permanent headcount", agency: "Fixed contract" },
   { row: "Who leads", me: "A director who has run multi-million-dollar programs", hire: "Whoever you can recruit", agency: "Often a junior PM on their side" },
   { row: "Your team after", me: "Runs it themselves", hire: "Depends on that one person", agency: "Often stays dependent on them" },
@@ -82,9 +82,9 @@ export function HomePage() {
           <div className={`${wrap} flex flex-wrap items-center gap-10`}>
             <div className="flex flex-[1_1_440px] flex-col gap-6">
               <h1 className="text-[clamp(44px,5.6vw,68px)] font-extrabold leading-[1.08]">
-                Your AI or software project is stuck.
+                Your AI or data modernization is stuck.
                 <br />
-                I&apos;ll get it launched.
+                I&apos;ll launch it.
               </h1>
               <p className="max-w-[30em] text-xl text-soft">Senior delivery leadership, part-time, with practical guardrails, for a fraction of a full-time hire.</p>
               <div className="flex flex-wrap gap-3.5">
@@ -154,7 +154,8 @@ export function HomePage() {
                   <p className="text-[15px] font-semibold text-accent">{r.terms}</p>
                   <p className="text-soft">{r.text}</p>
                   <p className="mt-auto pt-2 text-3xl font-extrabold">
-                    From {usd(r.fromUsd)} <span className="text-[15px] font-normal text-muted">{r.unit}</span>
+                    {r.from ? "From " : ""}
+                    {usd(r.fromUsd)} <span className="text-[15px] font-normal text-muted">{r.unit}</span>
                   </p>
                   <Link href={START} className={`${btn} min-h-[52px] px-5 text-center`}>
                     Book consultation

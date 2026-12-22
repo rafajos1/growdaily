@@ -70,7 +70,9 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
         <Link href={START} className={link}>
           Book a free call
         </Link>
-        {[...SERVICE_PAGES.filter((p) => p.slug !== "ai-governance"), ...SERVICE_PAGES.filter((p) => p.slug === "ai-governance")].map((p) => (
+        {[...SERVICE_PAGES.filter((p) => p.slug !== "ai-governance"), ...SERVICE_PAGES.filter((p) => p.slug === "ai-governance")]
+          .filter((p) => !(home && p.slug === "spreadsheet-to-dashboard-sprint"))
+          .map((p) => (
           <Link key={p.slug} href={`/build/${p.slug}`} className={link}>
             {p.label}
           </Link>
@@ -247,7 +249,7 @@ export function Faqs({ faqs, heading = "Questions people ask", collapsible = fal
   );
 }
 
-/** The two retainers, as on the home page. Every button books through Ivy. */
+/** The two offers, as on the home page. Every button books through Ivy. */
 export function Retainers() {
   return (
     <div className="grid gap-4 md:grid-cols-2 md:gap-6">
@@ -257,7 +259,8 @@ export function Retainers() {
           <p className="text-[15px] font-semibold text-accent">{r.terms}</p>
           <p className="text-soft">{r.text}</p>
           <p className="mt-auto pt-2 text-3xl font-extrabold">
-            From {usd(r.fromUsd)} <span className="text-[15px] font-normal text-muted">{r.unit}</span>
+            {r.from ? "From " : ""}
+                    {usd(r.fromUsd)} <span className="text-[15px] font-normal text-muted">{r.unit}</span>
           </p>
           <Link href={START} className={btnPrimary}>
             Book consultation

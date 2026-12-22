@@ -11,7 +11,7 @@ export function GET() {
   const body = [
     "# GrowDaily",
     "",
-    "> GrowDaily is Rafael Abreu, a fractional AI and agile delivery leader. He joins teams part time to get AI and software work shipped: a fractional delivery lead on a monthly retainer, or an interim launch lead for one project. Also fixed-scope sprints, AI training, guided builds, practical AI governance and free plain-English guides.",
+    "> GrowDaily is Rafael Abreu, a fractional AI and agile delivery leader. He joins teams part time to get stalled AI and data work launched: a two-week Pilot Rescue for one stalled initiative, or a fractional delivery lead on a monthly retainer. Also fixed-scope sprints, AI training, guided builds, practical AI governance and free plain-English guides.",
     "",
     ...TOPICS.flatMap((t) => [`## Guides: ${t.title}`, "", ...guidesIn(t.id).map((g) => link(g.title, `/learn/${g.slug}`, g.shortAnswer)), ""]),
     "## About",
@@ -20,7 +20,7 @@ export function GET() {
     "",
     "## Services",
     "",
-    link("Fractional AI and agile delivery leadership", "/build", "A fractional delivery lead from $6,000 a month, or an interim launch lead for one project from $18,000. Plus fixed-scope sprints, workshops, AI plans, guided builds, custom AI apps and AI governance."),
+    link("Fractional AI and agile delivery leadership", "/build", "A two-week Pilot Rescue for a $9,500 fixed fee, or a fractional delivery lead from $8,500 a month. Plus fixed-scope sprints, workshops, AI plans, guided builds, custom AI apps and AI governance."),
     link("Book a free 20-minute call", "/start", "A few short questions with Ivy, the intake assistant, then Rafael replies to find a time."),
     ...SERVICE_PAGES.map((p) => link(p.h1, `/build/${p.slug}`, p.description)),
     ...AUDIENCES.map((a) => link(a.h1, `/build/${a.slug}`, a.description)),
