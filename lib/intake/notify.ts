@@ -38,7 +38,7 @@ export function buildLeadEmail(lead: Lead) {
     : wantsHuman
       ? "The assistant stopped asking questions when they asked for a person."
       : fit
-        ? `The assistant told them the two ways you work (${RETAINERS.map((r) => `${r.name.toLowerCase()} from ${usd(r.fromUsd)} ${r.unit}`).join(", ")}) and offered a free 20-minute call.`
+        ? `The assistant told them the two ways you work (${RETAINERS.map((r) => `${r.name} ${r.from ? "from " : ""}${usd(r.fromUsd)} ${r.unit}`).join(", ")}) and offered a free 20-minute call.`
         : "The assistant pointed them to the Learn guides and did not quote a price.";
   const next = recommendedAction(fit, wantsHuman, f.need);
 

@@ -25,7 +25,7 @@ const PROOF = [
 
 const PLAN = [
   { title: "A free 20-minute call", text: "A few quick questions with Ivy, my intake assistant, then we talk. Tell me what's stuck and you'll know quickly if I can help." },
-  { title: "Choose how I plug in", text: "A fractional delivery lead on a monthly retainer, or an interim launch lead for one project over 60 to 90 days." },
+  { title: "Choose how I plug in", text: "A two-week Pilot Rescue for one stalled initiative, or a fractional delivery lead on a monthly retainer." },
   { title: "Ship it, then hand it back", text: "A steady sprint rhythm, one owner for each piece and a one-page status every Friday, until your team runs it themselves." },
 ];
 
@@ -147,7 +147,7 @@ export default function AboutPage() {
               <Link href="/build" className={link}>
                 Services
               </Link>
-              : a fractional delivery lead on a monthly retainer, or an interim launch lead for one project.
+              : a two-week Pilot Rescue for one stalled initiative, or a fractional delivery lead on a monthly retainer.
             </li>
             <li>
               <Link href="/learn#delivery" className={link}>

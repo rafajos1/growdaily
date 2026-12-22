@@ -123,8 +123,8 @@ export function questionFor(step: Step, f: Fields): string {
 
 /** The offer. Names and prices come from lib/offers.ts, never from the model. */
 export function offerText(): string {
-  const [fractional, interim] = RETAINERS;
-  return `From what you've shared, this sounds like something Rafael can help with. He works two ways: as a ${fractional.name.toLowerCase()} on a monthly retainer, from ${usd(fractional.fromUsd)} ${fractional.unit}, or as an ${interim.name.toLowerCase()} for one project over 60 to 90 days, from ${usd(interim.fromUsd)}. The next step is a free 20-minute call with Rafael. Leave your name and email and he'll find a time.`;
+  const [rescue, fractional] = RETAINERS;
+  return `From what you've shared, this sounds like something Rafael can help with. He works two ways: a two-week ${rescue.name} for one stalled AI pilot or data initiative, for a fixed ${usd(rescue.fromUsd)}, or as a ${fractional.name.toLowerCase()} on a monthly retainer, from ${usd(fractional.fromUsd)} ${fractional.unit}. The next step is a free 20-minute call with Rafael. Leave your name and email and he'll find a time.`;
 }
 
 export const GUIDE_TEXT =

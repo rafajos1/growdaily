@@ -8,13 +8,13 @@ import { AUDIENCES, BUILD_FAQS, caseByName, CASES, SERVICES, SHOWCASE } from "./
 import { BuildFooter, BuildHeader, btnPrimary, eyebrow, Faqs, HowItWorks, IdeaSection, ServicesSection, START, TrackRecord } from "./parts";
 import { AudienceShowcase, type AppItem, type AudienceTab } from "./ServicesUI";
 
-const DESCRIPTION = "Fractional AI and agile delivery leadership: a senior delivery lead on a monthly retainer, or an interim lead to get one stalled AI or software launch shipped. Plus fixed-scope sprints, workshops and builds.";
+const DESCRIPTION = "Fractional AI and agile delivery leadership: a two-week Pilot Rescue for one stalled AI pilot or data initiative, or a senior delivery lead on a monthly retainer. Plus fixed-scope sprints, workshops and builds.";
 
 export const metadata: Metadata = pageMetadata({
   title: "Services: Fractional AI & Agile Delivery Leadership · GrowDaily",
   description: DESCRIPTION,
   path: "/build",
-  image: ogImage("Senior delivery leadership, part time.", "Fractional delivery lead · Interim launch lead · Fixed-scope work"),
+  image: ogImage("Senior delivery leadership, part time.", "Pilot Rescue · Fractional delivery lead · Fixed-scope work"),
 });
 
 const serviceSchema = {
@@ -23,7 +23,7 @@ const serviceSchema = {
   name: "GrowDaily",
   url: `${SITE_URL}/build`,
   description: DESCRIPTION,
-  serviceType: ["Fractional delivery leadership", "Interim program leadership", "Agile coaching", "AI delivery", "AI training", "AI consulting", "AI app development", "AI governance"],
+  serviceType: ["Fractional delivery leadership", "AI pilot rescue", "Agile coaching", "AI delivery", "AI training", "AI consulting", "AI app development", "AI governance"],
   knowsAbout: ["Agile delivery", "Scaled Agile Framework (SAFe)", "AI pilots to production", "AI agents", "Program management", "AI training for teams", "AI consulting", "AI app development", "AI governance"],
   hasOfferCatalog: {
     "@type": "OfferCatalog",

@@ -6,9 +6,9 @@ import { HomePage } from "./HomePage";
 
 export const metadata: Metadata = pageMetadata({
   title: "GrowDaily: Fractional AI & Agile Delivery Leadership",
-  description: "Embed executive SAFe and AI delivery leadership without the full-time overhead. A fractional delivery lead on a monthly retainer, or an interim lead to get one stalled AI or software launch over the line.",
+  description: "Senior delivery leadership, part time, for a stalled AI pilot or data modernization. A two-week Pilot Rescue for a fixed fee, or a fractional delivery lead on a monthly retainer.",
   path: "/",
-  image: ogImage("Scale Agile. Accelerate AI. Fractionally.", "Fractional AI and agile delivery leadership"),
+  image: ogImage("Your AI or data modernization is stuck. I'll launch it.", "Fractional AI and agile delivery leadership"),
 });
 
 export default function Page() {
