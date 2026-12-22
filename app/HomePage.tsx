@@ -82,7 +82,7 @@ export function HomePage() {
           <div className={`${wrap} flex flex-wrap items-center gap-10`}>
             <div className="flex flex-[1_1_440px] flex-col gap-6">
               <h1 className="text-[clamp(44px,5.6vw,68px)] font-extrabold leading-[1.08]">
-                Your AI or software project is stuck.
+                Your AI project or data platform modernization is stuck.
                 <br />
                 I&apos;ll get it launched.
               </h1>
